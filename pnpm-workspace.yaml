@@ -1,0 +1,7 @@
+packages:
+  - packages/*
+  - bench
+  - examples/*
+allowBuilds:
+  esbuild: true
+  es5-ext: false

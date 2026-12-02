@@ -1,0 +1,51 @@
+{
+  "name": "@hyperplot/compat",
+  "version": "0.0.1",
+  "description": "Hyperplot with automatic per-chart fallback to an installed plotly.js-dist-min",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": true,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./react": {
+      "types": "./dist/types/react.d.ts",
+      "import": "./dist/react.js",
+      "require": "./dist/react.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node build.mjs && tsc -p tsconfig.json --emitDeclarationOnly",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@hyperplot/core": "workspace:*",
+    "@hyperplot/react": "workspace:*"
+  },
+  "peerDependencies": {
+    "plotly.js-dist-min": ">=3",
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "plotly.js-dist-min": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "plotly.js-dist-min": "4.3.1",
+    "react": "19.3.1",
+    "@types/react": "19.3.3"
+  }
+}

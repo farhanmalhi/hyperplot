@@ -1,0 +1,21 @@
+{
+  "name": "example-react-migration",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "node check.mjs"
+  },
+  "dependencies": {
+    "@hyperplot/compat": "workspace:*",
+    "plotly.js-dist-min": "4.3.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-plotly.js": "4.1.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.0",
+    "playwright": "1.65.1"
+  }
+}

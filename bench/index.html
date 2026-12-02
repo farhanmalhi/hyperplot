@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Hyperplot vs Plotly bench</title>
+    <style>
+      body { font: 13px system-ui, sans-serif; margin: 16px; color: #222; }
+      #controls { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+      #out { white-space: pre; font: 12px ui-monospace, monospace; margin-top: 8px; }
+      #gd { width: 900px; }
+    </style>
+  </head>
+  <body>
+    <div id="controls">
+      <select id="lib"><option>hyperplot</option><option>plotly</option></select>
+      <select id="mode"><option>markers</option><option>lines</option></select>
+      <select id="n">
+        <option>1000</option><option>100000</option><option selected>1000000</option>
+        <option>10000000</option><option>50000000</option>
+      </select>
+      <button id="go">Plot</button>
+      <label><input type="checkbox" id="pan" /> pan mode</label>
+    </div>
+    <div id="gd"></div>
+    <div id="out"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
