@@ -6,8 +6,8 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   resolve: {
     alias: [
-      { find: /^plotly\.js-dist-min$/, replacement: '@hyperplot/compat' },
-      { find: /^react-plotly\.js$/, replacement: '@hyperplot/compat/react' },
+      { find: /^plotly\.js-dist-min$/, replacement: 'hyperplot/compat' },
+      { find: /^react-plotly\.js$/, replacement: 'hyperplot/compat/react' },
     ],
   },
   server: { port: 5200, strictPort: true },

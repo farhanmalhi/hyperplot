@@ -46,8 +46,8 @@ Point the Plotly packages at Hyperplot. Use **exact-match** aliases: the fallbac
 export default {
   resolve: {
     alias: [
-      { find: /^plotly\.js-dist-min$/, replacement: '@hyperplot/compat' },
-      { find: /^react-plotly\.js$/, replacement: '@hyperplot/compat/react' },
+      { find: /^plotly\.js-dist-min$/, replacement: 'hyperplot/compat' },
+      { find: /^react-plotly\.js$/, replacement: 'hyperplot/compat/react' },
     ],
   },
 };
@@ -57,15 +57,15 @@ export default {
 // webpack.config.js ($ = exact match)
 resolve: {
   alias: {
-    'plotly.js-dist-min$': '@hyperplot/compat',
-    'react-plotly.js$': '@hyperplot/compat/react',
+    'plotly.js-dist-min$': 'hyperplot/compat',
+    'react-plotly.js$': 'hyperplot/compat/react',
   },
 }
 ```
 
 Rollback is deleting the alias. `examples/react-migration` is an unmodified react-plotly.js app switched this way: its 2M-point scatter renders on the GPU engine, its bar chart falls back to Plotly, and `onHover` / `onRelayout` receive Plotly's payloads.
 
-Without Plotly installed, use `@hyperplot/core` and `@hyperplot/react` directly; charts that need the fallback then reject with an error naming the attribute.
+Without Plotly installed, import `hyperplot` and `hyperplot/react` directly; charts that need the fallback then reject with an error naming the attribute.
 
 ### Fallback controls
 
@@ -73,7 +73,7 @@ Without Plotly installed, use `@hyperplot/core` and `@hyperplot/react` directly;
 - `config.hyperplot.onFallback(reasons)`: telemetry hook; reasons are attribute paths such as `layout.xaxis.type`.
 - `config.hyperplot.engine: 'plotly'`: force Plotly for one chart.
 - `Plotly.Hyperplot.report()`: every fallback attribute seen this session.
-- `config.hyperplot.workerUrl`: load the worker from `@hyperplot/core/worker.js` at a same-origin URL instead of a blob (strict CSP `worker-src`).
+- `config.hyperplot.workerUrl`: load the worker from `hyperplot/worker.js` at a same-origin URL instead of a blob (strict CSP `worker-src`).
 - Strict CSP: allow `worker-src blob:` (or use `workerUrl`), and on pages that enforce Trusted Types add `trusted-types hyperplot`. If the worker is blocked, the chart falls back to Plotly and the warning says which directive to add.
 
 ## How it works
@@ -84,13 +84,16 @@ Without Plotly installed, use `@hyperplot/core` and `@hyperplot/react` directly;
 - **Precision.** Positions are float32 offsets from the data centre, with a float32 residual added on deep zoom, so subtraction against the view centre stays exact.
 - **Plotly parity.** Auto-ticks, number formatting, autorange padding and defaults are ported from plotly.js 4.3.1 source (see `NOTICE`). Plotly's class names (`js-plotly-plot`, `nsewdrag`, `xtick`, `hovertext`) and `gd.data` / `gd.layout` / `gd._fullLayout` mutation are kept because apps and tests depend on them.
 
-## Packages
+## Package
 
-| Package | Contents |
+One npm package, `hyperplot`, with entry points (React and Plotly are optional peer dependencies):
+
+| Import | Contents |
 |---|---|
-| `@hyperplot/core` | Engine + Plotly-compatible API (26 KB gzip including the inlined worker; `d3-format` is the only dependency) |
-| `@hyperplot/react` | react-plotly.js 4.x drop-in (`default`, `createPlotlyComponent`) |
-| `@hyperplot/compat` | Core + lazy Plotly fallback; migration target for `plotly.js-dist-min` and `react-plotly.js` |
+| `hyperplot` | Engine + Plotly-compatible API (26 KB gzip including the inlined worker; `d3-format` is the only dependency) |
+| `hyperplot/react` | react-plotly.js 4.x drop-in (`default`, `createPlotlyComponent`); `hyperplot/react/factory` matches `react-plotly.js/factory` |
+| `hyperplot/compat` | Core + lazy Plotly fallback; migration target for `plotly.js-dist-min` |
+| `hyperplot/compat/react` | React component with the fallback; migration target for `react-plotly.js` |
 
 ## Development
 
@@ -117,4 +120,4 @@ node examples/react-migration/check.mjs       # verify engines + events
 
 ## License
 
-[MIT](LICENSE). Parts of the axis, formatting and autorange code and the React component are ported from plotly.js and react-plotly.js (both MIT, © Plotly Technologies Inc.); see [NOTICE](NOTICE). Plotly is never bundled into `@hyperplot/core`; `@hyperplot/compat` loads your installed copy only when a chart falls back.
+[MIT](LICENSE). Parts of the axis, formatting and autorange code and the React component are ported from plotly.js and react-plotly.js (both MIT, © Plotly Technologies Inc.); see [NOTICE](NOTICE). Plotly is never bundled into `hyperplot`; `hyperplot/compat` loads your installed copy only when a chart falls back.

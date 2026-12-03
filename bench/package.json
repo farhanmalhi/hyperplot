@@ -7,8 +7,7 @@
     "bench": "node run-bench.mjs"
   },
   "dependencies": {
-    "@hyperplot/core": "workspace:*",
-    "@hyperplot/react": "workspace:*",
+    "hyperplot": "workspace:*",
     "plotly.js-dist-min": "4.3.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",

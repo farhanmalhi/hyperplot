@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 export default defineConfig({
   resolve: {
     alias: {
-      'virtual:hyperplot-worker': fileURLToPath(new URL('./packages/core/test/worker-stub.ts', import.meta.url)),
+      'virtual:hyperplot-worker': fileURLToPath(new URL('./packages/hyperplot/test/worker-stub.ts', import.meta.url)),
     },
   },
   test: {

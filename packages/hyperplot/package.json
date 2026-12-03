@@ -1,14 +1,14 @@
 {
-  "name": "@hyperplot/compat",
+  "name": "hyperplot",
   "version": "0.1.0",
-  "description": "Hyperplot with automatic per-chart fallback to an installed plotly.js-dist-min",
+  "description": "GPU-accelerated, worker-rendered charts with the Plotly.js API. Drop-in for plotly.js-dist-min and react-plotly.js.",
   "license": "MIT",
   "author": "Farhan Malhi",
   "homepage": "https://github.com/farhanmalhi1998/hyperplot#readme",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/farhanmalhi1998/hyperplot.git",
-    "directory": "packages/compat"
+    "directory": "packages/hyperplot"
   },
   "bugs": {
     "url": "https://github.com/farhanmalhi1998/hyperplot/issues"
@@ -16,13 +16,23 @@
   "keywords": [
     "plotly",
     "plotly.js",
-    "plotly.js-dist-min",
     "react-plotly.js",
-    "migration",
-    "charts"
+    "charts",
+    "webgl",
+    "webgl2",
+    "gpu",
+    "big-data",
+    "visualization",
+    "web-worker",
+    "offscreencanvas"
   ],
   "type": "module",
-  "sideEffects": true,
+  "sideEffects": [
+    "./dist/compat.js",
+    "./dist/compat.cjs",
+    "./dist/compat-react.js",
+    "./dist/compat-react.cjs"
+  ],
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/types/index.d.ts",
@@ -33,21 +43,38 @@
       "require": "./dist/index.cjs"
     },
     "./react": {
-      "types": "./dist/types/react.d.ts",
+      "types": "./dist/types/react/index.d.ts",
       "import": "./dist/react.js",
       "require": "./dist/react.cjs"
-    }
+    },
+    "./react/factory": {
+      "types": "./dist/types/react/factory.d.ts",
+      "import": "./dist/react-factory.js",
+      "require": "./dist/react-factory.cjs"
+    },
+    "./compat": {
+      "types": "./dist/types/compat/index.d.ts",
+      "import": "./dist/compat.js",
+      "require": "./dist/compat.cjs"
+    },
+    "./compat/react": {
+      "types": "./dist/types/compat/react.d.ts",
+      "import": "./dist/compat-react.js",
+      "require": "./dist/compat-react.cjs"
+    },
+    "./worker.js": "./dist/worker.js",
+    "./package.json": "./package.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "NOTICE"
   ],
   "scripts": {
     "build": "node build.mjs && tsc -p tsconfig.json --emitDeclarationOnly",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@hyperplot/core": "workspace:*",
-    "@hyperplot/react": "workspace:*"
+    "d3-format": "^3.1.3"
   },
   "peerDependencies": {
     "plotly.js-dist-min": ">=3",
@@ -62,9 +89,10 @@
     }
   },
   "devDependencies": {
+    "@types/d3-format": "3.0.4",
+    "@types/react": "19.3.3",
     "plotly.js-dist-min": "4.3.1",
-    "react": "19.3.1",
-    "@types/react": "19.3.3"
+    "react": "19.3.1"
   },
   "publishConfig": {
     "access": "public"

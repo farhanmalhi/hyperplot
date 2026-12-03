@@ -9,17 +9,18 @@ GPU-accelerated, worker-rendered charting with the Plotly.js API. Current scope 
 - `pnpm typecheck`
 - Bench: `pnpm --filter bench dev` (port 5199), then `node bench/run-bench.mjs [--sizes=…] [--modes=…] [--libs=…]`. Also in `bench/`: `smoke.mjs` (screenshot one chart), `diff.mjs` (pixel-diff two PNGs), `parity.mjs` (titled/styled figures vs Plotly), `profile-pan.mjs` (main-thread profile during a pan), `experiment-zoom.mjs` (per-pass GPU timings via `EXT_disjoint_timer_query_webgl2`, reported in `FrameInfo.gpu`), `check-compat.mjs` (Trusted Types/CSP, `config.responsive`, plotly.js 4 event fields, path guard, modern CSS colours; no dev server needed).
 - Migration example: `pnpm --filter example-react-migration dev` (port 5200), then `node examples/react-migration/check.mjs`.
-- The bench and example serve the built `dist/` of core. Rebuild core (`node packages/core/build.mjs`) after changes, and don't rebuild while a bench run is in flight (Vite reloads the page).
+- The bench and example serve the built `dist/` of the package. Rebuild (`pnpm build`) after changes, and don't rebuild while a bench run is in flight (Vite reloads the page).
 
 ## Layout
 
-- `packages/core/src/api/` — Plotly-compatible API (`plotly.ts`), per-chart controller (`chart.ts`), capability manifest (`capabilities.ts`), Plotly fallback loader (`fallback.ts`), graph-div events (`events.ts`)
-- `packages/core/src/layout/` — defaults, autorange, ticks/number formatting (ported from plotly.js 4.3.1; keep in sync with its source, not its docs)
-- `packages/core/src/engine/` — worker protocol, main-thread host (chunked, time-sliced column transfer), M4
-- `packages/core/src/worker/` — WebGL2 renderer and shaders (runs in the worker on an OffscreenCanvas)
-- `packages/core/src/overlay/`, `interact/` — SVG axes/hover layer and gestures (Plotly class names kept on purpose)
-- `packages/react` — port of react-plotly.js 4.1.0 factory
-- `packages/compat` — migration target: core + lazy Plotly fallback (`@hyperplot/compat`, `@hyperplot/compat/react`)
+- `packages/hyperplot/src/api/` — Plotly-compatible API (`plotly.ts`), per-chart controller (`chart.ts`), capability manifest (`capabilities.ts`), Plotly fallback loader (`fallback.ts`), graph-div events (`events.ts`)
+- `packages/hyperplot/src/layout/` — defaults, autorange, ticks/number formatting (ported from plotly.js 4.3.1; keep in sync with its source, not its docs)
+- `packages/hyperplot/src/engine/` — worker protocol, main-thread host (chunked, time-sliced column transfer), M4
+- `packages/hyperplot/src/worker/` — WebGL2 renderer and shaders (runs in the worker on an OffscreenCanvas)
+- `packages/hyperplot/src/overlay/`, `interact/` — SVG axes/hover layer and gestures (Plotly class names kept on purpose)
+- `packages/hyperplot/src/react/` — `hyperplot/react`: port of the react-plotly.js 4.1.0 factory
+- `packages/hyperplot/src/compat/` — `hyperplot/compat` and `hyperplot/compat/react`: core + lazy Plotly fallback (migration targets)
+- One npm package (`hyperplot`) with subpath entries. `build.mjs` keeps the core and compat as single shared files: other entries import them as siblings, never bundle them (one core instance per app).
 
 ## Invariants
 

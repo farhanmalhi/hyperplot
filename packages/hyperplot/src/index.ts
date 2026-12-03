@@ -1,6 +1,6 @@
 /**
- * @hyperplot/core: a Plotly.js-compatible API backed by a GPU engine that
- * renders in a Web Worker. `import Plotly from '@hyperplot/core'` is a drop-in
+ * hyperplot: a Plotly.js-compatible API backed by a GPU engine that
+ * renders in a Web Worker. `import Plotly from 'hyperplot'` is a drop-in
  * for `import Plotly from 'plotly.js-dist-min'`.
  */
 import {

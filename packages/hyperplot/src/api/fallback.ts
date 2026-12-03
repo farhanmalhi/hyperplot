@@ -1,6 +1,6 @@
 /**
  * Per-chart fallback to real Plotly (PRD 5.4). Core never imports Plotly: a
- * loader is registered by @hyperplot/compat (or the app), so the fallback
+ * loader is registered by hyperplot/compat (or the app), so the fallback
  * chunk is only fetched the first time a chart needs it.
  */
 
@@ -33,7 +33,7 @@ export function loadPlotly(): Promise<PlotlyLike> {
     return Promise.reject(
       new Error(
         '[hyperplot] this chart needs the Plotly fallback but no Plotly loader is registered. ' +
-          'Install plotly.js-dist-min and alias it to @hyperplot/compat, or call setPlotlyLoader().',
+          'Install plotly.js-dist-min and alias it to hyperplot/compat, or call setPlotlyLoader().',
       ),
     );
   }

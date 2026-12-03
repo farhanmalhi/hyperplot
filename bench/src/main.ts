@@ -2,7 +2,7 @@
  * Bench page. The Playwright runner calls window.__bench.* so both
  * libraries are driven by the same real mouse input.
  */
-import Hyperplot, { setPlotlyLoader } from '@hyperplot/core';
+import Hyperplot, { setPlotlyLoader } from 'hyperplot';
 import Plotly from 'plotly.js-dist-min';
 import { clusters, walk } from './data';
 

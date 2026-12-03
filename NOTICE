@@ -3,12 +3,12 @@ Hyperplot includes code ported from the following projects.
 plotly.js (https://github.com/plotly/plotly.js), version 4.3.1
   Ported: axis auto-ticks, tick/hover number formatting, linear autorange,
   scatter/scattergl axis padding rules and defaults
-  (packages/core/src/layout/ticks.ts, packages/core/src/layout/autorange.ts,
-  packages/core/src/layout/defaults.ts).
+  (packages/hyperplot/src/layout/ticks.ts, packages/hyperplot/src/layout/autorange.ts,
+  packages/hyperplot/src/layout/defaults.ts).
 
 react-plotly.js (https://github.com/plotly/react-plotly.js), version 4.1.0
   Ported: the Plot component factory and event list
-  (packages/react/src/factory.ts).
+  (packages/hyperplot/src/react/factory.ts).
 
 Both are distributed under the MIT License, with these copyright notices:
 

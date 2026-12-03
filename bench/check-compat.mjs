@@ -1,13 +1,13 @@
 // Browser checks for behaviour unit tests can't cover: Trusted Types / CSP,
 // config.responsive, plotly.js 4 event fields, path guard, modern CSS colours.
-// Serves the built @hyperplot/core from a fake origin so CSP headers are real.
+// Serves the built hyperplot core from a fake origin so CSP headers are real.
 // usage: node check-compat.mjs
 import { chromium } from 'playwright';
 import { readFileSync } from 'node:fs';
 
-const core = readFileSync(new URL('../packages/core/dist/index.js', import.meta.url), 'utf8');
+const core = readFileSync(new URL('../packages/hyperplot/dist/index.js', import.meta.url), 'utf8');
 // d3-format's exports map hides dist/, so read the UMD build by path
-const d3 = readFileSync(new URL('../packages/core/node_modules/d3-format/dist/d3-format.min.js', import.meta.url), 'utf8');
+const d3 = readFileSync(new URL('../packages/hyperplot/node_modules/d3-format/dist/d3-format.min.js', import.meta.url), 'utf8');
 
 const page = (csp) => `<!doctype html><html><head><meta charset="utf-8">
 <script src="/d3.js"></script>
