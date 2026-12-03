@@ -2,7 +2,7 @@
 // config.responsive, plotly.js 4 event fields, path guard, modern CSS colours.
 // Serves the built hyperplot core from a fake origin so CSP headers are real.
 // usage: node check-compat.mjs
-import { chromium } from 'playwright';
+import { launch } from './browser.mjs';
 import { readFileSync } from 'node:fs';
 
 const core = readFileSync(new URL('../packages/hyperplot/dist/index.js', import.meta.url), 'utf8');
@@ -31,7 +31,7 @@ async function open(browser, csp) {
     if (path === '/') return route.fulfill({ body: page(csp), headers: { 'content-type': 'text/html', ...(csp ? { 'content-security-policy': csp } : {}) } });
     if (path === '/core.js') return route.fulfill({ body: core, headers: js });
     if (path === '/d3.js') return route.fulfill({ body: d3, headers: js });
-    if (path === '/d3shim.js') return route.fulfill({ body: 'export const format = window.d3.format; export const formatPrefix = window.d3.formatPrefix;', headers: js });
+    if (path === '/d3shim.js') return route.fulfill({ body: 'export const { format, formatPrefix, formatLocale, formatSpecifier, FormatSpecifier } = window.d3;', headers: js });
     return route.fulfill({ status: 404, body: '' });
   });
   await p.goto('http://hp.test/');
@@ -40,7 +40,7 @@ async function open(browser, csp) {
 }
 
 const results = {};
-const browser = await chromium.launch({ args: ['--use-angle=metal', '--enable-gpu'] });
+const browser = await launch();
 
 // 1. Trusted Types enforced, policy allowed -> GPU engine
 {

@@ -11,9 +11,15 @@
 
 export const GAP = -1;
 
+/** Sample columns: float64, or float32 offsets from an origin. */
+export type Samples = Float64Array | Float32Array;
+
 export interface M4Input {
-  x: Float64Array;
-  y: Float64Array;
+  x: Samples;
+  y: Samples;
+  /** optional float32 residuals (deep zoom): value = x[i] + xLo[i] */
+  xLo?: Float32Array | null;
+  yLo?: Float32Array | null;
   /** first index to scan (inclusive) */
   i0: number;
   /** last index to scan (exclusive) */
@@ -38,6 +44,8 @@ export class M4Job {
   private last = -1;
   private min = -1;
   private max = -1;
+  private minV = 0;
+  private maxV = 0;
   done = false;
 
   constructor(readonly input: M4Input) {
@@ -47,6 +55,8 @@ export class M4Job {
   /** Process up to `budget` samples. Returns true when finished. */
   step(budget: number): boolean {
     const { x, y, i1, x0, colsPerUnit } = this.input;
+    const xl = this.input.xLo ?? null;
+    const yl = this.input.yLo ?? null;
     const end = Math.min(i1, this.i + budget);
     let i = this.i;
     let col = this.col;
@@ -54,8 +64,10 @@ export class M4Job {
     let last = this.last;
     let min = this.min;
     let max = this.max;
+    let minV = this.minV;
+    let maxV = this.maxV;
     for (; i < end; i++) {
-      const yi = y[i];
+      const yi = yl ? y[i] + yl[i] : y[i];
       if (yi !== yi || yi === Infinity || yi === -Infinity) {
         if (first !== -1) {
           this.flush(first, min, max, last);
@@ -65,15 +77,21 @@ export class M4Job {
         col = NaN;
         continue;
       }
-      const c = Math.floor((x[i] - x0) * colsPerUnit);
+      const c = Math.floor(((xl ? x[i] + xl[i] : x[i]) - x0) * colsPerUnit);
       if (c !== col || first === -1) {
         if (first !== -1) this.flush(first, min, max, last);
         col = c;
         first = last = min = max = i;
+        minV = maxV = yi;
       } else {
         last = i;
-        if (yi < y[min]) min = i;
-        else if (yi > y[max]) max = i;
+        if (yi < minV) {
+          min = i;
+          minV = yi;
+        } else if (yi > maxV) {
+          max = i;
+          maxV = yi;
+        }
       }
     }
     this.i = i;
@@ -82,6 +100,8 @@ export class M4Job {
     this.last = last;
     this.min = min;
     this.max = max;
+    this.minV = minV;
+    this.maxV = maxV;
     if (i >= i1) {
       if (first !== -1) this.flush(first, min, max, last);
       this.first = -1;
@@ -132,7 +152,7 @@ export function m4(input: M4Input): Int32Array {
 }
 
 /** First index with x[i] >= v (x sorted ascending). */
-export function lowerBound(x: Float64Array, v: number, n = x.length): number {
+export function lowerBound(x: Samples, v: number, n = x.length): number {
   let lo = 0;
   let hi = n;
   while (lo < hi) {
@@ -144,7 +164,7 @@ export function lowerBound(x: Float64Array, v: number, n = x.length): number {
 }
 
 /** First index with x[i] > v (x sorted ascending). */
-export function upperBound(x: Float64Array, v: number, n = x.length): number {
+export function upperBound(x: Samples, v: number, n = x.length): number {
   let lo = 0;
   let hi = n;
   while (lo < hi) {

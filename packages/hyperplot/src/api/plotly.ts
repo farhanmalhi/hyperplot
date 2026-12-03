@@ -4,10 +4,10 @@
  * rest are handed to real Plotly (loaded lazily). Operations on one graph div
  * are serialised so async GPU uploads never interleave.
  */
-import { Chart } from './chart';
+import { Chart, download } from './chart';
 import { checkConfig, checkFigure } from './capabilities';
 import { captureHandlers, initEvents, purgeEvents, restoreHandlers, type GraphDiv } from './events';
-import { loadPlotly, noteFallback, type PlotlyLike } from './fallback';
+import { loadedPlotly, loadPlotly, noteFallback, type PlotlyLike } from './fallback';
 
 type Obj = Record<string, any>;
 type GD = string | HTMLElement;
@@ -82,6 +82,9 @@ async function render(gd: GraphDiv, fig: Figure, isNew: boolean): Promise<GraphD
     gd._hyperplot = chart;
     gd._hyperplotEngine = 'gpu';
     chart.requestResize = () => void resize(gd);
+    chart.requestRelayout = (u) => void relayout(gd, u);
+    chart.requestRestyle = (u, ti) => void restyle(gd, u, ti);
+    chart.requestHandover = (button) => void handover(gd, button);
   }
   try {
     await chart.host.ready;
@@ -131,6 +134,10 @@ function destroyGpu(gd: GraphDiv) {
   chartOf(gd)?.destroy();
   delete gd._hyperplot;
   purgeEvents(gd);
+  // Plotly.newPlot cleans up the previous _fullLayout/_fullData it finds on the div;
+  // ours are not Plotly's, so remove them before handing over
+  const r = gd as unknown as Record<string, unknown>;
+  for (const k of ['_fullLayout', '_fullData', '_hoverdata', '_transitionData', '_context']) delete r[k];
 }
 
 async function withPlotly<T>(fn: (P: PlotlyLike) => T | Promise<T>): Promise<T> {
@@ -374,7 +381,11 @@ export function purge(gd: GD): GraphDiv {
   epochs.set(g, (epochs.get(g) ?? 0) + 1);
   queues.delete(g);
   if (g._hyperplotEngine === 'plotly') {
-    void loadPlotly().then((P) => P.purge(g));
+    // Plotly.purge is synchronous: a deferred purge would land in the middle
+    // of whatever plots into this div next
+    const P = loadedPlotly();
+    if (P) P.purge(g);
+    else void loadPlotly().then((L) => L.purge(g));
     delete g._hyperplotEngine;
     return g;
   }
@@ -392,15 +403,55 @@ function figureFor(gd: GD | Obj): Obj {
   return { data: g.data, layout: g.layout };
 }
 
-/** Exact export through Plotly's renderer until the offscreen GPU export lands. */
+/** The accelerated chart that can export itself at the requested size, if any. */
+function exportable(gd: GD | Obj, opts: Obj | undefined): Chart | null {
+  if (!gd || typeof gd !== 'object' || !(gd instanceof HTMLElement)) {
+    if (typeof gd !== 'string') return null;
+  }
+  const g = getGraphDiv(gd as GD);
+  const chart = g._hyperplotEngine === 'gpu' ? chartOf(g) : undefined;
+  if (!chart || !g._fullLayout) return null;
+  const fl = g._fullLayout as Obj;
+  // a different output size means a different layout: Plotly renders that one
+  const sized = (k: 'width' | 'height') => opts?.[k] !== undefined && opts[k] !== null && opts[k] !== fl[k];
+  return sized('width') || sized('height') ? null : chart;
+}
+
+/** Plotly.toImage: accelerated charts export their own GPU frame; others go through Plotly. */
 export function toImage(gd: GD | Obj, opts?: Obj): Promise<string> {
+  const chart = exportable(gd, opts);
+  if (chart) return chart.toImage(opts ?? {});
   const fig = figureFor(gd);
   return loadPlotly().then((P) => P.toImage(fig, opts));
 }
 
-export function downloadImage(gd: GD | Obj, opts?: Obj): Promise<string> {
+export async function downloadImage(gd: GD | Obj, opts?: Obj): Promise<string> {
+  const chart = exportable(gd, opts);
+  if (chart) {
+    const url = await chart.toImage(opts ?? {});
+    const title = String((chart.fullLayout.title.text || 'newplot')).replace(/<[^>]*>/g, '').trim() || 'newplot';
+    download(url, opts?.filename || title, opts?.format || 'png');
+    return url;
+  }
   const fig = figureFor(gd);
   return loadPlotly().then((P) => P.downloadImage(fig, opts));
+}
+
+/**
+ * Hand a chart to Plotly and press one of Plotly's own modebar buttons, for
+ * actions we do not implement (e.g. "Share chart", which uploads to Plotly's
+ * cloud only after Plotly's own confirmation dialog).
+ */
+function handover(gd: GraphDiv, button: string): Promise<unknown> {
+  return enqueue(gd, async () => {
+    await renderWithPlotly(gd, currentFigure(gd), true, [`modebar: ${button}`]);
+    const btn = Array.from(gd.querySelectorAll<HTMLElement>('.modebar-btn')).find((b) => {
+      const t = b.getAttribute('data-title') ?? '';
+      return button === 'sendChartToCloud' ? /share|cloud/i.test(t) : b.getAttribute('data-attr') === button;
+    });
+    btn?.click();
+    return gd;
+  });
 }
 
 /**

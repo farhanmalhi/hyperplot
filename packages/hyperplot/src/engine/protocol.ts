@@ -1,21 +1,31 @@
 /**
- * Messages exchanged between the main thread (EngineHost) and the render
- * worker. Everything that crosses this boundary is structured-clonable; large
- * columns travel as transferred Float64Array chunks.
+ * Messages exchanged between the main thread and the shared render worker.
+ * One worker and one WebGL2 context serve every chart on the page; each
+ * message names its chart. Frames come back as ImageBitmaps.
  */
 
 export type RGBA = [number, number, number, number];
 
+/** A colour scale resolved on the main thread: 256 RGBA entries plus the value range. */
+export interface ScaleStyle {
+  lut: Uint8Array;
+  min: number;
+  max: number;
+}
+
 export interface TraceStyle {
   /** curveNumber in the figure */
   index: number;
+  kind: 'scatter' | 'heatmap';
   visible: boolean;
   lines: boolean;
   markers: boolean;
-  marker: { size: number; color: RGBA; opacity: number };
+  /** `scale` set: per-point colours from the trace's `c` column */
+  marker: { size: number; color: RGBA; opacity: number; scale: ScaleStyle | null };
   line: { width: number; color: RGBA };
   /** trace-level opacity */
   opacity: number;
+  heatmap: { scale: ScaleStyle; smooth: boolean } | null;
 }
 
 export interface PlotRect {
@@ -27,32 +37,43 @@ export interface PlotRect {
 }
 
 export interface ViewState {
-  /** CSS px size of the whole canvas */
+  /** CSS px size of the whole chart */
   width: number;
   height: number;
   dpr: number;
   plot: PlotRect;
-  /** data-space ranges; may be reversed (r0 > r1) */
+  /** data-space ranges (dates in ms); may be reversed (r0 > r1) */
   xr: [number, number];
   yr: [number, number];
 }
 
+export type Column = 'x' | 'y' | 'c';
+
 export type MainToWorker =
-  | { t: 'init'; canvas: OffscreenCanvas }
+  /** `warm`: run the synthetic warm-up draws once the shaders are ready (pre-warm) */
+  | { t: 'init'; warm?: boolean }
+  | { t: 'chart'; chart: number; op: 'create' | 'dispose' }
+  /** start a new generation of a scatter trace's data: which columns will follow */
+  | { t: 'begin'; chart: number; trace: number; gen: number; n: number; cols: Column[] }
+  /** `lo`: a deep-zoom re-send; the worker keeps only the float32 residuals */
+  | { t: 'column'; chart: number; trace: number; gen: number; col: Column; offset: number; data: Float64Array; lo?: boolean }
+  | { t: 'implicit'; chart: number; trace: number; gen: number; col: Column; v0: number; dv: number; lo?: boolean }
+  /** a heatmap's z matrix (row-major, NaN = gap) and cell edges in data space */
   | {
-      t: 'column';
+      t: 'grid';
+      chart: number;
       trace: number;
       gen: number;
-      col: 'x' | 'y';
-      offset: number;
-      total: number;
-      data: Float64Array;
+      rows: number;
+      cols: number;
+      z: Float32Array;
+      xEdges: Float64Array;
+      yEdges: Float64Array;
     }
-  | { t: 'implicit'; trace: number; gen: number; col: 'x' | 'y'; total: number; v0: number; dv: number }
-  | { t: 'traces'; styles: TraceStyle[] }
-  | { t: 'view'; view: ViewState; frameId: number }
-  | { t: 'hover'; id: number; px: number; py: number; radius: number }
-  | { t: 'dispose' };
+  | { t: 'traces'; chart: number; styles: TraceStyle[] }
+  | { t: 'view'; chart: number; view: ViewState; frameId: number }
+  | { t: 'hover'; chart: number; id: number; px: number; py: number; radius: number }
+  | { t: 'pause'; chart: number; paused: boolean };
 
 export interface TraceExtents {
   trace: number;
@@ -66,6 +87,9 @@ export interface TraceExtents {
   ymax: number;
   /** x is finite everywhere and non-decreasing */
   xSorted: boolean;
+  /** finite range of the colour column / heatmap z, when present */
+  cmin?: number;
+  cmax?: number;
 }
 
 export interface HoverHit {
@@ -73,6 +97,8 @@ export interface HoverHit {
   index: number;
   x: number;
   y: number;
+  /** colour value of the point, when the trace has a `c` column */
+  c?: number;
   /** CSS px relative to the plot area */
   px: number;
   py: number;
@@ -87,11 +113,15 @@ export interface FrameInfo {
   lod: string[];
   /** smoothed GPU time per pass in ms, when EXT_disjoint_timer_query_webgl2 is available */
   gpu?: Record<string, number>;
+  /** bytes held for this chart: worker typed arrays and GPU resources */
+  mem?: { cpu: number; gpu: number };
 }
 
 export type WorkerToMain =
   | { t: 'ready'; renderer: string; maxPointSize: number }
   | { t: 'fatal'; message: string }
-  | { t: 'extents'; ext: TraceExtents }
-  | { t: 'frame'; info: FrameInfo }
-  | { t: 'hover'; id: number; hit: HoverHit | null };
+  | { t: 'extents'; chart: number; ext: TraceExtents }
+  /** the view zoomed past float32 precision: re-send x/y with `lo: true` */
+  | { t: 'precise'; chart: number; trace: number; gen: number }
+  | { t: 'frame'; chart: number; info: FrameInfo; bitmap: ImageBitmap | null }
+  | { t: 'hover'; chart: number; id: number; hit: HoverHit | null };

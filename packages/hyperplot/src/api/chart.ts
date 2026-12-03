@@ -3,7 +3,7 @@
  * worker and the Plotly-compatible state on the div (data, layout,
  * _fullData, _fullLayout, _context).
  */
-import { EngineHost } from '../engine/host';
+import { EngineHost, yieldToMain, type ColumnSource } from '../engine/host';
 import type { FrameInfo, HoverHit, TraceExtents, ViewState } from '../engine/protocol';
 import { getAutoRange, scatterExtremes, type Extreme } from '../layout/autorange';
 import {
@@ -11,15 +11,46 @@ import {
   supplyLayoutDefaults,
   supplyTraceDefaults,
   traceStyle,
+  type AxisType,
   type FullAxis,
   type FullLayout,
   type FullTrace,
 } from '../layout/defaults';
 import { numFormat } from '../layout/ticks';
 import { Overlay } from '../overlay/overlay';
-import { contrast } from '../util/color';
-import { initEvents, type GraphDiv } from './events';
+import { contrast, parseColor } from '../util/color';
+import { initEvents, triggerHandler, type GraphDiv } from './events';
 import { Interaction } from '../interact/interaction';
+import { A11y } from '../a11y/a11y';
+import { resolveAxisType } from '../layout/axistype';
+import { CategoryBuilder, categoryOrderDefaults, type CategoryList } from '../layout/category';
+import { categoryHoverText, logHoverText, type CategoryTickAxis, type LogTickAxis } from '../layout/ticks';
+import { dateHoverText, type DateTickAxis } from '../layout/dates';
+import { resolveTokens, themeSetting, type ThemeTokens } from '../layout/theme';
+import { Modebar, type ModebarAction } from '../overlay/modebar';
+import { colorForValue, supplyColorscaleDefaults, type FullColorscale } from '../layout/colorscale';
+import { applyAutoMargin, colorbarDefaults, colorbarMarginPush, colorbarPushAt, type ColorbarLayout, type MarginPush, type ReservedMargin } from '../overlay/colorbar';
+import { usesMarkerScale, cleanNumber } from '../layout/defaults';
+import { applyHovertemplate, HovertemplateError, NAME_ALLOWED_TAGS, pointEventData, templateString, traceMeta, type HoverLabels } from '../layout/hovertemplate';
+import { plainText } from '../overlay/styledtext';
+import type { HoverLabelSpec } from '../overlay/overlay';
+import {
+  createLegendMeasurer,
+  drawLegend,
+  legendAutoMargin,
+  legendTraceFromFull,
+  removeLegend,
+  supplyLegendDefaults,
+  type LegendClickState,
+  type LegendHandle,
+  type LegendItemEvent,
+  type LegendLayout,
+  type LegendMeasure,
+  type LegendTitleEvent,
+  type LegendTrace,
+  type VisibilityUpdate,
+} from '../overlay/legend';
+import { notify } from '../overlay/notifier';
 
 export const DEFAULT_CONFIG = {
   staticPlot: false,
@@ -38,9 +69,17 @@ export const DEFAULT_CONFIG = {
   locale: 'en-US',
 };
 
+/** values per category-building slice check */
+const CATEGORY_CHUNK = 1 << 15;
+
 interface TraceRef {
   x: unknown;
   y: unknown;
+  /** axis types and category lists: a change re-sends the converted columns */
+  xKey: unknown;
+  yKey: unknown;
+  /** marker.color (colour-scale values) or heatmap z */
+  c: unknown;
   len: number;
   x0: unknown;
   dx: unknown;
@@ -50,10 +89,39 @@ interface TraceRef {
 
 type Obj = Record<string, any>;
 
+/** Drawing.bBox for legend text: one cached measurer, rebuilt when web fonts finish loading. */
+let measurer: LegendMeasure | null = null;
+let fontsHooked = false;
+function legendMeasure(): LegendMeasure {
+  if (!measurer) measurer = createLegendMeasurer(document);
+  if (!fontsHooked && typeof document !== 'undefined' && document.fonts?.ready) {
+    fontsHooked = true;
+    void document.fonts.ready.then(() => (measurer = null));
+  }
+  return measurer;
+}
+
 export class Chart {
   readonly overlay: Overlay;
   readonly host: EngineHost;
   readonly interaction: Interaction;
+  readonly a11y: A11y;
+  readonly modebar: Modebar;
+  /** set by the API layer: queued Plotly.relayout (may hand the chart to Plotly) */
+  requestRelayout: (update: Obj) => void = () => {};
+  /** set by the API layer: hand this chart to Plotly and press one of its modebar buttons */
+  requestHandover: (button: string) => void = () => {};
+  /** set by the API layer: queued Plotly.restyle (legend clicks: _guiRestyle) */
+  requestRestyle: (update: Obj, traces: number[]) => void = () => {};
+  private legendTraces: LegendTrace[] = [];
+  private legendLayout: LegendLayout | null = null;
+  private legendHandle: LegendHandle | null = null;
+  /** shared by every redraw so double clicks survive streaming updates */
+  private legendClicks: LegendClickState = { mouseDownTime: 0 };
+  private legendScrollY = 0;
+  /** legend.uirevision of the last plot, and the trace visibility the user set through the legend */
+  private legendRev: unknown = undefined;
+  private visGUI = new Map<string, { pre: unknown; gui: unknown }>();
   private refs: (TraceRef | null)[] = [];
   private gens: number[] = [];
   private extents: (TraceExtents | null)[] = [];
@@ -72,13 +140,35 @@ export class Chart {
   private frameId = 0;
   lastFrame: FrameInfo | null = null;
   destroyed = false;
+  private bitmapCtx: ImageBitmapRenderingContext | null;
+  /** views sent to the worker, by frame id, until their frame is shown */
+  private sentViews = new Map<number, ViewState>();
+  /** the view the currently displayed frame was rendered for */
+  private shownView: ViewState | null = null;
+  private cleanups: (() => void)[] = [];
+  private types: { x: AxisType; y: AxisType } = { x: 'linear', y: 'linear' };
+  /** category lists per axis (built from the data in Plotly's order) */
+  private categories: { x?: CategoryList; y?: CategoryList } = {};
+  /** zoom/pan history for undo/redo (opt-in) */
+  private history: { x: [number, number]; y: [number, number] }[] = [];
+  private future: { x: [number, number]; y: [number, number] }[] = [];
+  private restoring = false;
+  private anim = 0;
+  private tokens: ThemeTokens | null = null;
+  private outerTicks = false;
+  /** resolved colour scales per trace (marker colour scales, heatmaps) */
+  private colorscales: (FullColorscale | null)[] = [];
+  /** heatmap cell edges kept on the main thread for hover */
+  /** per trace: re-send x/y at full precision when the worker zooms past float32 */
+  private resend: ({ gen: number; run: () => Promise<void> } | null)[] = [];
+  private grids: ({ xe: Float64Array; ye: Float64Array; flipX: boolean; flipY: boolean; rows: number; cols: number; xCentres: boolean; yCentres: boolean } | null)[] = [];
 
   constructor(readonly gd: GraphDiv, config: Obj) {
     initEvents(gd);
     gd.classList.add('js-plotly-plot');
     this.overlay = new Overlay(gd);
-    const offscreen = this.overlay.canvas.transferControlToOffscreen();
-    this.host = new EngineHost(offscreen, { workerUrl: config?.hyperplot?.workerUrl });
+    this.bitmapCtx = this.overlay.canvas.getContext('bitmaprenderer');
+    this.host = new EngineHost({ workerUrl: config?.hyperplot?.workerUrl });
     this.host.onExtents = (ext) => {
       if (ext.gen !== this.gens[ext.trace]) return;
       this.extents[ext.trace] = ext;
@@ -87,10 +177,423 @@ export class Chart {
       this.extentWaiters.delete(key);
       w?.();
     };
-    this.host.onFrame = (info) => {
+    // the worker keeps float32 offsets; payload values come from the input arrays
+    this.host.refineHit = (hit) => {
+      const v = this.pointValue(hit.trace, hit.index);
+      if (v) {
+        hit.x = v.x;
+        hit.y = v.y;
+      }
+      if (hit.c !== undefined) {
+        const cv = (this.fullData?.[hit.trace]?._input?.marker?.color as ArrayLike<unknown> | undefined)?.[hit.index];
+        hit.c = typeof cv === 'number' ? cv : cleanNumber(cv);
+      }
+    };
+    this.host.onPrecise = (trace, gen) => {
+      const r = this.resend[trace];
+      if (r && r.gen === gen) void r.run();
+    };
+    this.host.onFrame = (info, bitmap) => {
       this.lastFrame = info;
+      if (bitmap) this.present(info.frameId, bitmap);
+      if (this.features().lodBadge) this.overlay.badge(this.lodSummary(info));
     };
     this.interaction = new Interaction(this);
+    this.modebar = new Modebar(this.overlay.svgContainer, (a) => this.onModebar(a));
+    this.overlay.raiseHoverLayer();
+    this.a11y = new A11y(
+      {
+        gd,
+        fullLayout: () => this.gd._fullLayout as FullLayout | undefined,
+        fullData: () => this.gd._fullData as FullTrace[] | undefined,
+        describePoint: (trace, index) => {
+          const hit = this.keyboardHit(trace, index);
+          return hit ? (this.hoverLabel(hit)?.text ?? null)?.replace(/<br>/g, ', ') ?? null : null;
+        },
+        showPoint: (trace, index) => {
+          const hit = this.keyboardHit(trace, index);
+          this.overlay.hover(hit ? this.hoverLabel(hit) : null, this.fullLayout);
+        },
+        clearPoint: () => this.overlay.hover(null, this.fullLayout),
+        zoom: (f) => this.zoomBy(f),
+        pan: (dx, dy) => this.panBy(dx, dy),
+      },
+      this.overlay.svgContainer,
+    );
+    this.watchEnvironment();
+  }
+
+  /** Opt-in modern UI features (PRD 7): `config.hyperplot.ui: 'modern'` or one by one. */
+  features() {
+    const hp = (this.gd._context?.hyperplot ?? {}) as Obj;
+    const modern = hp.ui === 'modern';
+    const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const on = (k: string) => (hp[k] === undefined ? modern : !!hp[k]);
+    return { undo: on('undo'), inertia: on('inertia') && !reduced, animate: on('animate') && !reduced, lodBadge: on('lodBadge') };
+  }
+
+  /** Human summary of what the last frame drew, for the LOD badge. */
+  private lodSummary(info: FrameInfo): string | null {
+    const parts: string[] = [];
+    const fmt = (n: number) => n.toLocaleString();
+    info.lod.forEach((l, i) => {
+      const t = this.fullData?.[i];
+      if (!t) return;
+      const lod = /\(lod (\d+): (\d+)\)/.exec(l);
+      const m4 = /m4\((\d+)\)/.exec(l);
+      const runs = /runs\((\d+)\)/.exec(l);
+      if (lod) parts.push(`${fmt(+lod[2])} of ${fmt(t._length)} points (grid ${lod[1]}²)`);
+      else if (m4) parts.push(`M4: ${fmt(+m4[1])} of ${fmt(t._length)} points, pixel-exact`);
+      else if (runs) parts.push(`Pixel runs: ${fmt(+runs[1])} of ${fmt(t._length)} points, pixel-exact`);
+    });
+    return parts.length ? parts.join(' · ') : null;
+  }
+
+  canUndo() {
+    return this.history.length > 0;
+  }
+
+  undo() {
+    const prev = this.history.pop();
+    if (!prev) return;
+    const fl = this.fullLayout;
+    this.future.push({ x: [...fl.xaxis.range] as [number, number], y: [...fl.yaxis.range] as [number, number] });
+    this.restoring = true;
+    this.guiRanges(prev.x, prev.y, 'relayout');
+    this.restoring = false;
+  }
+
+  redo() {
+    const next = this.future.pop();
+    if (!next) return;
+    const fl = this.fullLayout;
+    this.history.push({ x: [...fl.xaxis.range] as [number, number], y: [...fl.yaxis.range] as [number, number] });
+    this.restoring = true;
+    this.guiRanges(next.x, next.y, 'relayout');
+    this.restoring = false;
+  }
+
+  /**
+   * Animate to new ranges over ~200 ms (opt-in), emitting relayouting on the
+   * way and one relayout at the end; jumps straight there otherwise.
+   */
+  animateRanges(xr: [number, number] | null, yr: [number, number] | null) {
+    const fl = this.fullLayout;
+    if (!this.features().animate) return this.guiRanges(xr, yr, 'relayout');
+    cancelAnimationFrame(this.anim);
+    const x0 = [...fl.xaxis.range] as [number, number];
+    const y0 = [...fl.yaxis.range] as [number, number];
+    const t0 = performance.now();
+    const lerp = (a: [number, number], b: [number, number] | null, k: number): [number, number] | null =>
+      b ? [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k] : null;
+    // undo should return to where the animation started
+    this.pushHistory();
+    this.restoring = true;
+    const step = () => {
+      const k = Math.min(1, (performance.now() - t0) / 200);
+      const e = 1 - Math.pow(1 - k, 3);
+      if (k < 1) {
+        this.guiRanges(lerp(x0, xr, e), lerp(y0, yr, e), 'relayouting');
+        this.anim = requestAnimationFrame(step);
+      } else {
+        this.guiRanges(xr, yr, 'relayout');
+        this.restoring = false;
+      }
+    };
+    this.anim = requestAnimationFrame(step);
+  }
+
+  private pushHistory() {
+    if (!this.features().undo || this.restoring) return;
+    const fl = this.fullLayout;
+    this.history.push({ x: [...fl.xaxis.range] as [number, number], y: [...fl.yaxis.range] as [number, number] });
+    if (this.history.length > 100) this.history.shift();
+    this.future = [];
+  }
+
+  updateModebar() {
+    const fl = this.fullLayout;
+    const input = (this.gd.layout ?? {}) as Obj;
+    this.modebar.update({
+      config: this.gd._context ?? {},
+      layout: { ...fl, modebar: input.modebar },
+      // Plotly's isSelectable: any (truthy-visible) scatter trace with markers
+      hasMarkers: this.fullData.some((t) => t.visible === true && t.type !== 'heatmap' && t.mode.includes('markers')),
+      allAxesFixed: fl.xaxis.fixedrange && fl.yaxis.fixedrange,
+      gd: this.gd,
+    });
+  }
+
+  private onModebar(a: ModebarAction) {
+    const fl = this.fullLayout;
+    switch (a.type) {
+      case 'toImage': {
+        const o = (this.gd._context?.toImageButtonOptions ?? {}) as Obj;
+        void this.toImage(o).then((url) => download(url, o.filename || this.defaultFilename(), o.format || 'png'));
+        return;
+      }
+      case 'dragmode':
+        if (a.value === 'zoom' || a.value === 'pan') {
+          fl.dragmode = a.value;
+          const layout = this.gd.layout as Obj;
+          if (layout) layout.dragmode = a.value;
+          this.updateModebar();
+          this.gd.emit('plotly_relayout', { dragmode: a.value });
+        } else this.requestRelayout({ dragmode: a.value }); // selection: Plotly takes over
+        return;
+      case 'zoomIn':
+        return this.zoomBy(0.5, true);
+      case 'zoomOut':
+        return this.zoomBy(2, true);
+      case 'autoscale':
+        return this.guiAutorange();
+      case 'resetAxes':
+        return this.resetAxes();
+      case 'hovermode':
+        return this.requestRelayout({ hovermode: a.value });
+      case 'sendChartToCloud':
+        return this.requestHandover('sendChartToCloud');
+      case 'downloadJson': {
+        const json = JSON.stringify({ data: this.gd.data, layout: this.gd.layout }, typedArrayReplacer);
+        return download('data:application/json;charset=utf-8,' + encodeURIComponent(json), this.defaultFilename(), 'json');
+      }
+      case 'custom': {
+        const click = a.button.click;
+        if (typeof click === 'function') click(this.gd, a.event);
+        return;
+      }
+      default:
+        // spikelines, drawing tools: not accelerated, Plotly handles them
+        if (a.type === 'toggleSpikelines') this.requestRelayout({ 'xaxis.showspikes': true, 'yaxis.showspikes': true });
+        else if (a.type === 'drawmode') this.requestRelayout({ dragmode: (a as { value: string }).value });
+    }
+  }
+
+  private defaultFilename() {
+    // plotly.js 4.0: the title is the default download name
+    return (this.fullLayout.title.text || 'newplot').replace(/<[^>]*>/g, '').trim() || 'newplot';
+  }
+
+  /** resetScale2d: back to the ranges the figure itself specified. */
+  private resetAxes() {
+    const fl = this.fullLayout;
+    const initial = (ax: FullAxis): [number, number] | 'auto' => {
+      const before = this.preGUI[ax._name] as { range: unknown[] | null; autorange: unknown } | undefined;
+      const src = before ?? (() => {
+        const inp = (this.gd.layout?.[ax._name] ?? {}) as Obj;
+        return { range: inp.range ?? null, autorange: inp.autorange ?? null };
+      })();
+      if (src.autorange === false && Array.isArray(src.range)) {
+        const r: [number, number] = [ax.r2l(src.range[0]), ax.r2l(src.range[1])];
+        if (Number.isFinite(r[0]) && Number.isFinite(r[1])) return r;
+      }
+      return 'auto';
+    };
+    const xi = initial(fl.xaxis);
+    const yi = initial(fl.yaxis);
+    if (xi === 'auto' && yi === 'auto') return this.guiAutorange();
+    for (const [ax, v] of [[fl.xaxis, xi], [fl.yaxis, yi]] as const) if (v === 'auto') ax.autorange = true;
+    this.applyRanges();
+    this.guiRanges(xi === 'auto' ? fl.xaxis.range : xi, yi === 'auto' ? fl.yaxis.range : yi, 'relayout');
+  }
+
+  /**
+   * Plotly.toImage for an accelerated chart: the SVG layers plus the current
+   * GPU frame, composited at `scale` (PNG/JPEG/WebP), or an SVG with the
+   * frame embedded as an image (as Plotly does for WebGL traces).
+   */
+  async toImage(opts: Obj = {}): Promise<string> {
+    const fl = this.fullLayout;
+    const W = fl.width;
+    const H = fl.height;
+    const scale = typeof opts.scale === 'number' && opts.scale > 0 ? opts.scale : 1;
+    const format = String(opts.format || 'png');
+    await this.host.waitFrame(this.frameId);
+    if (format === 'full-json') return JSON.stringify({ data: this.gd._fullData, layout: fl }, typedArrayReplacer);
+    const s = fl._size;
+    const gl = this.overlay.canvas;
+    const dpr = gl.width / W || 1;
+    // the plot-area part of the GPU frame as its own image
+    const frame = document.createElement('canvas');
+    frame.width = Math.max(1, Math.round(s.w * dpr));
+    frame.height = Math.max(1, Math.round(s.h * dpr));
+    frame.getContext('2d')!.drawImage(gl, s.l * dpr, s.t * dpr, s.w * dpr, s.h * dpr, 0, 0, frame.width, frame.height);
+    const bgMarkup = new XMLSerializer().serializeToString(this.overlay.bg);
+    if (format === 'svg') {
+      const inner = bgMarkup.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+      const img = `<image x="${s.l}" y="${s.t}" width="${s.w}" height="${s.h}" preserveAspectRatio="none" href="${frame.toDataURL('image/png')}"/>`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W * scale}" height="${H * scale}" viewBox="0 0 ${W} ${H}"><rect width="100%" height="100%" fill="${fl.paper_bgcolor}"/>${inner}${img}</svg>`;
+      return 'data:image/svg+xml,' + encodeURIComponent(svg);
+    }
+    const out = document.createElement('canvas');
+    out.width = Math.round(W * scale);
+    out.height = Math.round(H * scale);
+    const ctx = out.getContext('2d')!;
+    ctx.fillStyle = fl.paper_bgcolor;
+    ctx.fillRect(0, 0, out.width, out.height);
+    const svgUrl = URL.createObjectURL(new Blob([bgMarkup], { type: 'image/svg+xml' }));
+    try {
+      const img = new Image();
+      img.width = W;
+      img.height = H;
+      await new Promise<void>((res, rej) => {
+        img.onload = () => res();
+        img.onerror = () => rej(new Error('toImage: could not rasterise the chart SVG'));
+        img.src = svgUrl;
+      });
+      ctx.drawImage(img, 0, 0, out.width, out.height);
+    } finally {
+      URL.revokeObjectURL(svgUrl);
+    }
+    ctx.drawImage(frame, s.l * scale, s.t * scale, s.w * scale, s.h * scale);
+    const mime = format === 'jpeg' || format === 'jpg' ? 'image/jpeg' : format === 'webp' ? 'image/webp' : 'image/png';
+    return out.toDataURL(mime);
+  }
+
+  /** Data value of a point straight from the figure (keyboard navigation). */
+  private pointValue(trace: number, index: number): { x: number; y: number } | null {
+    const t = this.fullData?.[trace];
+    if (!t) return null;
+    const input = t._input;
+    const fl = this.fullLayout;
+    const coord = (ax: FullAxis, arr: unknown, v0: unknown, dv: unknown) => {
+      if (arr !== undefined && arr !== null) return ax.d2l((arr as ArrayLike<unknown>)[index]);
+      // implicit coordinates step in data space (log axes: then to log10)
+      const a = v0 === undefined || v0 === null ? 0 : ax.d2c(v0);
+      const d = typeof dv === 'number' ? dv : 1;
+      return ax.type === 'log' ? ax.c2l(a + d * index) : a + d * index;
+    };
+    const x = coord(fl.xaxis, input.x, input.x0, input.dx);
+    const y = coord(fl.yaxis, input.y, input.y0, input.dy);
+    return Number.isFinite(x) && Number.isFinite(y) ? { x, y } : null;
+  }
+
+  /**
+   * A point's data value (c-space) on a log axis, from the input array so
+   * labels format the original number rather than 10^log10(v).
+   */
+  private dataValue(ax: FullAxis, trace: number, index: number, l: number): number {
+    const input = this.fullData?.[trace]?._input;
+    const arr = input?.[ax._id] as ArrayLike<unknown> | undefined;
+    if (arr && index < arr.length) {
+      const c = ax.d2c(arr[index]);
+      if (Number.isFinite(c)) return c;
+    }
+    return ax.l2c(l);
+  }
+
+  private keyboardHit(trace: number, index: number): HoverHit | null {
+    const v = this.pointValue(trace, index);
+    if (!v) return null;
+    const fl = this.fullLayout;
+    return { trace, index, x: v.x, y: v.y, px: fl.xaxis.l2p(v.x), py: fl.yaxis.l2p(v.y), dist: 0 };
+  }
+
+  /** Zoom both axes about the centre (factor < 1 zooms in). */
+  zoomBy(factor: number, animated = false) {
+    const fl = this.fullLayout;
+    const z = (r: [number, number]): [number, number] => {
+      const c = (r[0] + r[1]) / 2;
+      return [c + (r[0] - c) * factor, c + (r[1] - c) * factor];
+    };
+    const xr = fl.xaxis.fixedrange ? null : z(fl.xaxis.range);
+    const yr = fl.yaxis.fixedrange ? null : z(fl.yaxis.range);
+    if (animated) this.animateRanges(xr, yr);
+    else this.guiRanges(xr, yr, 'relayout');
+  }
+
+  /** Pan by a fraction of the visible range. */
+  panBy(dxFrac: number, dyFrac: number) {
+    const fl = this.fullLayout;
+    const p = (r: [number, number], f: number): [number, number] => {
+      const d = (r[1] - r[0]) * f;
+      return [r[0] + d, r[1] + d];
+    };
+    this.guiRanges(dxFrac && !fl.xaxis.fixedrange ? p(fl.xaxis.range, dxFrac) : null, dyFrac && !fl.yaxis.fixedrange ? p(fl.yaxis.range, dyFrac) : null, 'relayout');
+  }
+
+  /** Show a frame from the worker, aligned to the current axes. */
+  private present(frameId: number, bitmap: ImageBitmap) {
+    const canvas = this.overlay.canvas;
+    if (!this.bitmapCtx) {
+      bitmap.close();
+      return;
+    }
+    if (canvas.width !== bitmap.width || canvas.height !== bitmap.height) {
+      canvas.width = bitmap.width;
+      canvas.height = bitmap.height;
+    }
+    this.bitmapCtx.transferFromImageBitmap(bitmap);
+    this.shownView = this.sentViews.get(frameId) ?? null;
+    for (const k of this.sentViews.keys()) if (k <= frameId) this.sentViews.delete(k);
+    this.alignFrame();
+  }
+
+  /**
+   * While a newer frame is on its way, shift/scale the displayed one so data
+   * stays glued to the axes (the SVG axes update immediately on pan/zoom).
+   */
+  private alignFrame() {
+    const shown = this.shownView;
+    if (!shown || !this.gd._fullLayout) return this.overlay.setFrameTransform(null);
+    const cur = this.viewState();
+    const sp = shown.plot;
+    const cp = cur.plot;
+    if (shown.width !== cur.width || shown.height !== cur.height || shown.dpr !== cur.dpr || sp.x !== cp.x || sp.y !== cp.y || sp.w !== cp.w || sp.h !== cp.h) {
+      return this.overlay.setFrameTransform(null);
+    }
+    const dx = cur.xr[1] - cur.xr[0];
+    const dy = cur.yr[1] - cur.yr[0];
+    const ax = (shown.xr[1] - shown.xr[0]) / dx;
+    const ay = (shown.yr[1] - shown.yr[0]) / dy;
+    const bx = ((shown.xr[0] - cur.xr[0]) / dx) * cp.w;
+    const by = ((cur.yr[1] - shown.yr[1]) / dy) * cp.h;
+    if (Math.abs(ax - 1) < 1e-9 && Math.abs(ay - 1) < 1e-9 && Math.abs(bx) < 1e-3 && Math.abs(by) < 1e-3) {
+      return this.overlay.setFrameTransform(null);
+    }
+    this.overlay.setFrameTransform({ ax, ay, bx, by });
+  }
+
+  /**
+   * Pause when scrolled out of view, re-render on a screen-resolution change
+   * (moving between monitors), and redraw labels once web fonts load.
+   */
+  private watchEnvironment() {
+    const gd = this.gd;
+    if (typeof IntersectionObserver !== 'undefined') {
+      const io = new IntersectionObserver((entries) => {
+        const visible = entries.some((e) => e.isIntersecting);
+        this.host.setPaused(!visible);
+      });
+      io.observe(gd);
+      this.cleanups.push(() => io.disconnect());
+    }
+    if (typeof matchMedia === 'function') {
+      let mq: MediaQueryList | null = null;
+      const onChange = () => {
+        if (this.destroyed) return;
+        watch();
+        if (this.gd._fullLayout) this.redraw();
+      };
+      const watch = () => {
+        mq?.removeEventListener('change', onChange);
+        mq = matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`);
+        mq.addEventListener('change', onChange);
+      };
+      watch();
+      this.cleanups.push(() => mq?.removeEventListener('change', onChange));
+    }
+    const fonts = (document as Document & { fonts?: FontFaceSet }).fonts;
+    if (fonts && typeof fonts.addEventListener === 'function') {
+      const onFonts = () => {
+        if (!this.destroyed && this.gd._fullLayout) {
+          this.overlay.layout(this.fullLayout, this.containerSize(this.fullLayout));
+          this.redraw();
+        }
+      };
+      fonts.addEventListener('loadingdone', onFonts);
+      this.cleanups.push(() => fonts.removeEventListener('loadingdone', onFonts));
+    }
   }
 
   get fullLayout(): FullLayout {
@@ -125,14 +628,35 @@ export class Chart {
     this.zeroHeight = this.zeroHeight || gd.clientHeight === 0;
     this.syncResponsive();
 
-    const fl = supplyLayoutDefaults(layout, this.measured);
+    const kind = (k: string): AxisType => (k === 'date' || k === 'log' || k === 'category' ? k : 'linear');
+    this.types = { x: kind(resolveAxisType('x', data, layout)), y: kind(resolveAxisType('y', data, layout)) };
+    await this.buildCategories(data, layout);
+    if (this.destroyed) return;
+    this.tokens = resolveTokens(gd, themeSetting(gd._context.hyperplot));
+    this.outerTicks = data.some((t) => t && (t as Obj).type === 'heatmap' && (t as Obj).visible !== false);
+    const fl = supplyLayoutDefaults(layout, this.measured, this.tokens, this.types, this.outerTicks, this.categories);
     this.applyUIRevision(fl, layout, prevLayout);
-    const fd = data.map((t, i) => supplyTraceDefaults(t || {}, i, fl, data.length));
+    this.applyLegendRevision(data, layout);
+    let colorCnt = 0;
+    const fd = data.map((t, i) => {
+      const full = supplyTraceDefaults(t || {}, i, fl, data.length, colorCnt);
+      if ((t as Obj | undefined)?.visible !== false) colorCnt++;
+      return full;
+    });
+    const lg = supplyLegendDefaults({
+      layoutIn: layout,
+      traces: fd.map((t) => legendTraceFromFull(t)),
+      font: fl.font,
+      paper_bgcolor: fl.paper_bgcolor,
+      uirevision: layout.uirevision,
+    });
+    fl.showlegend = lg.showlegend;
+    fl.legend = lg.legend;
     gd._fullLayout = fl;
     gd._fullData = fd;
 
     this.overlay.layout(fl, this.containerSize(fl));
-    this.host.setStyles(fd.map(traceStyle));
+    this.host.setStyles(this.styles());
     await this.host.ready;
 
     const dataRevChanged = layout.datarevision !== this.datarevision;
@@ -140,24 +664,71 @@ export class Chart {
     await Promise.all(fd.map((t, i) => this.syncTrace(i, t, dataRevChanged)));
     if (this.destroyed) return;
 
+    // colour scales need the data ranges from the worker; colour bars push the margins
+    this.resolveColorscales();
+    this.host.setStyles(this.styles());
+    this.layoutColorbars();
     this.applyRanges();
     const id = this.redraw();
+    this.a11y.update();
+    this.updateModebar();
     const info = await this.host.waitFrame(id);
     this.lastFrame = info;
     if (this.destroyed) return;
     gd.emit('plotly_afterplot');
   }
 
+  /**
+   * Category axes: collect categories from the traces in fullData order
+   * (Plotly's calc order), in time-sliced chunks. An unchanged list keeps
+   * its identity so traces are not re-sent.
+   */
+  private async buildCategories(data: Obj[], layout: Obj) {
+    for (const letter of ['x', 'y'] as const) {
+      if (this.types[letter] !== 'category') {
+        this.categories[letter] = undefined;
+        continue;
+      }
+      const b = new CategoryBuilder(categoryOrderDefaults(layout[`${letter}axis`]));
+      let sliceStart = performance.now();
+      for (const t of data) {
+        if (!t) continue;
+        const vals = t[letter] as ArrayLike<unknown> | undefined;
+        const visible = t.visible === undefined ? true : t.visible;
+        const src = { values: vals, v0: t[`${letter}0`] ?? 0, visible };
+        const n = vals ? vals.length : 0;
+        if (!n) b.addChunk(src);
+        for (let i = 0; i < n; i += CATEGORY_CHUNK) {
+          b.addChunk(src, i, Math.min(n, i + CATEGORY_CHUNK));
+          if (performance.now() - sliceStart > 4) {
+            await yieldToMain();
+            sliceStart = performance.now();
+          }
+        }
+      }
+      const list = b.finish();
+      const prev = this.categories[letter];
+      const same = prev && prev.categories.length === list.categories.length && prev.categories.every((c, i) => c === list.categories[i]);
+      this.categories[letter] = same ? prev : list;
+    }
+  }
+
   /** Re-send a trace's columns if its arrays (or datarevision) changed. */
   private async syncTrace(i: number, t: FullTrace, force: boolean) {
     const input = t._input;
-    const ref: TraceRef = { x: input.x, y: input.y, len: t._length, x0: input.x0, dx: input.dx, y0: input.y0, dy: input.dy };
+    const cvals = t.type === 'heatmap' ? input.z : usesMarkerScale(t) ? input.marker.color : undefined;
+    const xKey = this.categories.x ?? this.types.x;
+    const yKey = this.categories.y ?? this.types.y;
+    const ref: TraceRef = { x: input.x, y: input.y, xKey, yKey, c: cvals, len: t._length, x0: input.x0, dx: input.dx, y0: input.y0, dy: input.dy };
     const prev = this.refs[i];
     const same =
       !force &&
       prev &&
       prev.x === ref.x &&
       prev.y === ref.y &&
+      prev.xKey === ref.xKey &&
+      prev.yKey === ref.yKey &&
+      prev.c === ref.c &&
       prev.len === ref.len &&
       prev.x0 === ref.x0 &&
       prev.dx === ref.dx &&
@@ -171,13 +742,370 @@ export class Chart {
     if (t._length === 0) return;
     const done = new Promise<void>((resolve) => this.extentWaiters.set(`${i}:${gen}`, resolve));
     const current = () => this.gens[i] === gen && !this.destroyed;
+    const fl = this.fullLayout;
+    // date axes: strings/Dates become ms; log axes: log10 (nonpositive → gap);
+    // category axes: the category's index. The worker only sees l-values.
+    const conv = (ax: FullAxis) => (ax.type === 'linear' ? undefined : (v: unknown) => ax.d2l(v));
+    const v0 = (ax: FullAxis, v: unknown) => {
+      if (v === undefined || v === null) return 0;
+      const n = ax.d2l(v);
+      return Number.isFinite(n) ? n : 0;
+    };
     const num = (v: unknown, d: number) => (typeof v === 'number' && Number.isFinite(v) ? v : d);
+    if (t.type === 'heatmap') {
+      await this.syncGrid(i, t, gen, current);
+      if (!current()) return;
+      return done;
+    }
     const hasX = input.x !== undefined && input.x !== null;
     const hasY = input.y !== undefined && input.y !== null;
-    await this.host.sendColumn(i, gen, 'x', { values: hasX ? input.x : null, v0: num(input.x0, 0), dv: num(input.dx, 1) }, t._length, current);
-    await this.host.sendColumn(i, gen, 'y', { values: hasY ? input.y : null, v0: num(input.y0, 0), dv: num(input.dy, 1) }, t._length, current);
+    this.host.begin(i, gen, t._length, cvals !== undefined ? ['x', 'y', 'c'] : ['x', 'y']);
+    if (cvals !== undefined) {
+      await this.host.sendColumn(i, gen, 'c', { values: cvals as ArrayLike<unknown>, v0: 0, dv: 0 }, t._length, current);
+    }
+    // implicit coordinates are linear in data space: on log axes, generate them and convert
+    const source = (ax: FullAxis, has: boolean, vals: unknown, a: unknown, d: unknown): ColumnSource => {
+      if (has) return { values: vals as ArrayLike<unknown>, v0: 0, dv: 0, convert: conv(ax) };
+      if (ax.type !== 'log') return { values: null, v0: v0(ax, a), dv: num(d, 1) };
+      const c0 = a === undefined || a === null ? 0 : cleanNumber(a);
+      const dv = num(d, 1);
+      const gen = new Float64Array(t._length);
+      for (let k = 0; k < gen.length; k++) gen[k] = c0 + dv * k;
+      return { values: gen, v0: 0, dv: 0, convert: conv(ax) };
+    };
+    const xs = source(fl.xaxis, hasX, input.x, input.x0, input.dx);
+    const ys = source(fl.yaxis, hasY, input.y, input.y0, input.dy);
+    // deep zoom: the worker asks for float64 again and keeps only float32 residuals
+    this.resend[i] = {
+      gen,
+      run: async () => {
+        await this.host.sendColumn(i, gen, 'x', xs, t._length, current, true);
+        await this.host.sendColumn(i, gen, 'y', ys, t._length, current, true);
+      },
+    };
+    await this.host.sendColumn(i, gen, 'x', xs, t._length, current);
+    await this.host.sendColumn(i, gen, 'y', ys, t._length, current);
     if (!current()) return;
     await done;
+  }
+
+  styles() {
+    return this.fullData.map((t, i) => traceStyle(t, this.colorscales[i] ?? null));
+  }
+
+  /**
+   * Heatmap z (rows of numbers) as a flat Float32 matrix, in time-sliced chunks,
+   * plus cell edges (heatmap/make_bound_array.js). Edges must ascend for the
+   * GPU lookup, so reversed coordinates flip the matrix.
+   */
+  private async syncGrid(i: number, t: FullTrace, gen: number, current: () => boolean) {
+    const input = t._input;
+    const fl = this.fullLayout;
+    const rows = t._rows as number;
+    const cols = t._cols as number;
+    const z = new Float32Array(rows * cols);
+    let slice = performance.now();
+    for (let r = 0; r < rows; r++) {
+      const row = input.z[r] as ArrayLike<unknown> | null;
+      const base = r * cols;
+      for (let c = 0; c < cols; c++) {
+        const v = row && c < row.length ? row[c] : null;
+        z[base + c] = typeof v === 'number' ? v : v === null || v === undefined ? NaN : cleanNumber(v);
+      }
+      if (performance.now() - slice > 4) {
+        await yieldToMain();
+        if (!current()) return;
+        slice = performance.now();
+      }
+    }
+    const xe = boundArray(fl.xaxis, input.x, input.x0, input.dx, cols);
+    const ye = boundArray(fl.yaxis, input.y, input.y0, input.dy, rows);
+    const flipX = xe[cols] < xe[0];
+    const flipY = ye[rows] < ye[0];
+    if (flipX) {
+      xe.reverse();
+      for (let r = 0; r < rows; r++) z.subarray(r * cols, (r + 1) * cols).reverse();
+    }
+    if (flipY) {
+      ye.reverse();
+      const tmp = new Float32Array(cols);
+      for (let r = 0; r < rows >> 1; r++) {
+        const a = z.subarray(r * cols, (r + 1) * cols);
+        const b = z.subarray((rows - 1 - r) * cols, (rows - r) * cols);
+        tmp.set(a);
+        a.set(b);
+        b.set(tmp);
+      }
+    }
+    const centres = (arr: unknown, n: number) => (Array.isArray(arr) || ArrayBuffer.isView(arr)) && (arr as ArrayLike<unknown>).length === n;
+    this.grids[i] = {
+      xe: Float64Array.from(xe),
+      ye: Float64Array.from(ye),
+      flipX,
+      flipY,
+      rows,
+      cols,
+      xCentres: centres(input.x, cols),
+      yCentres: centres(input.y, rows),
+    };
+    this.host.sendGrid(i, gen, rows, cols, z, Float64Array.from(xe), Float64Array.from(ye));
+  }
+
+  /** Colour scales resolved against the data ranges the worker reported. */
+  private resolveColorscales() {
+    const layout = (this.gd.layout ?? {}) as Obj;
+    this.colorscales = this.fullData.map((t, i) => {
+      const e = this.extents[i];
+      if (t.type === 'heatmap') {
+        return supplyColorscaleDefaults(t._input, { prefix: 'z', dataMin: e?.cmin ?? NaN, dataMax: e?.cmax ?? NaN, layoutColorscale: layout.colorscale });
+      }
+      if (usesMarkerScale(t)) {
+        return supplyColorscaleDefaults(t._input.marker, { prefix: 'c', dataMin: e?.cmin ?? NaN, dataMax: e?.cmax ?? NaN, layoutColorscale: layout.colorscale });
+      }
+      return null;
+    });
+  }
+
+  /** Colour bars push the margins (plots.autoMargin), then draw against the final size. */
+  private layoutColorbars() {
+    const fl = this.fullLayout;
+    const bars: { cs: FullColorscale; id: string }[] = [];
+    this.fullData.forEach((t, i) => {
+      const cs = this.colorscales[i];
+      if (cs && cs.showscale && t.visible === true) bars.push({ cs, id: `cb${t.uid}` });
+    });
+    const m = fl.margin;
+    const base: ColorbarLayout = {
+      width: fl.width,
+      height: fl.height,
+      margin: m,
+      _size: { l: m.l, r: m.r, t: m.t, b: m.b, w: fl.width - m.l - m.r, h: fl.height - m.t - m.b, p: m.pad },
+      separators: fl.separators,
+      paper_bgcolor: fl.paper_bgcolor,
+    };
+    if (fl.showlegend && fl.legend) {
+      // the legend and the colour bars push the margins in one autoMargin pass
+      const cbs = bars.map((b) => ({ ...b, cb: colorbarDefaults(b.cs.colorbar, fl.font, { width: fl.width, height: fl.height, margin: m }) }));
+      this.legendTraces = this.fullData.map((t, i) => legendTraceFromFull(t, this.colorscales[i]));
+      const res = legendAutoMargin({ width: fl.width, height: fl.height, margin: m }, fl.legend, this.legendTraces, legendMeasure(), {
+        staticPlot: !!this.gd._context?.staticPlot,
+        scrollY: this.legendScrollY,
+        others: (size) => {
+          const pushes: MarginPush[] = [];
+          const reserved: ReservedMargin[] = [];
+          for (const c of cbs) {
+            const r = colorbarPushAt(base, c.cb, size, c.cs);
+            if (r.push) pushes.push(r.push);
+            if (r.reserved) reserved.push(r.reserved);
+          }
+          return { pushes, reserved };
+        },
+      });
+      fl._size = { ...res.size };
+      this.overlay.layout(fl, this.containerSize(fl));
+      this.overlay.colorbars(cbs.map((c) => ({ cb: c.cb, cs: c.cs, id: c.id, size: res.legendSize })), base);
+      this.legendLayout = res.layout;
+      this.drawLegendLayer();
+      return;
+    }
+    this.legendLayout = null;
+    this.drawLegendLayer();
+    if (!bars.length) {
+      this.overlay.colorbars([], base);
+      return;
+    }
+    const results = bars.map((b) => {
+      const cb = colorbarDefaults(b.cs.colorbar, fl.font, { width: fl.width, height: fl.height, margin: m });
+      return { ...b, cb, push: colorbarMarginPush(base, cb, undefined, b.cs) };
+    });
+    let size = results[0].push.size;
+    if (results.length > 1 && m.autoexpand) {
+      const pushes = results.map((r) => r.push.push).filter((p): p is NonNullable<typeof p> => !!p);
+      const reserved = results.map((r) => r.push.reserved).filter((p): p is NonNullable<typeof p> => !!p);
+      size = applyAutoMargin({ width: fl.width, height: fl.height, margin: m }, pushes, reserved);
+    } else if (!m.autoexpand) size = base._size as typeof size;
+    fl._size = { l: size.l, r: size.r, t: size.t, b: size.b, w: size.w, h: size.h, p: size.p };
+    this.overlay.layout(fl, this.containerSize(fl));
+    this.overlay.colorbars(
+      results.map((r) => ({ cb: r.cb, cs: r.cs, id: r.id, size: results.length === 1 ? r.push.colorbarSize : size })),
+      base,
+    );
+  }
+
+  /** legend/draw.js: (re)draw the legend into the top svg's infolayer. */
+  private drawLegendLayer() {
+    const ov = this.overlay;
+    const uid = this.legendUid();
+    if (!this.legendLayout) {
+      this.legendHandle?.destroy();
+      this.legendHandle = null;
+      removeLegend(ov.legendLayer, { uid, topdefs: ov.topDefs, defs: ov.defs });
+      return;
+    }
+    const gd = this.gd;
+    const ctx = gd._context ?? {};
+    const itemEvent = (e: LegendItemEvent) => ({
+      event: e.event,
+      node: e.node,
+      curveNumber: e.curveNumber,
+      expandedIndex: e.expandedIndex,
+      data: gd.data,
+      layout: gd.layout,
+      frames: gd._transitionData?._frames,
+      config: gd._context,
+      fullData: gd._fullData,
+      fullLayout: gd._fullLayout,
+    });
+    const titleEvent = (e: LegendTitleEvent) => ({ event: e.event, legendId: e.legendId, data: gd.data, layout: gd.layout, fullData: gd._fullData, fullLayout: gd._fullLayout });
+    this.legendHandle = drawLegend(ov.legendLayer, this.legendLayout, {
+      uid,
+      topdefs: ov.topDefs,
+      defs: ov.defs,
+      staticPlot: !!ctx.staticPlot,
+      doubleClickDelay: ctx.doubleClickDelay,
+      showTips: ctx.showTips !== false,
+      clickState: this.legendClicks,
+      isBusy: () => this.interaction.busy,
+      isAlive: () => !this.destroyed,
+      getTraces: () => this.legendTraces,
+      onLegendClick: (e) => triggerHandler(gd, 'plotly_legendclick', itemEvent(e)),
+      onLegendDoubleClick: (e) => triggerHandler(gd, 'plotly_legenddoubleclick', itemEvent(e)),
+      onTitleClick: (e) => triggerHandler(gd, 'plotly_legendtitleclick', titleEvent(e)),
+      onTitleDoubleClick: (e) => triggerHandler(gd, 'plotly_legendtitledoubleclick', titleEvent(e)),
+      onVisibility: (u) => this.guiVisibility(u),
+      onNotify: (msg) => notify(msg, 'long', ctx),
+      onScroll: (y) => (this.legendScrollY = y),
+    });
+  }
+
+  private uidValue = '';
+  /** fullLayout._uid: ids of the legend's clipPath and swatch gradients */
+  private legendUid(): string {
+    if (!this.uidValue) this.uidValue = Math.random().toString(16).slice(2, 8);
+    return this.uidValue;
+  }
+
+  /** plot_api _guiRestyle(gd, { visible }, indices): remember the values before the GUI edit for uirevision. */
+  private guiVisibility(u: VisibilityUpdate) {
+    const data = (this.gd.data ?? []) as Obj[];
+    u.indices.forEach((i, k) => {
+      const t = this.fullData[i];
+      if (!t || !data[i]) return;
+      const prev = this.visGUI.get(t.uid);
+      this.visGUI.set(t.uid, { pre: prev ? prev.pre : data[i].visible, gui: u.visible[k] });
+    });
+    this.requestRestyle({ visible: u.visible }, u.indices);
+  }
+
+  /**
+   * plot_api applyUIRevision for trace `visible` (controlled by
+   * legend.uirevision, default layout.uirevision): while the revision holds,
+   * a react that leaves `visible` as it was before the legend click keeps the
+   * user's choice.
+   */
+  private applyLegendRevision(data: Obj[], layout: Obj) {
+    const rev = (layout.legend as Obj | undefined)?.uirevision ?? layout.uirevision;
+    const keep = rev !== undefined && rev === this.legendRev;
+    this.legendRev = rev;
+    if (!keep) {
+      this.visGUI.clear();
+      return;
+    }
+    data.forEach((t, i) => {
+      if (!t) return;
+      const uid = t.uid !== undefined ? String(t.uid) : `hp-${i}`;
+      const e = this.visGUI.get(uid);
+      if (!e) return;
+      if (t.visible === e.gui) return;
+      // the app didn't change `visible` since the user did: restore the GUI value
+      if ((t.visible ?? null) === (e.pre ?? null)) t.visible = e.gui;
+      else this.visGUI.delete(uid);
+    });
+  }
+
+  /** Heatmap under the cursor (CPU lookup on the cell edges), for closest hover. */
+  heatmapHover(px: number, py: number): { key: string; point: Obj; label: HoverLabelSpec | null } | null {
+    const fl = this.fullLayout;
+    const fd = this.fullData;
+    for (let k = fd.length - 1; k >= 0; k--) {
+      const t = fd[k];
+      const g = this.grids[k];
+      const cs = this.colorscales[k];
+      if (t.type !== 'heatmap' || t.visible !== true || !g || !cs || t.hoverinfo === 'skip') continue;
+      const c = findCell(g.xe, fl.xaxis.p2l(px));
+      const r = findCell(g.ye, fl.yaxis.p2l(py));
+      if (c < 0 || r < 0) continue;
+      const col = g.flipX ? g.cols - 1 - c : c;
+      const row = g.flipY ? g.rows - 1 - r : r;
+      const input = t._input;
+      const zRow = input.z[row] as ArrayLike<unknown> | undefined;
+      const zv = zRow ? zRow[col] : undefined;
+      // heatmap hoverPoints: given centres are reported as-is, otherwise the brick midpoint
+      const xl = g.xCentres ? fl.xaxis.d2l((input.x as ArrayLike<unknown>)[col]) : (g.xe[c] + g.xe[c + 1]) / 2;
+      const yl = g.yCentres ? fl.yaxis.d2l((input.y as ArrayLike<unknown>)[row]) : (g.ye[r] + g.ye[r + 1]) / 2;
+      const point: Obj = {
+        data: input,
+        fullData: t,
+        curveNumber: k,
+        pointNumber: [row, col],
+        pointIndex: [row, col],
+        x: fl.xaxis.c2d(xl),
+        y: fl.yaxis.c2d(yl),
+        z: zv,
+        xaxis: fl.xaxis,
+        yaxis: fl.yaxis,
+      };
+      for (const [key, out] of [['customdata', 'customdata'], ['text', 'text'], ['hovertext', 'hovertext']] as const) {
+        const v = input[key] as unknown[][] | undefined;
+        if (Array.isArray(v) && Array.isArray(v[row]) && v[row][col] !== undefined) point[out] = v[row][col];
+      }
+      const cx = fl.xaxis._offset + fl.xaxis.l2p(xl);
+      const cy = fl.yaxis._offset + fl.yaxis.l2p(yl);
+      // hover.js bbox: the brick's pixel bounds, in page coordinates
+      const rect = this.gd.getBoundingClientRect();
+      const bx = [fl.xaxis._offset + fl.xaxis.l2p(g.xe[c]), fl.xaxis._offset + fl.xaxis.l2p(g.xe[c + 1])];
+      const by = [fl.yaxis._offset + fl.yaxis.l2p(g.ye[r]), fl.yaxis._offset + fl.yaxis.l2p(g.ye[r + 1])];
+      point.bbox = {
+        x0: Math.min(bx[0], bx[1]) + rect.left,
+        x1: Math.max(bx[0], bx[1]) + rect.left,
+        y0: Math.min(by[0], by[1]) + rect.top,
+        y1: Math.max(by[0], by[1]) + rect.top,
+      };
+      // hover.js: xPixel/yPixel are the middle of the hover point's x0..x1 (the brick, or the centre when smoothed)
+      point.xPixel = t.zsmooth ? cx : (bx[0] + bx[1]) / 2;
+      point.yPixel = t.zsmooth ? cy : (by[0] + by[1]) / 2;
+      // heatmap hoverPoints: the label points at the brick (x0..x1), or at the centre when smoothed
+      const smooth = !!t.zsmooth;
+      const cxl = smooth ? cx : (bx[0] + bx[1]) / 2;
+      const cyl = smooth ? cy : (by[0] + by[1]) / 2;
+      const base = { x: cxl, y: cyl, dx: smooth ? 0 : Math.abs(bx[1] - bx[0]), dy: smooth ? 0 : Math.abs(by[1] - by[0]), color: '' };
+      const zn = typeof zv === 'number' ? zv : cleanNumber(zv);
+      const zLabel = Number.isFinite(zn)
+        ? numFormat(zn, { ...fl.xaxis, type: 'linear', range: [cs.min, cs.max], hoverformat: '', tickformat: '' } as FullAxis, true)
+        : undefined;
+      let label: HoverLabelSpec | null = null;
+      if (t.hovertemplate) {
+        const ev = pointEventData({ type: 'heatmap', trace: input, fullTrace: t, curveNumber: k, pointNumber: [row, col], x: point.x, y: point.y, z: Number.isFinite(zn) ? zn : undefined, xaxis: fl.xaxis, yaxis: fl.yaxis });
+        Object.assign(ev, { bbox: point.bbox, xPixel: point.xPixel, yPixel: point.yPixel });
+        const labels: HoverLabels = { xLabel: this.axisHoverText(fl.xaxis, xl, t.xhoverformat), yLabel: this.axisHoverText(fl.yaxis, yl, t.yhoverformat) };
+        if (zLabel !== undefined) labels.zLabel = zLabel;
+        const r = this.templateLabel(t, undefined, ev, labels);
+        label = r ? { ...base, text: r.text, name: r.name } : null;
+      } else if (t.hoverinfo !== 'none' && t.hoverinfo !== 'skip') {
+        const parts = t.hoverinfo === 'all' ? ['x', 'y', 'z', 'text', 'name'] : t.hoverinfo.split('+');
+        const lines: string[] = [];
+        if (parts.includes('x')) lines.push(`x: ${this.axisHoverText(fl.xaxis, xl, t.xhoverformat)}`);
+        if (parts.includes('y')) lines.push(`y: ${this.axisHoverText(fl.yaxis, yl, t.yhoverformat)}`);
+        if (parts.includes('z') && zLabel !== undefined) lines.push(`z: ${zLabel}`);
+        if (parts.includes('text') && point.hovertext !== undefined) lines.push(String(point.hovertext));
+        else if (parts.includes('text') && point.text !== undefined) lines.push(String(point.text));
+        const text = lines.join('<br>');
+        const name = parts.includes('name') ? this.hoverName(t) : '';
+        if (text || name) label = { ...base, text: text || name, name: text ? name : undefined };
+      }
+      return { key: `hm:${k}:${row}:${col}`, point, label };
+    }
+    return null;
   }
 
   /** Autorange every axis that wants it, then write ranges back like Plotly. */
@@ -200,6 +1128,14 @@ export class Chart {
     this.fullData.forEach((t, i) => {
       const e = this.extents[i];
       if (t.visible !== true || !e || e.finite === 0) return;
+      if (t.type === 'heatmap') {
+        // heatmaps autorange tightly to their cell edges
+        const lo = ax._id === 'x' ? e.xmin : e.ymin;
+        const hi = ax._id === 'x' ? e.xmax : e.ymax;
+        mins.push({ val: lo, pad: 0, extrapad: false });
+        maxs.push({ val: hi, pad: 0, extrapad: false });
+        return;
+      }
       const markers = t.mode.split('+').includes('markers');
       const ex = scatterExtremes(e, { markers, markerSize: t.marker.size, count: t._length });
       const a = ax._id === 'x' ? ex.x : ex.y;
@@ -207,7 +1143,7 @@ export class Chart {
       maxs.push(a.max);
     });
     // collapse to the binding extremes (findExtremes keeps only candidates)
-    const r = getAutoRange(collapse(mins, true), collapse(maxs, false), { length: ax._length, rangemode: ax.rangemode });
+    const r = getAutoRange(collapse(mins, true), collapse(maxs, false), { length: ax._length, rangemode: ax.rangemode, type: ax.type });
     return r;
   }
 
@@ -218,9 +1154,10 @@ export class Chart {
     const name = ax._name;
     if (!layout[name] || typeof layout[name] !== 'object') layout[name] = {};
     const a = layout[name];
-    a.range = ax.range.slice();
+    // r-values: date strings on date axes
+    a.range = [ax.l2r(ax.range[0]), ax.l2r(ax.range[1])];
     a.autorange = ax.autorange;
-    if (a.type === undefined || a.type === '-') a.type = 'linear';
+    if (a.type === undefined || a.type === '-') a.type = ax.type;
   }
 
   private applyUIRevision(fl: FullLayout, layout: Obj, prev: FullLayout | undefined) {
@@ -267,7 +1204,10 @@ export class Chart {
     setScale(fl.xaxis, fl._size);
     setScale(fl.yaxis, fl._size);
     this.overlay.axes(fl);
-    this.frameId = this.host.setView(this.viewState());
+    const view = this.viewState();
+    this.frameId = this.host.setView(view);
+    this.sentViews.set(this.frameId, view);
+    this.alignFrame();
     return this.frameId;
   }
 
@@ -278,6 +1218,7 @@ export class Chart {
   guiRanges(xr: [number, number] | null, yr: [number, number] | null, phase: 'relayouting' | 'relayout') {
     const fl = this.fullLayout;
     const ev: Obj = {};
+    if (phase === 'relayout') this.pushHistory();
     const set = (ax: FullAxis, r: [number, number]) => {
       if (!(ax._name in this.preGUI)) {
         const inp = (this.gd.layout?.[ax._name] || {}) as Obj;
@@ -285,8 +1226,8 @@ export class Chart {
       }
       ax.range = r;
       ax.autorange = false;
-      ev[`${ax._name}.range[0]`] = r[0];
-      ev[`${ax._name}.range[1]`] = r[1];
+      ev[`${ax._name}.range[0]`] = ax.l2r(r[0]);
+      ev[`${ax._name}.range[1]`] = ax.l2r(r[1]);
     };
     if (xr) set(fl.xaxis, xr);
     if (yr) set(fl.yaxis, yr);
@@ -294,12 +1235,28 @@ export class Chart {
     if (phase === 'relayout') {
       if (xr) this.writeBack(fl.xaxis);
       if (yr) this.writeBack(fl.yaxis);
+      this.a11y.update();
     }
     this.gd.emit(`plotly_${phase}`, ev);
   }
 
   guiAutorange() {
     const fl = this.fullLayout;
+    if (this.features().animate) {
+      // compute the autorange target, then animate to it
+      const saved = { x: [...fl.xaxis.range] as [number, number], y: [...fl.yaxis.range] as [number, number], ax: fl.xaxis.autorange, ay: fl.yaxis.autorange };
+      fl.xaxis.autorange = true;
+      fl.yaxis.autorange = true;
+      this.applyRanges();
+      const target = { x: [...fl.xaxis.range] as [number, number], y: [...fl.yaxis.range] as [number, number] };
+      fl.xaxis.range = saved.x;
+      fl.yaxis.range = saved.y;
+      fl.xaxis.autorange = saved.ax;
+      fl.yaxis.autorange = saved.ay;
+      return this.animateRanges(target.x, target.y);
+    }
+    this.pushHistory();
+    this.restoring = true;
     for (const ax of [fl.xaxis, fl.yaxis]) {
       if (!(ax._name in this.preGUI)) {
         const inp = (this.gd.layout?.[ax._name] || {}) as Obj;
@@ -309,6 +1266,7 @@ export class Chart {
     }
     this.applyRanges();
     this.redraw();
+    this.restoring = false;
     this.gd.emit('plotly_relayout', { 'xaxis.autorange': true, 'yaxis.autorange': true });
   }
 
@@ -316,62 +1274,119 @@ export class Chart {
   eventPoint(hit: HoverHit): Obj {
     const fl = this.fullLayout;
     const t = this.fullData[hit.trace];
-    const input = t._input;
-    const pt: Obj = {
-      data: input,
-      fullData: t,
+    const pt = pointEventData({
+      type: t.type === 'scatter' ? 'scatter' : 'scattergl',
+      trace: t._input,
+      fullTrace: t,
+      mode: t.mode,
       curveNumber: hit.trace,
       pointNumber: hit.index,
-      pointIndex: hit.index,
-      x: hit.x,
-      y: hit.y,
+      // d-values: date strings on date axes, category names (makeEventData uses xVal = c2d(x))
+      x: fl.xaxis.c2d(fl.xaxis.l2c(hit.x)),
+      y: fl.yaxis.c2d(fl.yaxis.l2c(hit.y)),
       xaxis: fl.xaxis,
       yaxis: fl.yaxis,
-    };
-    // appendArrayPointValue
-    for (const [key, out] of [['customdata', 'customdata'], ['text', 'text'], ['hovertext', 'hovertext'], ['ids', 'id']] as const) {
-      const v = input[key];
-      if (Array.isArray(v) || ArrayBuffer.isView(v)) {
-        const val = (v as ArrayLike<unknown>)[hit.index];
-        if (val !== undefined) pt[out] = val;
-      }
-    }
+    });
+    // hover.js: bbox spans the hover point's x0..x1 / y0..y1 (centre ± radius)
     const rect = this.gd.getBoundingClientRect();
     const px = fl.xaxis._offset + hit.px;
     const py = fl.yaxis._offset + hit.py;
-    pt.bbox = { x0: px + rect.left, x1: px + rect.left, y0: py + rect.top, y1: py + rect.top };
+    const rad = this.hoverRadius(t, hit.index);
+    pt.bbox = { x0: px - rad + rect.left, x1: px + rad + rect.left, y0: py - rad + rect.top, y1: py + rad + rect.top };
     pt.xPixel = px;
     pt.yPixel = py;
     return pt;
   }
 
-  hoverLabel(hit: HoverHit) {
+  /** scatter hoverPoints `rad = di.mrc || 1`: SVG markers' radius; scattergl never sets mrc. */
+  private hoverRadius(t: FullTrace, index: number): number {
+    if (t.type !== 'scatter' || !t.mode.includes('markers')) return 1;
+    const s = t._input.marker?.size;
+    const v = Array.isArray(s) || ArrayBuffer.isView(s) ? Number((s as ArrayLike<number>)[index]) : t.marker.size;
+    return Number.isFinite(v) && v > 0 ? v / 2 : 1;
+  }
+
+  /** Axes.hoverLabelText, with the trace's x/yhoverformat. */
+  private axisHoverText(ax: FullAxis, v: number, fmt: unknown, trace = -1, index = -1): string {
+    const f = typeof fmt === 'string' && fmt ? fmt : undefined;
+    if (ax.type === 'date') return dateHoverText(ax as unknown as DateTickAxis, v, f);
+    if (ax.type === 'log') return logHoverText(ax as unknown as LogTickAxis, trace >= 0 ? this.dataValue(ax, trace, index, v) : ax.l2c(v), f);
+    if (ax.type === 'category') return categoryHoverText(ax as unknown as CategoryTickAxis, v);
+    return numFormat(v, f ? ({ ...ax, hoverformat: f } as FullAxis) : ax, true);
+  }
+
+  /**
+   * fx/hover.js getHoverLabelText for a hovertemplate trace: the template's
+   * text and secondary (name) label; null when the template draws nothing.
+   */
+  private templateLabel(t: FullTrace, pointNumber: number | undefined, eventData: Obj, labels: HoverLabels): { text: string; name: string } | null {
+    try {
+      return applyHovertemplate({
+        hovertemplate: t.hovertemplate,
+        pointNumber,
+        eventData,
+        meta: traceMeta(t._input.meta, (this.gd.layout as Obj | undefined)?.meta),
+        labels,
+        fallback: t.hovertemplatefallback,
+        name: t.name,
+        nameLength: -1,
+        hovermode: 'closest',
+        locale: { separators: this.fullLayout.separators },
+      });
+    } catch (e) {
+      // Plotly throws inside the hover handler: no label is drawn
+      if (e instanceof HovertemplateError) return null;
+      throw e;
+    }
+  }
+
+  /** getHoverLabelText's name: trace name through its meta, shortened to hoverlabel.namelength (15). */
+  private hoverName(t: FullTrace): string {
+    let n = t.name;
+    const meta = traceMeta(t._input.meta, (this.gd.layout as Obj | undefined)?.meta);
+    if (meta && n) n = templateString(n, meta);
+    return n ? plainText(n, { len: 15, allowedTags: NAME_ALLOWED_TAGS }) : '';
+  }
+
+  /** scatter/get_trace_color: the hover point's colour. */
+  private traceColor(t: FullTrace, hit: HoverHit): string {
+    if (t.mode === 'lines') return t.line.color;
+    const cs = this.colorscales[hit.trace];
+    const mc = hit.c !== undefined && cs && Number.isFinite(hit.c) ? colorForValue(cs, hit.c) : t.marker.color;
+    const rgba = parseColorSafe(mc);
+    if (rgba[3] > 0) return rgba[3] < 0.3 ? `rgba(${Math.round(rgba[0] * 255)}, ${Math.round(rgba[1] * 255)}, ${Math.round(rgba[2] * 255)}, 0.3)` : mc;
+    return t.mode.includes('lines') && t.line.width && t._rgba.line[3] > 0 ? t.line.color : '';
+  }
+
+  hoverLabel(hit: HoverHit): HoverLabelSpec | null {
     const fl = this.fullLayout;
     const t = this.fullData[hit.trace];
     const input = t._input;
+    const rad = this.hoverRadius(t, hit.index);
+    const base = { x: fl.xaxis._offset + hit.px, y: fl.yaxis._offset + hit.py, dx: 2 * rad, dy: 2 * rad, color: this.traceColor(t, hit) };
+    if (t.hovertemplate) {
+      const labels: HoverLabels = {
+        xLabel: this.axisHoverText(fl.xaxis, hit.x, t.xhoverformat, hit.trace, hit.index),
+        yLabel: this.axisHoverText(fl.yaxis, hit.y, t.yhoverformat, hit.trace, hit.index),
+      };
+      const r = this.templateLabel(t, hit.index, this.eventPoint(hit), labels);
+      return r ? { ...base, text: r.text, name: r.name } : null;
+    }
     const info = t.hoverinfo;
     if (info === 'none' || info === 'skip') return null;
     const parts = info === 'all' ? ['x', 'y', 'text', 'name'] : info.split('+');
-    const xl = parts.includes('x') ? numFormat(hit.x, fl.xaxis, true) : undefined;
-    const yl = parts.includes('y') ? numFormat(hit.y, fl.yaxis, true) : undefined;
+    const xl = parts.includes('x') ? this.axisHoverText(fl.xaxis, hit.x, t.xhoverformat, hit.trace, hit.index) : undefined;
+    const yl = parts.includes('y') ? this.axisHoverText(fl.yaxis, hit.y, t.yhoverformat, hit.trace, hit.index) : undefined;
     let text = xl !== undefined && yl !== undefined ? `(${xl}, ${yl})` : xl ?? yl ?? '';
     if (parts.includes('text')) {
       const src = input.hovertext ?? input.text;
       const v = Array.isArray(src) || ArrayBuffer.isView(src) ? (src as ArrayLike<unknown>)[hit.index] : src;
       if (v !== undefined && v !== null && v !== '') text += (text ? '<br>' : '') + String(v);
     }
-    const name = parts.includes('name') ? t.name : undefined;
-    const bg = t.mode.includes('markers') ? t._rgba.marker : t._rgba.line;
-    const bgcolor = t.mode.includes('markers') ? t.marker.color : t.line.color;
-    return {
-      x: fl.xaxis._offset + hit.px,
-      y: fl.yaxis._offset + hit.py,
-      text: text || name || '',
-      name: text ? name : undefined,
-      bgcolor,
-      bordercolor: contrast(bg),
-      fontcolor: contrast(bg),
-    };
+    const name = parts.includes('name') ? this.hoverName(t) : '';
+    // an empty label shows the name in the main box; no name either: no label
+    if (!text && !name) return null;
+    return { ...base, text: text || name, name: text ? name : undefined };
   }
 
   /** Re-measure and re-layout for Plots.resize. */
@@ -379,7 +1394,7 @@ export class Chart {
     const gd = this.gd;
     this.measure();
     const prev = this.fullLayout;
-    const fl = supplyLayoutDefaults(gd.layout || {}, this.measured);
+    const fl = supplyLayoutDefaults(gd.layout || {}, this.measured, this.tokens, this.types, this.outerTicks, this.categories);
     if (fl.width === prev.width && fl.height === prev.height) return;
     for (const ax of [fl.xaxis, fl.yaxis]) {
       const p = prev[ax._name] as FullAxis;
@@ -388,6 +1403,7 @@ export class Chart {
     }
     gd._fullLayout = fl;
     this.overlay.layout(fl, this.containerSize(fl));
+    this.layoutColorbars();
     this.applyRanges();
     const id = this.redraw();
     await this.host.waitFrame(id);
@@ -441,6 +1457,13 @@ export class Chart {
   destroy() {
     if (this.destroyed) return;
     this.destroyed = true;
+    cancelAnimationFrame(this.anim);
+    for (const f of this.cleanups) f();
+    this.cleanups = [];
+    this.legendHandle?.destroy();
+    this.legendHandle = null;
+    this.a11y.destroy();
+    this.modebar.destroy();
     this.stopResponsive?.();
     this.stopResponsive = null;
     this.interaction.destroy();
@@ -470,5 +1493,79 @@ function collapse(list: Extreme[], isMin: boolean): Extreme[] {
     }
     if (!dominated) out.push(e);
   }
+  return out;
+}
+
+/** Trigger a browser download of a data URL (Plotly's downloadImage behaviour). */
+export function download(url: string, filename: string, ext: string) {
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${filename}.${ext === 'jpg' ? 'jpeg' : ext}`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+/** Typed arrays as Plotly's base64 { dtype, bdata } JSON form (plots.graphJson). */
+function typedArrayReplacer(_key: string, value: unknown) {
+  if (!ArrayBuffer.isView(value) || value instanceof DataView) return value;
+  const dtypes: Record<string, string> = {
+    Float64Array: 'f8', Float32Array: 'f4', Int32Array: 'i4', Uint32Array: 'u4', Int16Array: 'i2', Uint16Array: 'u2', Int8Array: 'i1', Uint8Array: 'u1', Uint8ClampedArray: 'u1c',
+  };
+  const bytes = new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return { dtype: dtypes[value.constructor.name] ?? 'f8', bdata: btoa(bin) };
+}
+
+function parseColorSafe(c: string): [number, number, number, number] {
+  return parseColor(c) ?? [0, 0, 0, 1];
+}
+
+/** First index i with edges[i] <= v < edges[i + 1] (ascending edges), or -1. */
+function findCell(edges: Float64Array, v: number): number {
+  const n = edges.length - 1;
+  if (!(v >= edges[0] && v < edges[n])) return -1;
+  let lo = 0;
+  let hi = n;
+  while (hi - lo > 1) {
+    const mid = (lo + hi) >> 1;
+    if (edges[mid] <= v) lo = mid;
+    else hi = mid;
+  }
+  return lo;
+}
+
+/** heatmap/make_bound_array.js for cartesian heatmaps: n + 1 cell edges in linearized units. */
+function boundArray(ax: FullAxis, arr: unknown, v0In: unknown, dvIn: unknown, n: number): number[] {
+  const out: number[] = [];
+  const isArr = Array.isArray(arr) || ArrayBuffer.isView(arr);
+  const a = arr as ArrayLike<unknown>;
+  if (isArr && a.length > 1) {
+    const pt = (i: number) => ax.d2l(a[i]);
+    if (a.length <= n) {
+      // values are brick centres
+      out.push(1.5 * pt(0) - 0.5 * pt(1));
+      for (let i = 1; i < a.length; i++) out.push((pt(i - 1) + pt(i)) * 0.5);
+      out.push(1.5 * pt(a.length - 1) - 0.5 * pt(a.length - 2));
+      if (a.length < n) {
+        let last = out[out.length - 1];
+        const delta = last - out[out.length - 2];
+        for (let i = a.length; i < n; i++) {
+          last += delta;
+          out.push(last);
+        }
+      }
+    } else {
+      // values are brick boundaries
+      for (let i = 0; i <= n; i++) out.push(pt(i));
+    }
+    return out;
+  }
+  let v0 = 0;
+  if (isArr && a.length === 1) v0 = ax.d2l(a[0]);
+  else if (v0In !== undefined && v0In !== null) v0 = ax.d2l(v0In);
+  const dv = typeof dvIn === 'number' && dvIn ? dvIn : 1;
+  for (let i = -0.5; i < n; i++) out.push(v0 + dv * i);
   return out;
 }

@@ -2,7 +2,7 @@
 // usage: node run-bench.mjs [--sizes=100000,1000000,10000000] [--modes=markers,lines]
 //        [--libs=hyperplot,plotly] [--headed]
 // Needs the bench dev server running (pnpm --filter bench dev).
-import { chromium } from 'playwright';
+import { launch } from './browser.mjs';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const arg = (name, dflt) => {
@@ -15,13 +15,15 @@ const libs = arg('libs', 'hyperplot,plotly').split(',');
 const headed = process.argv.includes('--headed');
 const BASE = arg('url', 'http://localhost:5199/');
 const SETUP_TIMEOUT = Number(arg('timeout', '120000'));
+/** extra trace attributes, e.g. --extra='{"marker":{"opacity":0.3}}' */
+const EXTRA = JSON.parse(arg('extra', '{}'));
 const PAN_STEPS = 90;
 /** stop the pan early if the library is this slow (fps is computed over actual time) */
 const PAN_BUDGET_MS = Number(arg('pan-budget', '20000'));
 const STEP_MS = 16;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const browser = await chromium.launch({ headless: !headed, args: ['--use-angle=metal', '--enable-gpu'] });
+const browser = await launch({ headless: !headed });
 const results = [];
 let gpu = '';
 
@@ -45,7 +47,7 @@ for (const mode of modes) {
           });
         }
         const setup = await Promise.race([
-          page.evaluate(([lib, n, mode]) => window.__bench.setup(lib, n, mode, 'pan'), [lib, n, mode]),
+          page.evaluate(([lib, n, mode, extra]) => window.__bench.setup(lib, n, mode, 'pan', extra), [lib, n, mode, EXTRA]),
           sleep(SETUP_TIMEOUT).then(() => {
             throw new Error(`setup timed out after ${SETUP_TIMEOUT} ms`);
           }),
@@ -56,7 +58,10 @@ for (const mode of modes) {
           setupLongestMs: Math.round(setup.longestTaskMs),
           lod: setup.lod?.join(' '),
         });
-        await sleep(500);
+        await sleep(1500);
+        // memory once background work (LOD/M4) has settled: worker arrays + GPU, MB
+        const mem = await page.evaluate(() => window.__bench.gd()._hyperplot?.lastFrame?.mem ?? null);
+        if (mem) Object.assign(row, { workerMB: Math.round(mem.cpu / 2 ** 20), gpuMB: Math.round(mem.gpu / 2 ** 20) });
 
         // pan: real drag, ~60 Hz pointer
         const r = await page.evaluate(() => window.__bench.plotRect());
@@ -87,6 +92,7 @@ for (const mode of modes) {
           panWorkerFps: pan.workerFps === null ? null : Math.round(pan.workerFps),
           panLongTasks: pan.longTasks,
           panLongestMs: Math.round(pan.longestTaskMs),
+          ...(pan.loaf?.length ? { panLoaf: pan.loaf } : {}),
         });
 
         // hover latency at points along the dense centre band

@@ -1,27 +1,42 @@
 /// <reference lib="webworker" />
-import type { MainToWorker, TraceStyle, ViewState, WorkerToMain } from '../engine/protocol';
-import { Renderer, analyse, emptyTrace, type TraceData } from './renderer';
+/**
+ * The shared render worker: one WebGL2 context on a worker-owned
+ * OffscreenCanvas serves every chart on the page. Each chart renders at its
+ * own size and the frame is transferred to the main thread as an ImageBitmap.
+ */
+import type { Column, MainToWorker, TraceStyle, ViewState, WorkerToMain } from '../engine/protocol';
+import { Renderer, analyse, analyseGrid, emptyTrace, ingestColumn, ingestImplicit, type TraceData } from './renderer';
+import { warmUp } from './warmup';
 
 const ctx = self as unknown as DedicatedWorkerGlobalScope;
 
 /** Max time per background slice so frames keep flowing. */
 const SLICE_MS = 6;
 
+interface ChartState {
+  id: number;
+  traces: (TraceData | undefined)[];
+  styles: TraceStyle[];
+  view: ViewState | null;
+  frameId: number;
+  dirty: boolean;
+  paused: boolean;
+  /** render serial, used to know whether a trace's id buffer is current */
+  serial: number;
+  /** a frame has been sent (the first one skips the vsync wait) */
+  shown: boolean;
+}
+
 let renderer: Renderer | null = null;
-const traces: (TraceData | undefined)[] = [];
-let styles: TraceStyle[] = [];
-let view: ViewState | null = null;
-let frameId = 0;
+const charts = new Map<number, ChartState>();
 let frameQueued = false;
 
-function post(m: WorkerToMain) {
-  ctx.postMessage(m);
+function post(m: WorkerToMain, transfer: Transferable[] = []) {
+  ctx.postMessage(m, transfer);
 }
 
 const raf: (cb: () => void) => void =
-  typeof ctx.requestAnimationFrame === 'function'
-    ? (cb) => ctx.requestAnimationFrame(cb)
-    : (cb) => setTimeout(cb, 16);
+  typeof ctx.requestAnimationFrame === 'function' ? (cb) => ctx.requestAnimationFrame(cb) : (cb) => setTimeout(cb, 16);
 
 function requestFrame() {
   if (frameQueued) return;
@@ -29,16 +44,82 @@ function requestFrame() {
   raf(frame);
 }
 
-function frame() {
-  frameQueued = false;
-  if (!renderer || !view || !renderer.alive) return;
-  const t0 = performance.now();
-  const { lod, pending } = renderer.render(view, traces, styles);
-  post({ t: 'frame', info: { frameId, cpuMs: performance.now() - t0, lod, gpu: { ...renderer.gpuMs } } });
-  if (pending) schedulePump();
+/** A chart's first frame renders as soon as possible instead of at the next vsync. */
+const nowChannel = new MessageChannel();
+nowChannel.port1.onmessage = () => frame();
+function frameNow() {
+  nowChannel.port2.postMessage(0);
 }
 
-// Background work (incremental M4) in short slices between frames.
+/** Warm-up runs once, when the shaders are ready and before any chart needs the GPU. */
+let warmed = false;
+function warmWhenReady() {
+  if (warmed || !renderer || !renderer.alive) return;
+  if (!renderer.programsReady()) {
+    setTimeout(warmWhenReady, 4);
+    return;
+  }
+  warmed = true;
+  try {
+    warmUp(renderer);
+  } catch {
+    // best effort: a real chart simply pays the first-draw cost
+  }
+}
+
+function markDirty(c: ChartState) {
+  c.dirty = true;
+  requestFrame();
+}
+
+function frame() {
+  frameQueued = false;
+  if (!renderer || !renderer.alive) return;
+  warmed = true; // a real chart is drawing; no warm-up needed any more
+  // shaders compile off-thread (KHR_parallel_shader_compile); wait for them
+  if (!renderer.programsReady()) {
+    requestFrame();
+    return;
+  }
+  for (const c of charts.values()) {
+    if (!c.dirty || c.paused || !c.view) continue;
+    c.dirty = false;
+    c.shown = true;
+    c.serial++;
+    const t0 = performance.now();
+    const { lod, pending } = renderer.render(c.view, c.traces, c.styles, c.serial);
+    const bitmap = renderer.canvas.transferToImageBitmap();
+    post(
+      {
+        t: 'frame',
+        chart: c.id,
+        info: { frameId: c.frameId, cpuMs: performance.now() - t0, lod, gpu: { ...renderer.gpuMs }, mem: renderer.memory(c.traces) },
+        bitmap,
+      },
+      [bitmap],
+    );
+    if (pending) schedulePump();
+    requestResiduals(c);
+  }
+}
+
+/** Ask the main thread for float64 data of traces the view has zoomed past float32 precision. */
+function requestResiduals(c: ChartState) {
+  c.traces.forEach((t, i) => {
+    if (!t || t.loState !== 'wanted') return;
+    t.loState = 'requested';
+    t.loGot.x = t.loGot.y = 0;
+    post({ t: 'precise', chart: c.id, trace: i, gen: t.gen });
+  });
+}
+
+function maybeResidualsReady(c: ChartState, t: TraceData) {
+  if (t.loState !== 'requested' || t.loGot.x < t.n || t.loGot.y < t.n) return;
+  renderer?.residualsReady(t);
+  markDirty(c);
+}
+
+// Background work (incremental M4, LOD pyramids) in short slices between frames.
 let pumpQueued = false;
 const channel = new MessageChannel();
 channel.port1.onmessage = pump;
@@ -50,92 +131,126 @@ function schedulePump() {
 function pump() {
   pumpQueued = false;
   if (!renderer) return;
-  if (renderer.work(traces, performance.now() + SLICE_MS)) requestFrame();
-  if (renderer.hasPendingWork(traces)) schedulePump();
-}
-
-function traceFor(index: number, gen: number, total: number): TraceData {
-  let t = traces[index];
-  if (!t || t.gen !== gen) {
-    if (t && renderer) renderer.releaseGpu(t);
-    t = traces[index] = emptyTrace(gen, total);
+  const deadline = performance.now() + SLICE_MS;
+  let more = false;
+  for (const c of charts.values()) {
+    if (renderer.work(c.traces, deadline)) markDirty(c);
+    more = more || renderer.hasPendingWork(c.traces);
   }
-  return t;
+  if (more) schedulePump();
 }
 
-function maybeFinalize(index: number, t: TraceData) {
-  if (t.ready || t.gotX < t.n || t.gotY < t.n) return;
+function chart(id: number): ChartState | undefined {
+  return charts.get(id);
+}
+
+function traceFor(c: ChartState, index: number, gen: number): TraceData | undefined {
+  const t = c.traces[index];
+  return t && t.gen === gen ? t : undefined;
+}
+
+function maybeFinalize(c: ChartState, index: number, t: TraceData) {
+  if (t.ready) return;
+  for (const col of t.cols) if (t.got[col] < t.n) return;
   t.ready = true;
   t.ext = analyse(t, index);
-  post({ t: 'extents', ext: t.ext });
-  requestFrame();
+  post({ t: 'extents', chart: c.id, ext: t.ext });
+  markDirty(c);
 }
 
 ctx.onmessage = (e: MessageEvent<MainToWorker>) => {
   const m = e.data;
+  if (m.t === 'init') {
+    try {
+      const canvas = new OffscreenCanvas(1, 1);
+      renderer = new Renderer(canvas, () => {
+        for (const c of charts.values()) {
+          for (const t of c.traces) if (t) renderer!.forgetGpu(t);
+          markDirty(c);
+        }
+      });
+      post({ t: 'ready', renderer: renderer.rendererName, maxPointSize: renderer.maxPointSize });
+      if (m.warm) warmWhenReady();
+    } catch (err) {
+      post({ t: 'fatal', message: String((err as Error)?.message ?? err) });
+    }
+    return;
+  }
+  if (m.t === 'chart') {
+    if (m.op === 'create') {
+      charts.set(m.chart, { id: m.chart, traces: [], styles: [], view: null, frameId: 0, dirty: false, paused: false, serial: 0, shown: false });
+    } else {
+      const c = charts.get(m.chart);
+      if (c && renderer) for (const t of c.traces) if (t) renderer.releaseGpu(t);
+      charts.delete(m.chart);
+    }
+    return;
+  }
+  const c = chart(m.chart);
+  if (!c) return;
   switch (m.t) {
-    case 'init': {
-      try {
-        renderer = new Renderer(m.canvas, () => {
-          for (const t of traces) if (t) renderer!.forgetGpu(t);
-          requestFrame();
-        });
-        post({ t: 'ready', renderer: renderer.rendererName, maxPointSize: renderer.maxPointSize });
-      } catch (err) {
-        post({ t: 'fatal', message: String((err as Error)?.message ?? err) });
-      }
+    case 'begin': {
+      const old = c.traces[m.trace];
+      if (old && renderer) renderer.releaseGpu(old);
+      c.traces[m.trace] = emptyTrace(m.gen, m.n, m.cols);
       break;
     }
     case 'column': {
-      const t = traceFor(m.trace, m.gen, m.total);
-      const key = m.col;
-      if (m.offset === 0 && m.data.length === m.total) {
-        t[key] = m.data;
-      } else {
-        if (!t[key]) t[key] = new Float64Array(m.total);
-        t[key]!.set(m.data, m.offset);
-      }
-      if (key === 'x') t.gotX += m.data.length;
-      else t.gotY += m.data.length;
-      maybeFinalize(m.trace, t);
+      const t = traceFor(c, m.trace, m.gen);
+      if (!t) break;
+      ingestColumn(t, m.col, m.offset, m.data, m.lo);
+      if (m.lo) maybeResidualsReady(c, t);
+      else maybeFinalize(c, m.trace, t);
       break;
     }
     case 'implicit': {
-      const t = traceFor(m.trace, m.gen, m.total);
-      const arr = new Float64Array(m.total);
-      for (let i = 0; i < m.total; i++) arr[i] = m.v0 + m.dv * i;
-      t[m.col] = arr;
-      if (m.col === 'x') t.gotX = m.total;
-      else t.gotY = m.total;
-      maybeFinalize(m.trace, t);
+      const t = traceFor(c, m.trace, m.gen);
+      if (!t) break;
+      ingestImplicit(t, m.col as Column, m.v0, m.dv, m.lo);
+      if (m.lo) maybeResidualsReady(c, t);
+      else maybeFinalize(c, m.trace, t);
+      break;
+    }
+    case 'grid': {
+      const old = c.traces[m.trace];
+      if (old && renderer) renderer.releaseGpu(old);
+      const t = emptyTrace(m.gen, m.rows * m.cols, []);
+      t.grid = { rows: m.rows, cols: m.cols, z: m.z, xEdges: m.xEdges, yEdges: m.yEdges };
+      t.ready = true;
+      t.ext = analyseGrid(t, m.trace);
+      c.traces[m.trace] = t;
+      post({ t: 'extents', chart: c.id, ext: t.ext });
+      markDirty(c);
       break;
     }
     case 'traces': {
-      styles = m.styles;
-      for (let i = styles.length; i < traces.length; i++) {
-        const t = traces[i];
+      c.styles = m.styles;
+      for (let i = c.styles.length; i < c.traces.length; i++) {
+        const t = c.traces[i];
         if (t && renderer) renderer.releaseGpu(t);
       }
-      traces.length = Math.min(traces.length, styles.length);
-      requestFrame();
+      c.traces.length = Math.min(c.traces.length, c.styles.length);
+      markDirty(c);
       break;
     }
     case 'view': {
-      view = m.view;
-      frameId = m.frameId;
-      requestFrame();
+      c.view = m.view;
+      c.frameId = m.frameId;
+      c.dirty = true;
+      if (!c.shown && c.traces.some((t) => t?.ready)) frameNow();
+      else requestFrame();
+      break;
+    }
+    case 'pause': {
+      c.paused = m.paused;
+      if (!m.paused) markDirty(c);
       break;
     }
     case 'hover': {
-      const hit = renderer && view ? renderer.pick(view, traces, styles, m.px, m.py, m.radius) : null;
-      post({ t: 'hover', id: m.id, hit });
-      break;
-    }
-    case 'dispose': {
-      if (renderer) for (const t of traces) if (t) renderer.releaseGpu(t);
-      traces.length = 0;
-      renderer = null;
-      ctx.close();
+      const ok = renderer && c.view && renderer.programsReady();
+      const hit = ok ? renderer!.pick(c.view!, c.traces, c.styles, m.px, m.py, m.radius, c.serial) : null;
+      post({ t: 'hover', chart: c.id, id: m.id, hit });
+      requestResiduals(c);
       break;
     }
   }

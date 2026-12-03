@@ -43,6 +43,10 @@ describe('auto ticks (plotly.js 4.3.1 behaviour)', () => {
     expect(labels(axis([0, 2e6], 640, 'x', { exponentformat: 'e', showexponent: 'last' }))).toEqual(['0', '0.5', '1', '1.5', '2e+6']);
   });
 
+  it('keeps ticks just inside the range edges (expandRange epsilon 1e-4)', () => {
+    expect(labels(axis([0.0005, 10], 600))).toEqual(['0', '2', '4', '6', '8', '10']);
+  });
+
   it('does not accumulate float error', () => {
     expect(increment(0.1, 0.2)).toBe(0.3);
     expect(labels(axis([0, 1], 640))).toEqual(['0', '0.2', '0.4', '0.6', '0.8', '1']);

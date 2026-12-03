@@ -105,3 +105,16 @@ export function isDark(c: RGBA): boolean {
 export function contrast(c: RGBA): string {
   return isDark(c) ? 'rgb(255, 255, 255)' : 'rgb(68, 68, 68)';
 }
+
+/** Color.combine: composite `front` over `back` (a translucent back is flattened against white). */
+export function combine(front: RGBA, back: RGBA | null = WHITE): RGBA {
+  const fa = front[3];
+  if (fa >= 1) return [front[0], front[1], front[2], 1];
+  const b = back ?? WHITE;
+  const ba = b[3];
+  const over = (f: number, bv: number) => (ba >= 1 ? bv : 1 - ba + bv * ba) * (1 - fa) + f * fa;
+  return [over(front[0], b[0]), over(front[1], b[1]), over(front[2], b[2]), 1];
+}
+
+/** Color.defaultLine */
+export const DEFAULT_LINE_RGBA: RGBA = DEFAULT_LINE;

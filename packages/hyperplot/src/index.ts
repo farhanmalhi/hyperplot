@@ -26,6 +26,21 @@ import {
 } from './api/plotly';
 import { report, setPlotlyLoader } from './api/fallback';
 import { checkFigure } from './api/capabilities';
+import { engineOptions, prewarm, schedulePrewarm } from './engine/host';
+
+/**
+ * Page-wide settings. Call right after import:
+ * - `workerUrl`: default worker URL for every chart (strict CSP `worker-src`);
+ * - `prewarm: false`: don't start the worker when the browser is idle after import.
+ */
+export function configure(opts: { workerUrl?: string; prewarm?: boolean }) {
+  if (opts.workerUrl !== undefined) engineOptions.workerUrl = opts.workerUrl;
+  if (opts.prewarm !== undefined) engineOptions.prewarm = opts.prewarm;
+}
+export { prewarm };
+
+// start the shared worker while the page is idle, so the first chart is fast
+schedulePrewarm();
 
 export {
   Plots,
@@ -74,7 +89,7 @@ const Plotly = {
   validate,
   version,
   /** Hyperplot extras (not part of Plotly's API) */
-  Hyperplot: { report, setPlotlyLoader, checkFigure },
+  Hyperplot: { report, setPlotlyLoader, checkFigure, configure, prewarm },
 };
 
 export default Plotly;

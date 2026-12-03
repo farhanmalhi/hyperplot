@@ -12,8 +12,9 @@ describe('capability manifest', () => {
   });
 
   it('names each unsupported attribute', () => {
-    const r = checkFigure([{ type: 'bar', x: [1], y: [1] }, { x: [1], y: [1], marker: { color: [1, 2] }, line: { dash: 'dot' } }], {
-      xaxis: { type: 'log', rangebreaks: [] },
+    // numeric marker.color arrays are accelerated (colour scales); per-point CSS colours are not yet
+    const r = checkFigure([{ type: 'bar', x: [1], y: [1] }, { x: [1], y: [1], marker: { color: ['red', 'blue'] }, line: { dash: 'dot' } }], {
+      xaxis: { type: 'multicategory', rangebreaks: [] },
       annotations: [],
     });
     expect(r.reasons).toEqual(
@@ -24,9 +25,20 @@ describe('capability manifest', () => {
         'layout.xaxis.type',
         'layout.xaxis.rangebreaks',
         'layout.annotations',
-        'layout.showlegend (legend)',
       ]),
     );
+  });
+
+  it('accelerates the legend; unported legend features fall back', () => {
+    const traces = [
+      { type: 'scattergl', y: [1, 2], name: 'a', legendgroup: 'g', legendrank: 2 },
+      { type: 'scattergl', y: [2, 1], name: 'b', visible: 'legendonly' },
+      { type: 'heatmap', z: [[1, 2]], showlegend: true },
+    ];
+    const ok = checkFigure(traces, { legend: { orientation: 'h', x: 0, y: -0.2, title: { text: 'Lots', side: 'top' }, itemclick: 'toggleothers', traceorder: 'grouped+reversed' } });
+    expect(ok.reasons.filter((s) => !s.startsWith('environment'))).toEqual([]);
+    const bad = checkFigure([{ y: [1], legendgrouptitle: { text: 'G' } }, { y: [2], legend: 'legend2' }], { legend2: {}, legend: { traceorder: 'sideways' } });
+    expect(bad.reasons).toEqual(expect.arrayContaining(['data[0].legendgrouptitle', 'data[1].legend', 'layout.legend2', 'layout.legend.traceorder']));
   });
 
   it('routes date strings and categories away from linear axes', () => {

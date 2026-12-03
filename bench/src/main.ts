@@ -20,22 +20,61 @@ try {
   }).observe({ type: 'longtask', buffered: true });
 } catch {}
 
+/** Long Animation Frames (Chromium): which scripts made a slow frame, for attributing long tasks. */
+const loafs: { start: number; duration: number; blocking: number; scripts: string[] }[] = [];
+try {
+  new PerformanceObserver((list) => {
+    for (const e of list.getEntries() as any[]) {
+      if (e.duration < 50) continue;
+      loafs.push({
+        start: e.startTime,
+        duration: Math.round(e.duration),
+        blocking: Math.round(e.blockingDuration ?? 0),
+        scripts: (e.scripts ?? []).map(
+          (s: any) => `${s.invokerType}:${s.invoker} ${Math.round(s.duration)}ms ${String(s.sourceURL).split('/').pop()}:${s.sourceFunctionName}`,
+        ),
+      });
+    }
+  }).observe({ type: 'long-animation-frame', buffered: true });
+} catch {}
+
 function raf() {
   return new Promise<number>((r) => requestAnimationFrame(r));
 }
 
 let current: Lib = 'hyperplot';
 
-async function setup(lib: Lib, n: number, mode: 'markers' | 'lines', dragmode: 'zoom' | 'pan' = 'pan') {
+type Mode = 'markers' | 'lines' | 'heatmap' | 'markers-color';
+function traceFor(n: number, mode: Mode, extra: Record<string, unknown>) {
+  if (mode === 'heatmap') {
+    // square matrix of n cells, typed rows
+    const side = Math.round(Math.sqrt(n));
+    const z = Array.from({ length: side }, (_, r) => {
+      const row = new Float64Array(side);
+      for (let c = 0; c < side; c++) row[c] = Math.sin(c / 50) * Math.cos(r / 70) * 50 + 50 + ((r * 31 + c * 17) % 13);
+      return row;
+    });
+    return { type: 'heatmap', z, colorscale: 'Viridis', ...extra };
+  }
+  const { x, y } = mode === 'lines' ? walk(n) : clusters(n);
+  if (mode === 'markers-color') {
+    const c = new Float64Array(n);
+    for (let i = 0; i < n; i++) c[i] = x[i] + y[i];
+    return { type: 'scattergl', mode: 'markers', x, y, marker: { color: c, colorscale: 'Viridis' }, ...extra };
+  }
+  return { type: 'scattergl', mode, x, y, ...extra };
+}
+
+async function setup(lib: Lib, n: number, mode: Mode, dragmode: 'zoom' | 'pan' = 'pan', extra: Record<string, unknown> = {}) {
   const P = libs[current];
   if (gd._fullLayout || gd._hyperplotEngine) P.purge(gd);
   gd.innerHTML = '';
   current = lib;
-  const { x, y } = mode === 'markers' ? clusters(n) : walk(n);
+  const trace = traceFor(n, mode, extra);
   await raf();
   const ltBefore = longTasks.length;
   const t0 = performance.now();
-  await libs[lib].newPlot(gd, [{ type: 'scattergl', mode, x, y }], { width: 900, height: 500, dragmode }, { scrollZoom: true });
+  await libs[lib].newPlot(gd, [trace], { width: 900, height: 500, dragmode }, { scrollZoom: true });
   const tResolved = performance.now();
   await raf();
   await raf();
@@ -50,6 +89,7 @@ async function setup(lib: Lib, n: number, mode: 'markers' | 'lines', dragmode: '
     longTasks: lt.length,
     longestTaskMs: lt.reduce((m, e) => Math.max(m, e.duration), 0),
     lod: gd._hyperplot?.lastFrame?.lod ?? null,
+    mem: gd._hyperplot?.lastFrame?.mem ?? null,
     engine: gd._hyperplotEngine ?? 'plotly',
   };
 }
@@ -69,9 +109,9 @@ function startCount() {
   const host = gd._hyperplot?.host;
   if (host && !host.__counted) {
     const prev = host.onFrame;
-    host.onFrame = (info: unknown) => {
+    host.onFrame = (info: unknown, bitmap: unknown) => {
       if (counting) workerFrames++;
-      prev(info);
+      prev(info, bitmap);
     };
     host.__counted = true;
   }
@@ -86,7 +126,9 @@ function stopCount() {
   counting = false;
   const sec = (performance.now() - countStart) / 1000;
   const lt = longTasks.slice(ltStart);
+  const t0 = countStart;
   return {
+    loaf: loafs.filter((l) => l.start >= t0),
     seconds: sec,
     mainFps: mainFrames / sec,
     workerFps: gd._hyperplot ? workerFrames / sec : null,
@@ -98,6 +140,8 @@ function stopCount() {
 /** Resolve on the next plotly_hover (or null after timeout). */
 function nextHover(timeout = 2000) {
   const t0 = performance.now();
+  // a chart that never finished plotting has no event API: count a miss
+  if (typeof gd.on !== 'function') return Promise.resolve(null);
   return new Promise<number | null>((resolve) => {
     let done = false;
     const h = () => {
@@ -122,21 +166,23 @@ function plotRect() {
 }
 
 /** Render an arbitrary small figure (parity checks for titles, styles, layout). */
-async function figure(lib: Lib, data: object[], layout: object) {
+async function figure(lib: Lib, data: object[], layout: object, config: object = {}) {
   const P = libs[current];
   if (gd._fullLayout || gd._hyperplotEngine) P.purge(gd);
   gd.innerHTML = '';
   current = lib;
-  await libs[lib].newPlot(gd, data, layout);
+  await libs[lib].newPlot(gd, data, layout, config);
   return gd._hyperplotEngine ?? 'plotly';
 }
 const relayout = (u: object) => libs[current].relayout(gd, u);
 const gpu = () => gd._hyperplot?.lastFrame?.gpu ?? null;
+(window as any).__libs = libs;
+(window as any).__data = { clusters, walk };
 (window as any).__bench = { setup, figure, startCount, stopCount, nextHover, plotRect, relayout, gpu, gd: () => gd };
 
 document.getElementById('go')!.onclick = async () => {
   const lib = (document.getElementById('lib') as HTMLSelectElement).value as Lib;
-  const mode = (document.getElementById('mode') as HTMLSelectElement).value as 'markers' | 'lines';
+  const mode = (document.getElementById('mode') as HTMLSelectElement).value as Mode;
   const n = Number((document.getElementById('n') as HTMLSelectElement).value);
   const pan = (document.getElementById('pan') as HTMLInputElement).checked;
   out.textContent = 'plotting…';

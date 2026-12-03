@@ -43,6 +43,24 @@ class Emitter {
     for (const fn of list.slice()) fn(...args);
     return true;
   }
+  /** lib/events.js triggerHandler: call every handler, return the last one's value */
+  trigger(name: string, args: unknown[]): unknown {
+    const list = this.map.get(name);
+    let out: unknown;
+    if (list) for (const fn of list.slice()) out = fn(...args);
+    return out;
+  }
+}
+
+/**
+ * Events.triggerHandler: emit `name` and return the last handler's return
+ * value (Plotly cancels legend clicks when it is `false`).
+ */
+export function triggerHandler(gd: GraphDiv, name: string, data: unknown): unknown {
+  const ev = gd._ev;
+  if (ev instanceof Emitter) return ev.trigger(name, [data]);
+  gd.emit?.(name, data);
+  return undefined;
 }
 
 export function initEvents(el: HTMLElement): GraphDiv {

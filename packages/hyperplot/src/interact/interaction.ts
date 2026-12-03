@@ -15,6 +15,10 @@ type Obj = Record<string, any>;
 export class Interaction {
   private start: { x: number; y: number; xr: [number, number]; yr: [number, number] } | null = null;
   private mode: 'none' | 'zoom' | 'pan' = 'none';
+  /** a zoom or pan drag is in progress (Plotly's gd._dragged) */
+  get busy(): boolean {
+    return this.mode !== 'none';
+  }
   private zoomAxes: 'x' | 'y' | 'xy' | null = null;
   private box = { x0: 0, x1: 0, y0: 0, y1: 0 };
   private dragged = false;
@@ -22,8 +26,11 @@ export class Interaction {
   private hoverPending: { px: number; py: number; evt: PointerEvent } | null = null;
   private hoverRaf = 0;
   private hoverSeq = 0;
-  private current: HoverHit | null = null;
+  private current: { key: string } | null = null;
   private wheelTimer: ReturnType<typeof setTimeout> | null = null;
+  /** recent pointer samples for inertial pan */
+  private samples: { t: number; x: number; y: number }[] = [];
+  private glide = 0;
   private off: (() => void)[] = [];
 
   constructor(private chart: Chart) {
@@ -40,6 +47,17 @@ export class Interaction {
       if (!this.start) this.unhover(e);
     });
     on(drag, 'wheel', (e) => this.wheel(e), { passive: false });
+    const box = chart.overlay.svgContainer;
+    const onKey = (e: KeyboardEvent) => {
+      if (!chart.features().undo || !(e.ctrlKey || e.metaKey)) return;
+      const k = e.key.toLowerCase();
+      if (k === 'z' && !e.shiftKey) chart.undo();
+      else if ((k === 'z' && e.shiftKey) || k === 'y') chart.redo();
+      else return;
+      e.preventDefault();
+    };
+    box.addEventListener('keydown', onKey);
+    this.off.push(() => box.removeEventListener('keydown', onKey));
   }
 
   private get gd() {
@@ -54,7 +72,8 @@ export class Interaction {
   private local(e: PointerEvent | WheelEvent) {
     const r = this.chart.overlay.svgContainer.getBoundingClientRect();
     const s = this.fl._size;
-    return { x: e.clientX - r.left - s.l, y: e.clientY - r.top - s.t };
+    // Plotly reads MouseEvent coordinates, which browsers report in whole pixels
+    return { x: Math.floor(e.clientX) - r.left - s.l, y: Math.floor(e.clientY) - r.top - s.t };
   }
 
   private down(e: PointerEvent) {
@@ -64,12 +83,15 @@ export class Interaction {
     this.start = { x: p.x, y: p.y, xr: [...fl.xaxis.range] as [number, number], yr: [...fl.yaxis.range] as [number, number] };
     this.dragged = false;
     this.mode = 'none';
+    cancelAnimationFrame(this.glide);
+    this.samples = [{ t: performance.now(), x: p.x, y: p.y }];
+    // keyboard shortcuts (undo/redo, arrows) work right after a click
+    this.chart.overlay.svgContainer.focus({ preventScroll: true });
     try {
       (e.target as Element).setPointerCapture(e.pointerId);
     } catch {
       // synthetic events (tests, automation) have no capturable pointer
     }
-    this.clearHover(e);
   }
 
   private move(e: PointerEvent) {
@@ -80,7 +102,11 @@ export class Interaction {
     const p = this.local(e);
     const dx = p.x - this.start.x;
     const dy = p.y - this.start.y;
+    this.samples.push({ t: performance.now(), x: p.x, y: p.y });
+    if (this.samples.length > 8) this.samples.shift();
     if (!this.dragged && Math.hypot(dx, dy) < MINDRAG) return;
+    // a click keeps the hover; a drag clears it
+    if (!this.dragged) this.clearHover(e);
     this.dragged = true;
     const dragmode = this.fl.dragmode;
     if (dragmode === 'pan') this.pan(this.start, dx, dy, 'relayouting');
@@ -99,7 +125,7 @@ export class Interaction {
     if (this.dragged) {
       if (this.mode === 'pan') {
         const p = this.local(e);
-        this.pan(start, p.x - start.x, p.y - start.y, 'relayout');
+        if (!this.startGlide(start, p.x - start.x, p.y - start.y)) this.pan(start, p.x - start.x, p.y - start.y, 'relayout');
       } else if (this.mode === 'zoom') {
         this.zoomEnd();
       }
@@ -163,6 +189,41 @@ export class Interaction {
     });
   }
 
+  /** Inertial pan (opt-in): keep moving with the release velocity, decaying. */
+  private startGlide(start: { xr: [number, number]; yr: [number, number] }, dx: number, dy: number): boolean {
+    if (!this.chart.features().inertia) return false;
+    const now = performance.now();
+    const recent = this.samples.filter((s) => now - s.t < 80);
+    if (recent.length < 2) return false;
+    const a = recent[0];
+    const b = recent[recent.length - 1];
+    const dt = Math.max(1, b.t - a.t);
+    let vx = (b.x - a.x) / dt;
+    let vy = (b.y - a.y) / dt;
+    if (Math.hypot(vx, vy) < 0.3) return false;
+    let ox = dx;
+    let oy = dy;
+    let last = now;
+    const step = () => {
+      const t = performance.now();
+      const ms = t - last;
+      last = t;
+      ox += vx * ms;
+      oy += vy * ms;
+      const decay = Math.pow(0.94, ms / 16);
+      vx *= decay;
+      vy *= decay;
+      if (Math.hypot(vx, vy) < 0.02) {
+        this.pan(start, ox, oy, 'relayout');
+        return;
+      }
+      this.pan(start, ox, oy, 'relayouting');
+      this.glide = requestAnimationFrame(step);
+    };
+    this.glide = requestAnimationFrame(step);
+    return true;
+  }
+
   private zoomEnd() {
     this.chart.overlay.zoombox(this.fl, null);
     const axes = this.zoomAxes;
@@ -172,7 +233,7 @@ export class Interaction {
     const b = this.box;
     const xr: [number, number] | null = axes === 'y' ? null : [xa.p2l(b.x0), xa.p2l(b.x1)];
     const yr: [number, number] | null = axes === 'x' ? null : [ya.p2l(b.y1), ya.p2l(b.y0)];
-    this.chart.guiRanges(xr, yr, 'relayout');
+    this.chart.animateRanges(xr, yr);
   }
 
   private pan(base: { xr: [number, number]; yr: [number, number] }, dx: number, dy: number, phase: 'relayouting' | 'relayout') {
@@ -237,26 +298,33 @@ export class Interaction {
     const seq = ++this.hoverSeq;
     const hit = await this.chart.host.hover(px, py, this.fl.hoverdistance);
     if (seq !== this.hoverSeq || this.start || this.chart.destroyed) return;
-    if (!hit) {
+    // closest mode: a scatter point within reach wins; otherwise the heatmap cell under the cursor
+    const hm = hit ? null : this.chart.heatmapHover(px, py);
+    if (!hit && !hm) {
       this.unhover(evt);
       return;
     }
-    const changed = !this.current || this.current.trace !== hit.trace || this.current.index !== hit.index;
-    this.current = hit;
-    const label = this.chart.hoverLabel(hit);
-    this.chart.overlay.hover(label, this.fl);
+    const key = hit ? `pt:${hit.trace}:${hit.index}` : hm!.key;
+    const changed = !this.current || this.current.key !== key;
+    // fx/hover.js: moving from one point to another unhovers the old one first
+    if (changed && this.current && this.gd._hoverdata) {
+      this.gd.emit('plotly_unhover', { event: evt, points: this.gd._hoverdata });
+    }
+    this.current = { key };
+    this.chart.overlay.hover(hit ? this.chart.hoverLabel(hit) : hm!.label, this.fl);
     if (!changed) return;
     const xa = this.fl.xaxis;
     const ya = this.fl.yaxis;
-    const points = [this.chart.eventPoint(hit)];
+    const points = [hit ? this.chart.eventPoint(hit) : hm!.point];
     this.gd._hoverdata = points;
     this.gd.emit('plotly_hover', {
       event: evt,
       points,
       xaxes: [xa],
       yaxes: [ya],
-      xvals: [xa.p2l(px)],
-      yvals: [ya.p2l(py)],
+      // helpers.c2dApply: date strings on date axes
+      xvals: [xa.c2d(xa.p2c(px))],
+      yvals: [ya.c2d(ya.p2c(py))],
       // plotly.js 4: cursor position relative to the graph div (points[i].xPixel is the point)
       xPixel: xa._offset + px,
       yPixel: ya._offset + py,
@@ -280,14 +348,26 @@ export class Interaction {
   private click(evt: PointerEvent) {
     const p = this.local(evt);
     if (this.fl.hovermode === false) return;
+    // fx/click.js: re-run hover at the click position, then emit with its coordinates
     void this.chart.host.hover(p.x, p.y, this.fl.hoverdistance).then((hit) => {
-      if (!hit || this.chart.destroyed) return;
-      const fl = this.fl;
+      if (this.chart.destroyed) return;
+      const hm = hit ? null : this.chart.heatmapHover(p.x, p.y);
+      if (!hit && !hm) return;
+      const xa = this.fl.xaxis;
+      const ya = this.fl.yaxis;
+      const points = [hit ? this.chart.eventPoint(hit) : hm!.point];
+      this.gd._hoverdata = points;
+      // plotly.js 4.3.1 only fills axes/vals when layout.clickanywhere is on
+      // (charts using clickanywhere render with Plotly); the keys are present either way
       this.gd.emit('plotly_click', {
+        points,
         event: evt,
-        points: [this.chart.eventPoint(hit)],
-        xPixel: fl.xaxis._offset + p.x,
-        yPixel: fl.yaxis._offset + p.y,
+        xaxes: undefined,
+        yaxes: undefined,
+        xvals: undefined,
+        yvals: undefined,
+        xPixel: xa._offset + p.x,
+        yPixel: ya._offset + p.y,
       });
     });
   }
@@ -296,6 +376,7 @@ export class Interaction {
     for (const f of this.off) f();
     this.off = [];
     if (this.hoverRaf) cancelAnimationFrame(this.hoverRaf);
+    cancelAnimationFrame(this.glide);
     if (this.wheelTimer) clearTimeout(this.wheelTimer);
   }
 }

@@ -1,7 +1,7 @@
 // Verify the migrated app: engines per chart, hover/relayout events reach React props.
-import { chromium } from 'playwright';
+import { launch } from '../../bench/browser.mjs';
 const out = process.argv[2] ?? '.';
-const browser = await chromium.launch({ args: ['--use-angle=metal', '--enable-gpu'] });
+const browser = await launch();
 const page = await browser.newPage({ viewport: { width: 900, height: 1000 } });
 const logs = [];
 page.on('console', (m) => { if (!m.text().includes('[vite]')) logs.push(`[${m.type()}] ${m.text()}`); });

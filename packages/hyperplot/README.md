@@ -2,7 +2,7 @@
 
 GPU-accelerated charts with the Plotly.js API. Charts render in a Web Worker on WebGL2, so the page stays responsive at tens of millions of points. Charts it can't accelerate yet fall back to real Plotly, per chart, automatically.
 
-> **Status: prototype (0.x).** Accelerated today: `scatter` / `scattergl` with `lines`, `markers` or `lines+markers` on linear axes (single subplot, no legend). Everything else falls back to Plotly.
+> **Status: prototype (0.x).** Accelerated today, on a single subplot: `scatter` / `scattergl` (lines, markers, colour-scaled and translucent markers) and `heatmap`, on linear, log, date and category axes, with the legend, `hovertemplate`, Plotly's modebar, image export and colour bars. Tested in Chromium, Firefox and WebKit (Safari). Everything else (subplots, other trace types) falls back to Plotly.
 
 ```sh
 npm install hyperplot
@@ -67,6 +67,20 @@ Set under `config.hyperplot`:
 | `onFallback(reasons)` | Called with attribute paths such as `layout.xaxis.type` |
 | `engine: 'plotly'` | Force Plotly for this chart |
 | `workerUrl` | Load the worker from a same-origin URL (copy `hyperplot/worker.js`) for strict CSP `worker-src` |
+| `ui: 'modern'` | Opt-in modern UI: automatic dark theme, level-of-detail badge, undo/redo zoom, inertial pan, animated zoom |
+| `theme: 'light' \| 'dark' \| 'auto'` | Theme only (`'auto'` follows `prefers-color-scheme`) |
+| `lodBadge`, `undo`, `inertia`, `animate` | Turn on single modern features |
+
+CSS custom properties (`--hp-paper`, `--hp-plot`, `--hp-font`, `--hp-font-family`, `--hp-grid`, `--hp-zeroline`, `--hp-line`, `--hp-colorway`) on the chart or an ancestor fill styling the figure leaves unset.
+
+Every chart on a page shares one worker and one WebGL context, so dashboards are not limited by the browser's context cap, and charts scrolled out of view stop rendering. The worker starts while the page is idle after import, so the first chart doesn't wait for it. Page-wide settings go through `configure` right after import:
+
+```js
+import Plotly, { configure } from 'hyperplot';
+configure({ prewarm: false, workerUrl: '/assets/hyperplot-worker.js' }); // both optional
+```
+
+Charts are keyboard accessible: Tab to a chart, then use the arrow keys to move between points (values are announced to screen readers), +/− to zoom, Shift+arrows to pan, and Esc to leave.
 
 Strict CSP: allow `worker-src blob:` (or use `workerUrl`), and on pages that enforce Trusted Types add `trusted-types hyperplot`. If the worker can't start, the chart falls back to Plotly instead of failing.
 

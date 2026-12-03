@@ -25,7 +25,7 @@ async function pan(label) {
       const sv = host.setView.bind(host);
       host.setView = (v) => { window.__views++; return sv(v); };
       const of = host.onFrame;
-      host.onFrame = (info) => { window.__cpu.push(info.cpuMs); of(info); };
+      host.onFrame = (info, bitmap) => { window.__cpu.push(info.cpuMs); of(info, bitmap); };
       host.__viewHooked = true;
     }
   });

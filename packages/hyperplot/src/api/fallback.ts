@@ -18,10 +18,18 @@ export type PlotlyLoader = () => Promise<PlotlyLike | { default: PlotlyLike }>;
 
 let loader: PlotlyLoader | null = null;
 let cached: Promise<PlotlyLike> | null = null;
+/** the resolved module, for calls that must stay synchronous (purge) */
+let loaded: PlotlyLike | null = null;
 
 export function setPlotlyLoader(fn: PlotlyLoader | null) {
   loader = fn;
   cached = null;
+  loaded = null;
+}
+
+/** The fallback Plotly if it has already loaded (a chart rendered with it). */
+export function loadedPlotly(): PlotlyLike | null {
+  return loaded;
 }
 
 export function hasPlotlyLoader() {
@@ -38,7 +46,7 @@ export function loadPlotly(): Promise<PlotlyLike> {
     );
   }
   if (!cached) {
-    cached = loader().then((m) => ((m as { default?: PlotlyLike }).default ?? m) as PlotlyLike);
+    cached = loader().then((m) => (loaded = ((m as { default?: PlotlyLike }).default ?? m) as PlotlyLike));
     cached.catch(() => {
       cached = null;
     });
