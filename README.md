@@ -2,7 +2,7 @@
 
 GPU-accelerated charting with the Plotly.js API. Apps switch with a bundler alias and no code changes; charts render in a Web Worker on WebGL2, so the page stays responsive at tens of millions of points. Anything not yet accelerated falls back to real Plotly, per chart, automatically.
 
-> **Status: Foundation prototype (go/no-go gate from the PRD).** Accelerated today: `scatter` / `scattergl` with `lines`, `markers` or `lines+markers` on linear axes, single subplot, no legend. Everything else falls back to Plotly. Not published to npm.
+> **Status: Foundation prototype (go/no-go gate from the PRD).** Accelerated today: `scatter` / `scattergl` with `lines`, `markers` or `lines+markers` on linear axes, single subplot, no legend. Everything else falls back to Plotly.
 
 ## Foundation gate result
 

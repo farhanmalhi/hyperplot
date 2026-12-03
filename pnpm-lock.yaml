@@ -99,7 +99,7 @@ importers:
   packages/core:
     dependencies:
       d3-format:
-        specifier: 3.1.3
+        specifier: ^3.1.3
         version: 3.1.3
     devDependencies:
       '@types/d3-format':

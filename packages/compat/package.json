@@ -1,8 +1,26 @@
 {
   "name": "@hyperplot/compat",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Hyperplot with automatic per-chart fallback to an installed plotly.js-dist-min",
   "license": "MIT",
+  "author": "Farhan Malhi",
+  "homepage": "https://github.com/farhanmalhi1998/hyperplot#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/farhanmalhi1998/hyperplot.git",
+    "directory": "packages/compat"
+  },
+  "bugs": {
+    "url": "https://github.com/farhanmalhi1998/hyperplot/issues"
+  },
+  "keywords": [
+    "plotly",
+    "plotly.js",
+    "plotly.js-dist-min",
+    "react-plotly.js",
+    "migration",
+    "charts"
+  ],
   "type": "module",
   "sideEffects": true,
   "main": "./dist/index.cjs",
@@ -47,5 +65,8 @@
     "plotly.js-dist-min": "4.3.1",
     "react": "19.3.1",
     "@types/react": "19.3.3"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

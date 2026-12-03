@@ -39,7 +39,7 @@ Set under `config.hyperplot`:
 
 Pages that enforce Trusted Types need `trusted-types hyperplot` in their CSP. If the worker can't start, the chart falls back to Plotly instead of failing.
 
-Benchmarks, migration recipes and architecture notes are in the project README in the Hyperplot repository.
+Benchmarks, migration recipes and architecture notes: [project README](https://github.com/farhanmalhi1998/hyperplot#readme).
 
 ## License
 
