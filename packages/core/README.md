@@ -37,6 +37,8 @@ Set under `config.hyperplot`:
 | `engine: 'plotly'` | Force Plotly for this chart |
 | `workerUrl` | Load the worker from a same-origin URL (copy `@hyperplot/core/worker.js`) for strict CSP `worker-src` |
 
+Pages that enforce Trusted Types need `trusted-types hyperplot` in their CSP. If the worker can't start, the chart falls back to Plotly instead of failing.
+
 Benchmarks, migration recipes and architecture notes are in the project README in the Hyperplot repository.
 
 ## License

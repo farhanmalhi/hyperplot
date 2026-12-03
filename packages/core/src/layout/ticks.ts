@@ -109,6 +109,16 @@ export function increment(x: number, delta: number): number {
   return newX;
 }
 
+/**
+ * axes.js snapToGrid (plotly.js 4.0): undo float roundoff in a tick value when
+ * it is within dtick * 1e-6 of its ideal grid position.
+ */
+export function snapToGrid(l: number, tick0: number, dtick: number): number {
+  if (![dtick, l, tick0].every(Number.isFinite) || dtick === 0) return l;
+  const ideal = tick0 + Math.round((l - tick0) / dtick) * dtick;
+  return l !== ideal && Math.abs(l - ideal) < Math.abs(dtick) * 1e-6 ? ideal : l;
+}
+
 /** Tick values inside the range (axes.calcTicks, linear auto ticks). */
 export function calcTickValues(ax: TickAxis): number[] {
   const rng = ax.range;
@@ -125,7 +135,7 @@ export function calcTickValues(ax: TickAxis): number[] {
   for (; axrev ? x >= endTick : x <= endTick; x = increment(x, (axrev ? -1 : 1) * dtick)) {
     if (vals.length > maxTicks || x === prev) break;
     prev = x;
-    vals.push(x);
+    vals.push(snapToGrid(x, ax.tick0, dtick));
   }
   return vals;
 }

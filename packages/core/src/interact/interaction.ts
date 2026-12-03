@@ -257,6 +257,9 @@ export class Interaction {
       yaxes: [ya],
       xvals: [xa.p2l(px)],
       yvals: [ya.p2l(py)],
+      // plotly.js 4: cursor position relative to the graph div (points[i].xPixel is the point)
+      xPixel: xa._offset + px,
+      yPixel: ya._offset + py,
     } satisfies Obj);
   }
 
@@ -279,7 +282,13 @@ export class Interaction {
     if (this.fl.hovermode === false) return;
     void this.chart.host.hover(p.x, p.y, this.fl.hoverdistance).then((hit) => {
       if (!hit || this.chart.destroyed) return;
-      this.gd.emit('plotly_click', { event: evt, points: [this.chart.eventPoint(hit)] });
+      const fl = this.fl;
+      this.gd.emit('plotly_click', {
+        event: evt,
+        points: [this.chart.eventPoint(hit)],
+        xPixel: fl.xaxis._offset + p.x,
+        yPixel: fl.yaxis._offset + p.y,
+      });
     });
   }
 

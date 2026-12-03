@@ -7,7 +7,7 @@ GPU-accelerated, worker-rendered charting with the Plotly.js API. Current scope 
 - `pnpm build` — build all packages (topological; core emits `dist/` + `dist/types`)
 - `pnpm test` — vitest unit tests (`packages/*/test`)
 - `pnpm typecheck`
-- Bench: `pnpm --filter bench dev` (port 5199), then `node bench/run-bench.mjs [--sizes=…] [--modes=…] [--libs=…]`. Also in `bench/`: `smoke.mjs` (screenshot one chart), `diff.mjs` (pixel-diff two PNGs), `parity.mjs` (titled/styled figures vs Plotly), `profile-pan.mjs` (main-thread profile during a pan), `experiment-zoom.mjs` (per-pass GPU timings via `EXT_disjoint_timer_query_webgl2`, reported in `FrameInfo.gpu`).
+- Bench: `pnpm --filter bench dev` (port 5199), then `node bench/run-bench.mjs [--sizes=…] [--modes=…] [--libs=…]`. Also in `bench/`: `smoke.mjs` (screenshot one chart), `diff.mjs` (pixel-diff two PNGs), `parity.mjs` (titled/styled figures vs Plotly), `profile-pan.mjs` (main-thread profile during a pan), `experiment-zoom.mjs` (per-pass GPU timings via `EXT_disjoint_timer_query_webgl2`, reported in `FrameInfo.gpu`), `check-compat.mjs` (Trusted Types/CSP, `config.responsive`, plotly.js 4 event fields, path guard, modern CSS colours; no dev server needed).
 - Migration example: `pnpm --filter example-react-migration dev` (port 5200), then `node examples/react-migration/check.mjs`.
 - The bench and example serve the built `dist/` of core. Rebuild core (`node packages/core/build.mjs`) after changes, and don't rebuild while a bench run is in flight (Vite reloads the page).
 
@@ -27,5 +27,5 @@ GPU-accelerated, worker-rendered charting with the Plotly.js API. Current scope 
 - Nothing heavy on the main thread: data moves in ≤4 ms slices; parsing, extents, aggregation and drawing happen in the worker.
 - Aggregation must stay visually lossless (M4 keeps first/last/min/max and gaps; the splat path and its LOD pyramid only apply to opaque, single-size, single-colour markers). Re-run the pixel diffs after touching the renderer.
 - Benchmark numbers in the README come from `bench/run-bench.mjs` runs; don't edit them by hand.
-- Plotly reference source for porting: `node_modules/.pnpm/plotly.js@4.3.1*/node_modules/plotly.js/src`.
+- Plotly reference source for porting: `node_modules/.pnpm/plotly.js@4.3.1*/node_modules/plotly.js/src`. Check its `CHANGELOG.md` when bumping Plotly: 4.x changed defaults we mirror (doubleClickDelay 500, WCAG label contrast, tick snapping, top-level xPixel/yPixel).
 - Migration aliases must be exact-match (`/^plotly\.js-dist-min$/`), because compat deep-imports `plotly.js-dist-min/plotly.min.js` for the fallback.

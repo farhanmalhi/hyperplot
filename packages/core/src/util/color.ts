@@ -1,6 +1,7 @@
 import type { RGBA } from '../engine/protocol';
 
 let ctx: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D | null = null;
+let pixel: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D | null = null;
 const cache = new Map<string, RGBA | null>();
 
 function context() {
@@ -23,13 +24,28 @@ export function parseColor(input: unknown): RGBA | null {
     c.fillStyle = key;
     const v = String(c.fillStyle);
     if (v !== '#010203' || /^#0*10*20*3$/i.test(key) || key.toLowerCase() === 'rgb(1, 2, 3)') {
-      out = fromNormalized(v);
+      // modern formats (oklch, lab, color(display-p3 ...)) serialise as-is: read a pixel
+      out = fromNormalized(v) ?? fromPixel(key);
     }
   } else {
     out = fromNormalized(key);
   }
   cache.set(key, out);
   return out;
+}
+
+/** Rasterise one pixel and read it back (sRGB, gamut-clamped). */
+function fromPixel(css: string): RGBA | null {
+  if (!pixel) {
+    if (typeof OffscreenCanvas !== 'undefined') pixel = new OffscreenCanvas(1, 1).getContext('2d', { willReadFrequently: true });
+    else if (typeof document !== 'undefined') pixel = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  }
+  if (!pixel) return null;
+  pixel.clearRect(0, 0, 1, 1);
+  pixel.fillStyle = css;
+  pixel.fillRect(0, 0, 1, 1);
+  const d = pixel.getImageData(0, 0, 1, 1).data;
+  return [d[0] / 255, d[1] / 255, d[2] / 255, d[3] / 255];
 }
 
 function fromNormalized(v: string): RGBA | null {
@@ -62,12 +78,30 @@ export function toCss(c: RGBA): string {
   return c[3] >= 1 ? `rgb(${r}, ${g}, ${b})` : `rgba(${r}, ${g}, ${b}, ${c[3]})`;
 }
 
-/** tinycolor isLight(): perceived brightness >= 128 (Plotly's Color.contrast). */
-export function isLight(c: RGBA): boolean {
-  return (c[0] * 255 * 299 + c[1] * 255 * 587 + c[2] * 255 * 114) / 1000 >= 128;
+const WHITE: RGBA = [1, 1, 1, 1];
+const DEFAULT_LINE: RGBA = [0x44 / 255, 0x44 / 255, 0x44 / 255, 1];
+
+/** WCAG relative luminance (culori wcagLuminance, sRGB). */
+export function luminance(c: RGBA): number {
+  const lin = (v: number) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+  return 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
 }
 
-/** Plotly Color.contrast: '#fff' on dark colours, '#444' on light ones. */
+/** WCAG contrast ratio in [1, 21]. */
+export function wcagContrast(a: RGBA, b: RGBA): number {
+  const la = luminance(a);
+  const lb = luminance(b);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+
+/** plotly.js 4 Color.isDark: contrasts better with the background than with defaultLine. */
+export function isDark(c: RGBA): boolean {
+  // Color.contrast composites translucent colours over the background first
+  const solid: RGBA = c[3] >= 1 ? c : [c[0] * c[3] + (1 - c[3]), c[1] * c[3] + (1 - c[3]), c[2] * c[3] + (1 - c[3]), 1];
+  return wcagContrast(solid, WHITE) > wcagContrast(solid, DEFAULT_LINE);
+}
+
+/** plotly.js 4 Color.contrast without lighten/darken amounts. */
 export function contrast(c: RGBA): string {
-  return isLight(c) ? '#444' : '#fff';
+  return isDark(c) ? 'rgb(255, 255, 255)' : 'rgb(68, 68, 68)';
 }

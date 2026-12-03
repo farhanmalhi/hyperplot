@@ -74,6 +74,7 @@ Without Plotly installed, use `@hyperplot/core` and `@hyperplot/react` directly;
 - `config.hyperplot.engine: 'plotly'`: force Plotly for one chart.
 - `Plotly.Hyperplot.report()`: every fallback attribute seen this session.
 - `config.hyperplot.workerUrl`: load the worker from `@hyperplot/core/worker.js` at a same-origin URL instead of a blob (strict CSP `worker-src`).
+- Strict CSP: allow `worker-src blob:` (or use `workerUrl`), and on pages that enforce Trusted Types add `trusted-types hyperplot`. If the worker is blocked, the chart falls back to Plotly and the warning says which directive to add.
 
 ## How it works
 

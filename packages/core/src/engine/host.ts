@@ -15,10 +15,33 @@ const ARRAY_CHUNK = 1 << 17;
 const DISPOSED_FRAME: FrameInfo = { frameId: -1, cpuMs: 0, lod: [] };
 
 let blobUrl: string | null = null;
+
+type TrustedTypesLike = {
+  createPolicy(name: string, rules: { createScriptURL(url: string): string }): { createScriptURL(url: string): unknown };
+};
+let policy: { createScriptURL(url: string): unknown } | null | undefined;
+
+/**
+ * Pages enforcing Trusted Types (require-trusted-types-for 'script') reject
+ * plain string worker URLs. Allow-list the policy with CSP `trusted-types hyperplot`.
+ */
+function scriptUrl(url: string): string {
+  const tt = (globalThis as { trustedTypes?: TrustedTypesLike }).trustedTypes;
+  if (!tt) return url;
+  if (policy === undefined) {
+    try {
+      policy = tt.createPolicy('hyperplot', { createScriptURL: (u) => u });
+    } catch {
+      policy = null; // policy name not allowed; the Worker call decides
+    }
+  }
+  return (policy ? policy.createScriptURL(url) : url) as string;
+}
+
 function createWorker(url?: string): Worker {
-  if (url) return new Worker(url);
+  if (url) return new Worker(scriptUrl(url));
   if (!blobUrl) blobUrl = URL.createObjectURL(new Blob([workerSource], { type: 'text/javascript' }));
-  return new Worker(blobUrl);
+  return new Worker(scriptUrl(blobUrl));
 }
 
 type SchedulerLike = { yield?: () => Promise<void> };
@@ -53,7 +76,6 @@ export class EngineHost {
   disposed = false;
 
   constructor(canvas: OffscreenCanvas, opts: { workerUrl?: string } = {}) {
-    this.worker = createWorker(opts.workerUrl);
     let resolveReady!: (v: { renderer: string; maxPointSize: number }) => void;
     let rejectReady!: (e: Error) => void;
     this.ready = new Promise((res, rej) => {
@@ -61,6 +83,15 @@ export class EngineHost {
       rejectReady = rej;
     });
     this.ready.catch(() => {});
+    try {
+      this.worker = createWorker(opts.workerUrl);
+    } catch (err) {
+      // CSP worker-src or Trusted Types blocked the worker: the API layer falls back to Plotly
+      this.worker = null as unknown as Worker;
+      this.disposed = true;
+      rejectReady(new Error(`worker blocked (${(err as Error)?.message ?? err}); allow worker-src blob: and trusted-types hyperplot, or set config.hyperplot.workerUrl`));
+      return;
+    }
     this.worker.onmessage = (e: MessageEvent<WorkerToMain>) => {
       const m = e.data;
       switch (m.t) {

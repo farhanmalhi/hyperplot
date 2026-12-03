@@ -29,7 +29,8 @@ export const DEFAULT_CONFIG = {
   fillFrame: false,
   scrollZoom: 'gl3d+geo+map' as boolean | string,
   doubleClick: 'reset+autosize' as string | false,
-  doubleClickDelay: 300,
+  // plotly.js >= 4.1 default
+  doubleClickDelay: 500,
   showTips: true,
   displayModeBar: 'hover' as boolean | 'hover',
   displaylogo: true,
@@ -62,6 +63,12 @@ export class Chart {
   /** values of GUI-changed attributes before the user touched them (uirevision) */
   private preGUI: Record<string, unknown> = {};
   private measured = { width: 0, height: 0 };
+  /** sticky like Plotly's context._hasZeroWidth/_hasZeroHeight */
+  private zeroWidth = false;
+  private zeroHeight = false;
+  private stopResponsive: (() => void) | null = null;
+  /** set by the API layer: queue a Plots.resize for this chart */
+  requestResize: () => void = () => {};
   private frameId = 0;
   lastFrame: FrameInfo | null = null;
   destroyed = false;
@@ -114,6 +121,9 @@ export class Chart {
     gd._context = { ...DEFAULT_CONFIG, ...config };
     gd._transitionData = gd._transitionData || { _frames: [] };
     if (isNew || !prevLayout) this.measure();
+    this.zeroWidth = this.zeroWidth || gd.clientWidth === 0;
+    this.zeroHeight = this.zeroHeight || gd.clientHeight === 0;
+    this.syncResponsive();
 
     const fl = supplyLayoutDefaults(layout, this.measured);
     this.applyUIRevision(fl, layout, prevLayout);
@@ -121,7 +131,7 @@ export class Chart {
     gd._fullLayout = fl;
     gd._fullData = fd;
 
-    this.overlay.layout(fl);
+    this.overlay.layout(fl, this.containerSize(fl));
     this.host.setStyles(fd.map(traceStyle));
     await this.host.ready;
 
@@ -377,16 +387,62 @@ export class Chart {
       ax.autorange = p.autorange;
     }
     gd._fullLayout = fl;
-    this.overlay.layout(fl);
+    this.overlay.layout(fl, this.containerSize(fl));
     this.applyRanges();
     const id = this.redraw();
     await this.host.waitFrame(id);
     gd.emit('plotly_autosize', { width: fl.width, height: fl.height });
   }
 
+  /** subroutines.js: responsive autosized charts fill the graph div. */
+  private containerSize(fl: FullLayout): { width: string; height: string } {
+    const ctx = this.gd._context ?? {};
+    const layout = (this.gd.layout ?? {}) as Obj;
+    const fill = (zero: boolean, explicit: unknown) => ctx.responsive && fl.autosize && !zero && !explicit;
+    return {
+      width: fill(this.zeroWidth, layout.width) ? '100%' : `${fl.width}px`,
+      height: fill(this.zeroHeight, layout.height) ? '100%' : `${fl.height}px`,
+    };
+  }
+
+  /** plot_api.js: config.responsive resizes on graph-div size changes (ResizeObserver). */
+  private syncResponsive() {
+    const gd = this.gd;
+    const want = !!gd._context?.responsive;
+    if (!want) {
+      this.stopResponsive?.();
+      this.stopResponsive = null;
+      return;
+    }
+    if (this.stopResponsive) return;
+    const resizeIfShown = () => {
+      if (gd.offsetWidth && gd.offsetHeight) this.requestResize();
+    };
+    if (gd._context.fillFrame || typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', resizeIfShown);
+      this.stopResponsive = () => window.removeEventListener('resize', resizeIfShown);
+      return;
+    }
+    let pw = gd.offsetWidth;
+    let ph = gd.offsetHeight;
+    const observer = new ResizeObserver(() => {
+      const w = gd.offsetWidth;
+      const h = gd.offsetHeight;
+      // ignore changes of one pixel or less, like plotAutoSize
+      const changed = Math.abs(w - pw) > 1 || Math.abs(h - ph) > 1;
+      pw = w;
+      ph = h;
+      if (changed && w && h) resizeIfShown();
+    });
+    observer.observe(gd);
+    this.stopResponsive = () => observer.disconnect();
+  }
+
   destroy() {
     if (this.destroyed) return;
     this.destroyed = true;
+    this.stopResponsive?.();
+    this.stopResponsive = null;
     this.interaction.destroy();
     this.host.dispose();
     this.overlay.destroy();

@@ -81,6 +81,7 @@ async function render(gd: GraphDiv, fig: Figure, isNew: boolean): Promise<GraphD
     chart = new Chart(gd, fig.config);
     gd._hyperplot = chart;
     gd._hyperplotEngine = 'gpu';
+    chart.requestResize = () => void resize(gd);
   }
   try {
     await chart.host.ready;
@@ -153,6 +154,12 @@ function parsePath(path: string): (string | number)[] {
 /** Lib.nestedProperty(...).set: null/undefined deletes (resets to default). */
 export function setPath(obj: Obj, path: string, value: unknown) {
   const parts = parsePath(path);
+  // nested_property.js: refuse __proto__ and other internals (prototype pollution)
+  for (const p of parts) {
+    if (typeof p === 'string' && (p.startsWith('__') || p === 'constructor' || p === 'prototype')) {
+      throw new Error('bad property string');
+    }
+  }
   let o: Obj = obj;
   for (let i = 0; i < parts.length - 1; i++) {
     const k = parts[i] as string;

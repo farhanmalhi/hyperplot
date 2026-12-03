@@ -83,6 +83,9 @@ export class Overlay {
   constructor(gd: HTMLElement) {
     this.container = document.createElement('div');
     this.container.className = 'plot-container plotly';
+    // like Plotly: the plot container always fills the graph div
+    this.container.style.width = '100%';
+    this.container.style.height = '100%';
     this.svgContainer = document.createElement('div');
     this.svgContainer.className = 'svg-container';
     this.svgContainer.style.position = 'relative';
@@ -137,9 +140,9 @@ export class Overlay {
   }
 
   /** Static geometry: sizes, backgrounds, titles. */
-  layout(fl: FullLayout) {
+  layout(fl: FullLayout, container: { width: string; height: string } = { width: `${fl.width}px`, height: `${fl.height}px` }) {
     const { width: W, height: H } = fl;
-    Object.assign(this.svgContainer.style, { width: `${W}px`, height: `${H}px` });
+    Object.assign(this.svgContainer.style, container);
     for (const svg of [this.bg, this.top]) setAttrs(svg, { width: W, height: H });
     this.bg.style.background = fl.paper_bgcolor;
     Object.assign(this.canvas.style, { width: `${W}px`, height: `${H}px` });
