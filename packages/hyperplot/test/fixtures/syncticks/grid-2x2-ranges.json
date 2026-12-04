@@ -1,0 +1,954 @@
+{
+ "name": "grid-2x2-ranges",
+ "description": "four independent subplots, some with fixed ranges",
+ "plotlyVersion": "4.3.1",
+ "timezone": "Europe/Berlin",
+ "measured": {
+  "width": 700,
+  "height": 450
+ },
+ "input": {
+  "data": [
+   {
+    "x": [
+     0,
+     1,
+     2
+    ],
+    "y": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "x": [
+     0,
+     1,
+     2
+    ],
+    "y": [
+     1,
+     2,
+     3
+    ],
+    "xaxis": "x2",
+    "yaxis": "y2"
+   },
+   {
+    "x": [
+     0,
+     1,
+     2
+    ],
+    "y": [
+     1,
+     2,
+     3
+    ],
+    "xaxis": "x3",
+    "yaxis": "y3"
+   },
+   {
+    "x": [
+     0,
+     1,
+     2
+    ],
+    "y": [
+     1,
+     2,
+     3
+    ],
+    "xaxis": "x4",
+    "yaxis": "y4"
+   }
+  ],
+  "layout": {
+   "showlegend": false,
+   "grid": {
+    "rows": 2,
+    "columns": 2,
+    "pattern": "independent"
+   },
+   "xaxis2": {
+    "range": [
+     0,
+     10
+    ]
+   },
+   "yaxis3": {
+    "range": [
+     -5,
+     5
+    ]
+   },
+   "xaxis4": {
+    "range": [
+     3,
+     4
+    ]
+   },
+   "yaxis4": {
+    "range": [
+     1,
+     2
+    ]
+   }
+  },
+  "config": {},
+  "reactLayout": {
+   "showlegend": false,
+   "grid": {
+    "rows": 2,
+    "columns": 2,
+    "pattern": "independent"
+   },
+   "xaxis2": {
+    "range": [
+     0,
+     20
+    ]
+   },
+   "yaxis3": {
+    "range": [
+     -5,
+     5
+    ]
+   }
+  }
+ },
+ "plotly": {
+  "width": 700,
+  "height": 450,
+  "_size": {
+   "l": 80,
+   "r": 80,
+   "t": 100,
+   "b": 80,
+   "p": 0,
+   "w": 540,
+   "h": 270
+  },
+  "_subplots": {
+   "cartesian": [
+    "xy",
+    "x2y2",
+    "x3y3",
+    "x4y4"
+   ],
+   "xaxis": [
+    "x",
+    "x2",
+    "x3",
+    "x4"
+   ],
+   "yaxis": [
+    "y",
+    "y2",
+    "y3",
+    "y4"
+   ]
+  },
+  "axes": {
+   "x": {
+    "_id": "x",
+    "_letter": "x",
+    "range": [
+     -0.1510791366906475,
+     2.1510791366906474
+    ],
+    "rangeL": [
+     -0.1510791366906475,
+     2.1510791366906474
+    ],
+    "_mainAxis": "x",
+    "type": "linear",
+    "tickmode": "auto",
+    "nticks": 0,
+    "dtick": 0.5,
+    "tick0": 0,
+    "_roughDTick": 0.46043165467625896,
+    "_tickround": 3,
+    "_tickexponent": 0,
+    "tickformat": "",
+    "hoverformat": "",
+    "exponentformat": "B",
+    "showexponent": "all",
+    "minexponent": 3,
+    "separatethousands": false,
+    "_separators": ".,",
+    "tickprefix": "",
+    "ticksuffix": "",
+    "overlaying": false,
+    "autorange": true,
+    "showspikes": false,
+    "_length": 240.00000000000003,
+    "_m": 104.25000000000001,
+    "_b": 15.750000000000002,
+    "_vals": [
+     {
+      "x": 0,
+      "text": "0"
+     },
+     {
+      "x": 0.5,
+      "text": "0.5"
+     },
+     {
+      "x": 1,
+      "text": "1"
+     },
+     {
+      "x": 1.5,
+      "text": "1.5"
+     },
+     {
+      "x": 2,
+      "text": "2"
+     }
+    ]
+   },
+   "x2": {
+    "_id": "x2",
+    "_letter": "x",
+    "range": [
+     0,
+     10
+    ],
+    "rangeL": [
+     0,
+     10
+    ],
+    "_mainAxis": "x2",
+    "type": "linear",
+    "tickmode": "auto",
+    "nticks": 0,
+    "dtick": 5,
+    "tick0": 0,
+    "_roughDTick": 2,
+    "_tickround": 2,
+    "_tickexponent": 0,
+    "tickformat": "",
+    "hoverformat": "",
+    "exponentformat": "B",
+    "showexponent": "all",
+    "minexponent": 3,
+    "separatethousands": false,
+    "_separators": ".,",
+    "tickprefix": "",
+    "ticksuffix": "",
+    "overlaying": false,
+    "autorange": false,
+    "showspikes": false,
+    "_length": 240,
+    "_m": 24,
+    "_b": 0,
+    "_vals": [
+     {
+      "x": 0,
+      "text": "0"
+     },
+     {
+      "x": 5,
+      "text": "5"
+     },
+     {
+      "x": 10,
+      "text": "10"
+     }
+    ]
+   },
+   "x3": {
+    "_id": "x3",
+    "_letter": "x",
+    "range": [
+     -0.1510791366906475,
+     2.1510791366906474
+    ],
+    "rangeL": [
+     -0.1510791366906475,
+     2.1510791366906474
+    ],
+    "_mainAxis": "x3",
+    "type": "linear",
+    "tickmode": "auto",
+    "nticks": 0,
+    "dtick": 0.5,
+    "tick0": 0,
+    "_roughDTick": 0.46043165467625896,
+    "_tickround": 3,
+    "_tickexponent": 0,
+    "tickformat": "",
+    "hoverformat": "",
+    "exponentformat": "B",
+    "showexponent": "all",
+    "minexponent": 3,
+    "separatethousands": false,
+    "_separators": ".,",
+    "tickprefix": "",
+    "ticksuffix": "",
+    "overlaying": false,
+    "autorange": true,
+    "showspikes": false,
+    "_length": 240.00000000000003,
+    "_m": 104.25000000000001,
+    "_b": 15.750000000000002,
+    "_vals": [
+     {
+      "x": 0,
+      "text": "0"
+     },
+     {
+      "x": 0.5,
+      "text": "0.5"
+     },
+     {
+      "x": 1,
+      "text": "1"
+     },
+     {
+      "x": 1.5,
+      "text": "1.5"
+     },
+     {
+      "x": 2,
+      "text": "2"
+     }
+    ]
+   },
+   "x4": {
+    "_id": "x4",
+    "_letter": "x",
+    "range": [
+     3,
+     4
+    ],
+    "rangeL": [
+     3,
+     4
+    ],
+    "_mainAxis": "x4",
+    "type": "linear",
+    "tickmode": "auto",
+    "nticks": 0,
+    "dtick": 0.5,
+    "tick0": 0,
+    "_roughDTick": 0.2,
+    "_tickround": 3,
+    "_tickexponent": 0,
+    "tickformat": "",
+    "hoverformat": "",
+    "exponentformat": "B",
+    "showexponent": "all",
+    "minexponent": 3,
+    "separatethousands": false,
+    "_separators": ".,",
+    "tickprefix": "",
+    "ticksuffix": "",
+    "overlaying": false,
+    "autorange": false,
+    "showspikes": false,
+    "_length": 240,
+    "_m": 240,
+    "_b": -720,
+    "_vals": [
+     {
+      "x": 3,
+      "text": "3"
+     },
+     {
+      "x": 3.5,
+      "text": "3.5"
+     },
+     {
+      "x": 4,
+      "text": "4"
+     }
+    ]
+   },
+   "y": {
+    "_id": "y",
+    "_letter": "y",
+    "range": [
+     0.7988560533841754,
+     3.2011439466158245
+    ],
+    "rangeL": [
+     0.7988560533841754,
+     3.2011439466158245
+    ],
+    "_mainAxis": "y",
+    "type": "linear",
+    "tickmode": "auto",
+    "nticks": 0,
+    "dtick": 0.5,
+    "tick0": 0,
+    "_roughDTick": 0.48045757864632976,
+    "_tickround": 3,
+    "_tickexponent": 0,
+    "tickformat": "",
+    "hoverformat": "",
+    "exponentformat": "B",
+    "showexponent": "all",
+    "minexponent": 3,
+    "separatethousands": false,
+    "_separators": ".,",
+    "tickprefix": "",
+    "ticksuffix": "",
+    "overlaying": false,
+    "autorange": true,
+    "showspikes": false,
+    "_length": 111.17647058823529,
+    "_m": -46.279411764705884,
+    "_b": 148.14705882352942,
+    "_vals": [
+     {
+      "x": 1,
+      "text": "1"
+     },
+     {
+      "x": 1.5,
+      "text": "1.5"
+     },
+     {
+      "x": 2,
+      "text": "2"
+     },
+     {
+      "x": 2.5,
+      "text": "2.5"
+     },
+     {
+      "x": 3,
+      "text": "3"
+     }
+    ]
+   },
+   "y2": {
+    "_id": "y2",
+    "_letter": "y",
+    "range": [
+     0.7988560533841754,
+     3.2011439466158245
+    ],
+    "rangeL": [
+     0.7988560533841754,
+     3.2011439466158245
+    ],
+    "_mainAxis": "y2",
+    "type": "linear",
+    "tickmode": "auto",
+    "nticks": 0,
+    "dtick": 0.5,
+    "tick0": 0,
+    "_roughDTick": 0.48045757864632976,
+    "_tickround": 3,
+    "_tickexponent": 0,
+    "tickformat": "",
+    "hoverformat": "",
+    "exponentformat": "B",
+    "showexponent": "all",
+    "minexponent": 3,
+    "separatethousands": false,
+    "_separators": ".,",
+    "tickprefix": "",
+    "ticksuffix": "",
+    "overlaying": false,
+    "autorange": true,
+    "showspikes": false,
+    "_length": 111.17647058823529,
+    "_m": -46.279411764705884,
+    "_b": 148.14705882352942,
+    "_vals": [
+     {
+      "x": 1,
+      "text": "1"
+     },
+     {
+      "x": 1.5,
+      "text": "1.5"
+     },
+     {
+      "x": 2,
+      "text": "2"
+     },
+     {
+      "x": 2.5,
+      "text": "2.5"
+     },
+     {
+      "x": 3,
+      "text": "3"
+     }
+    ]
+   },
+   "y3": {
+    "_id": "y3",
+    "_letter": "y",
+    "range": [
+     -5,
+     5
+    ],
+    "rangeL": [
+     -5,
+     5
+    ],
+    "_mainAxis": "y3",
+    "type": "linear",
+    "tickmode": "auto",
+    "nticks": 0,
+    "dtick": 5,
+    "tick0": 0,
+    "_roughDTick": 2,
+    "_tickround": 2,
+    "_tickexponent": 0,
+    "tickformat": "",
+    "hoverformat": "",
+    "exponentformat": "B",
+    "showexponent": "all",
+    "minexponent": 3,
+    "separatethousands": false,
+    "_separators": ".,",
+    "tickprefix": "",
+    "ticksuffix": "",
+    "overlaying": false,
+    "autorange": false,
+    "showspikes": false,
+    "_length": 111.17647058823529,
+    "_m": -11.117647058823529,
+    "_b": 55.588235294117645,
+    "_vals": [
+     {
+      "x": -5,
+      "text": "−5"
+     },
+     {
+      "x": 0,
+      "text": "0"
+     },
+     {
+      "x": 5,
+      "text": "5"
+     }
+    ]
+   },
+   "y4": {
+    "_id": "y4",
+    "_letter": "y",
+    "range": [
+     1,
+     2
+    ],
+    "rangeL": [
+     1,
+     2
+    ],
+    "_mainAxis": "y4",
+    "type": "linear",
+    "tickmode": "auto",
+    "nticks": 0,
+    "dtick": 0.5,
+    "tick0": 0,
+    "_roughDTick": 0.2,
+    "_tickround": 3,
+    "_tickexponent": 0,
+    "tickformat": "",
+    "hoverformat": "",
+    "exponentformat": "B",
+    "showexponent": "all",
+    "minexponent": 3,
+    "separatethousands": false,
+    "_separators": ".,",
+    "tickprefix": "",
+    "ticksuffix": "",
+    "overlaying": false,
+    "autorange": false,
+    "showspikes": false,
+    "_length": 111.17647058823529,
+    "_m": -111.17647058823529,
+    "_b": 222.35294117647058,
+    "_vals": [
+     {
+      "x": 1,
+      "text": "1"
+     },
+     {
+      "x": 1.5,
+      "text": "1.5"
+     },
+     {
+      "x": 2,
+      "text": "2"
+     }
+    ]
+   }
+  },
+  "initial": {
+   "axes": {
+    "x": {
+     "range": [
+      -0.1510791366906475,
+      2.1510791366906474
+     ],
+     "autorange": true,
+     "_showSpikeInitial": false
+    },
+    "x2": {
+     "range": [
+      0,
+      10
+     ],
+     "autorange": false,
+     "_rangeInitial0": 0,
+     "_rangeInitial1": 10,
+     "_autorangeInitial": false,
+     "_showSpikeInitial": false
+    },
+    "x3": {
+     "range": [
+      -0.1510791366906475,
+      2.1510791366906474
+     ],
+     "autorange": true,
+     "_showSpikeInitial": false
+    },
+    "x4": {
+     "range": [
+      3,
+      4
+     ],
+     "autorange": false,
+     "_rangeInitial0": 3,
+     "_rangeInitial1": 4,
+     "_autorangeInitial": false,
+     "_showSpikeInitial": false
+    },
+    "y": {
+     "range": [
+      0.7988560533841754,
+      3.2011439466158245
+     ],
+     "autorange": true,
+     "_showSpikeInitial": false
+    },
+    "y2": {
+     "range": [
+      0.7988560533841754,
+      3.2011439466158245
+     ],
+     "autorange": true,
+     "_showSpikeInitial": false
+    },
+    "y3": {
+     "range": [
+      -5,
+      5
+     ],
+     "autorange": false,
+     "_rangeInitial0": -5,
+     "_rangeInitial1": 5,
+     "_autorangeInitial": false,
+     "_showSpikeInitial": false
+    },
+    "y4": {
+     "range": [
+      1,
+      2
+     ],
+     "autorange": false,
+     "_rangeInitial0": 1,
+     "_rangeInitial1": 2,
+     "_autorangeInitial": false,
+     "_showSpikeInitial": false
+    }
+   },
+   "_cartesianSpikesEnabled": "off"
+  },
+  "traces": [
+   {
+    "type": "scatter",
+    "visible": true,
+    "xaxis": "x",
+    "yaxis": "y",
+    "_extremes": {
+     "x": {
+      "min": [
+       {
+        "val": 0,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "max": [
+       {
+        "val": 2,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "opts": {
+       "padded": true,
+       "ppad": 3.75
+      }
+     },
+     "y": {
+      "min": [
+       {
+        "val": 1,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "max": [
+       {
+        "val": 3,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "opts": {
+       "padded": true,
+       "ppad": 3.75
+      }
+     }
+    }
+   },
+   {
+    "type": "scatter",
+    "visible": true,
+    "xaxis": "x2",
+    "yaxis": "y2",
+    "_extremes": {
+     "x2": {
+      "min": [
+       {
+        "val": 0,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "max": [
+       {
+        "val": 2,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "opts": {
+       "padded": true,
+       "ppad": 3.75
+      }
+     },
+     "y2": {
+      "min": [
+       {
+        "val": 1,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "max": [
+       {
+        "val": 3,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "opts": {
+       "padded": true,
+       "ppad": 3.75
+      }
+     }
+    }
+   },
+   {
+    "type": "scatter",
+    "visible": true,
+    "xaxis": "x3",
+    "yaxis": "y3",
+    "_extremes": {
+     "x3": {
+      "min": [
+       {
+        "val": 0,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "max": [
+       {
+        "val": 2,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "opts": {
+       "padded": true,
+       "ppad": 3.75
+      }
+     },
+     "y3": {
+      "min": [
+       {
+        "val": 1,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "max": [
+       {
+        "val": 3,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "opts": {
+       "padded": true,
+       "ppad": 3.75
+      }
+     }
+    }
+   },
+   {
+    "type": "scatter",
+    "visible": true,
+    "xaxis": "x4",
+    "yaxis": "y4",
+    "_extremes": {
+     "x4": {
+      "min": [
+       {
+        "val": 0,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "max": [
+       {
+        "val": 2,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "opts": {
+       "padded": true,
+       "ppad": 3.75
+      }
+     },
+     "y4": {
+      "min": [
+       {
+        "val": 1,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "max": [
+       {
+        "val": 3,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "opts": {
+       "padded": true,
+       "ppad": 3.75
+      }
+     }
+    }
+   }
+  ],
+  "depths": {
+   "xaxis": 0,
+   "xaxis2": 0,
+   "xaxis3": 0,
+   "xaxis4": 0,
+   "yaxis": 0,
+   "yaxis2": 0,
+   "yaxis3": 0,
+   "yaxis4": 0
+  },
+  "afterReact": {
+   "axes": {
+    "x": {
+     "range": [
+      -0.1510791366906475,
+      2.1510791366906474
+     ],
+     "autorange": true,
+     "_showSpikeInitial": false
+    },
+    "x2": {
+     "range": [
+      0,
+      20
+     ],
+     "autorange": false,
+     "_rangeInitial0": 0,
+     "_rangeInitial1": 10,
+     "_autorangeInitial": false,
+     "_showSpikeInitial": false
+    },
+    "x3": {
+     "range": [
+      -0.1510791366906475,
+      2.1510791366906474
+     ],
+     "autorange": true,
+     "_showSpikeInitial": false
+    },
+    "x4": {
+     "range": [
+      -0.15107913669064746,
+      2.1510791366906474
+     ],
+     "autorange": true,
+     "_rangeInitial0": 3,
+     "_rangeInitial1": 4,
+     "_autorangeInitial": false,
+     "_showSpikeInitial": false
+    },
+    "y": {
+     "range": [
+      0.7988560533841754,
+      3.2011439466158245
+     ],
+     "autorange": true,
+     "_showSpikeInitial": false
+    },
+    "y2": {
+     "range": [
+      0.7988560533841754,
+      3.2011439466158245
+     ],
+     "autorange": true,
+     "_showSpikeInitial": false
+    },
+    "y3": {
+     "range": [
+      -5,
+      5
+     ],
+     "autorange": false,
+     "_rangeInitial0": -5,
+     "_rangeInitial1": 5,
+     "_autorangeInitial": false,
+     "_showSpikeInitial": false
+    },
+    "y4": {
+     "range": [
+      0.7988560533841754,
+      3.2011439466158245
+     ],
+     "autorange": true,
+     "_rangeInitial0": 1,
+     "_rangeInitial1": 2,
+     "_autorangeInitial": false,
+     "_showSpikeInitial": false
+    }
+   },
+   "_cartesianSpikesEnabled": "off"
+  }
+ }
+}

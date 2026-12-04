@@ -24,25 +24,32 @@
  * Drawing.bBox equivalent for the browser).
  *
  * Pipeline for one plot call: legendTraceFromFull per full trace (with its
- * resolved colour scale) -> supplyLegendDefaults (gives fullLayout.showlegend
- * and fullLayout.legend) -> legendAutoMargin (final _size + the legend layout,
- * with the colorbars' pushes via `others`) -> drawLegend into the top svg's
- * info layer. Clicks come back as visibility restyles (VisibilityUpdate).
+ * resolved colour scale) -> supplyLegendsDefaults (fullLayout.showlegend,
+ * fullLayout._legends and fullLayout.legend / legend2 / ...) ->
+ * legendsAutoMargin (final _size + one layout per legend, with the colorbars'
+ * pushes via `others`) -> drawLegends into the top svg's info layer. Clicks
+ * come back as visibility restyles (VisibilityUpdate). The one-legend entry
+ * points (supplyLegendDefaults, legendAutoMargin, drawLegend) are the same
+ * pipeline restricted to `layout.legend`.
  *
- * Covered: one legend (`layout.legend`) for scatter/scattergl (lines, markers,
+ * Covered: any number of legends (`layout.legend`, `legend2`, `legend3`, ...;
+ * trace.legend picks one) for scatter/scattergl (lines, markers,
  * lines+markers; colour-scale markers; translucent markers; every marker
  * symbol incl. -open/-dot) and heatmap (gradient swatch) traces; visible
- * true/'legendonly'/false, showlegend, legendgroup, legendrank, legendwidth,
- * name; all layout.legend attributes listed in attributes.js except the ones
- * below; scrolling (wheel, scrollbar drag, touch) when the legend is taller
- * than maxheight; item/title click and double-click.
+ * true/'legendonly'/false, showlegend, legendgroup, legendgrouptitle (group
+ * title rows: text + font, measured, laid out and clickable like Plotly's),
+ * legendrank, legendwidth, name; all legend attributes listed in
+ * attributes.js except the ones below; scrolling (wheel, scrollbar drag,
+ * touch) when a legend is taller than maxheight; item, group title and legend
+ * title click and double-click (isolation stays within the clicked legend,
+ * title toggles default to toggle / toggleothers with several legends).
  *
- * Not ported: legend2+ (trace.legend), legendgrouptitle (group titles), pie-like
- * traces and shapes in the legend, unified-hover legends (_inHover), MathJax,
- * `%{meta}` name templates, editable legends (edits.legendText /
- * edits.legendPosition), fill gradients/patterns (scatter fill uses plain
- * fillcolor only), marker.gradient / marker.pattern, marker.line colour scales,
- * mode 'text' swatches ("Aa"), uirevision persistence and templates.
+ * Not ported: pie-like traces and shapes in the legend (and per-slice
+ * `legend` arrays), unified-hover legends (_inHover), MathJax, `%{meta}` name
+ * templates, editable legends (edits.legendText / edits.legendPosition), fill
+ * gradients/patterns (scatter fill uses plain fillcolor only), marker.gradient
+ * / marker.pattern, marker.line colour scales, mode 'text' swatches ("Aa"),
+ * uirevision persistence and templates.
  */
 import { format as d3Format } from 'd3-format';
 import type { Font, FullTrace } from '../layout/defaults';
@@ -88,6 +95,11 @@ const MAX_LINE_WIDTH = 10;
 /** Default `doubleClickDelay` of plotly.js 4 (config). */
 const DOUBLE_CLICK_DELAY = 500;
 const ISOLATE_TIP = 'Double-click on legend to isolate one trace';
+
+/** trace.legend (subplotid, lib/regex.js counter('legend')): 'legend', 'legend2', 'legend10', ... */
+const LEGEND_ID = /^legend([2-9]|[1-9][0-9]+)?$/;
+/** draw.js LEGEND_PATTERN: the legend groups in the info layer */
+const LEGEND_PATTERN = /^legend[0-9]*$/;
 
 // ---------------------------------------------------------------- coerce helpers (lib/coerce.js)
 
@@ -252,9 +264,23 @@ export interface LegendTitle {
   font?: LegendFont;
 }
 
-/** fullLayout.legend as Plotly 4.3.1 leaves it after supplyDefaults (single legend). */
+/** trace.legendgrouptitle: the title row of the trace's legend group. */
+export interface LegendGroupTitle {
+  text: string;
+  /**
+   * legend/defaults.js coerces it against the trace's legend's grouptitlefont;
+   * when unset, the layout resolves it from `_input.legendgrouptitle.font` the same way.
+   */
+  font?: LegendFont;
+}
+
+/**
+ * fullLayout.legend (or legend2, legend3, ...) as Plotly 4.3.1 leaves it
+ * after supplyDefaults.
+ */
 export interface FullLegend {
-  _id: 'legend';
+  /** 'legend', 'legend2', ... */
+  _id: string;
   visible: true;
   bgcolor: string;
   bordercolor: string;
@@ -287,7 +313,7 @@ export interface FullLegend {
   maxheight?: number;
   valign: 'top' | 'middle' | 'bottom';
   title: LegendTitle;
-  /** only with a title; false unless set (one legend) */
+  /** only with a title; default false with one legend id, 'toggle' / 'toggleothers' with several */
   titleclick?: LegendClickMode;
   titledoubleclick?: LegendClickMode;
 }
@@ -323,9 +349,18 @@ export interface LegendTrace {
   visible: boolean | 'legendonly';
   /** Plotly only coerces the legend attributes for visible traces */
   showlegend?: boolean;
+  /** the legend the trace is in: 'legend' (default), 'legend2', ... */
+  legend?: string;
   legendgroup?: string;
+  legendgrouptitle?: LegendGroupTitle;
   legendrank?: number;
   legendwidth?: number;
+  /**
+   * Only on the pseudo trace of a group title row: get_legend_data.js's
+   * `{ i: -1, groupTitle, trace: { showlegend, legendgroup, legend, visible } }`.
+   * Such a trace has no data trace behind it (`index` -1, `type` '').
+   */
+  groupTitle?: LegendGroupTitle;
   opacity?: number;
   mode?: string;
   fill?: string;
@@ -346,9 +381,10 @@ const SHOWLEGEND_DFLT_FALSE: Record<string, true> = { heatmap: true, histogram2d
 
 /**
  * The legend's view of a hyperplot FullTrace: plots.supplyTraceDefaults'
- * showlegend / legendgroup / legendrank / legendwidth (read from `t._input`),
- * plus the style the swatch needs. `cs` is the trace's resolved colour scale
- * (marker scale for scatter, z scale for heatmap), if it has one.
+ * showlegend / legend / legendgroup / legendgrouptitle.text / legendrank /
+ * legendwidth (read from `t._input`), plus the style the swatch needs. `cs` is
+ * the trace's resolved colour scale (marker scale for scatter, z scale for
+ * heatmap), if it has one.
  */
 export function legendTraceFromFull(
   t: Pick<FullTrace, 'type' | 'index' | 'uid' | 'name' | 'visible' | 'opacity' | 'mode' | 'marker' | 'line' | '_input'>,
@@ -366,9 +402,12 @@ export function legendTraceFromFull(
   };
   if (cEnum(input.visible, [true, false, 'legendonly'] as const, true)) {
     out.showlegend = cBool(input.showlegend, !SHOWLEGEND_DFLT_FALSE[t.type]);
-    out.legendgroup = cStr(input.legendgroup, '');
-    out.legendrank = cNum(input.legendrank, 1000);
+    // subplotid: anything but 'legend', 'legend2', 'legend3', ... is 'legend'
+    out.legend = typeof input.legend === 'string' && LEGEND_ID.test(input.legend) ? input.legend : 'legend';
     out.legendwidth = cNum(input.legendwidth, undefined, 0);
+    out.legendgroup = cStr(input.legendgroup, '');
+    out.legendgrouptitle = { text: cStr(isObj(input.legendgrouptitle) ? input.legendgrouptitle.text : undefined, '') };
+    out.legendrank = cNum(input.legendrank, 1000);
   }
   if (t.type === 'heatmap') {
     if (cs) {
@@ -447,48 +486,83 @@ export interface LegendDefaults {
   legend: FullLegend | null;
 }
 
+export interface LegendsDefaults {
+  /** fullLayout.showlegend */
+  showlegend: boolean;
+  /** fullLayout._legends: 'legend', then every other trace.legend in data order */
+  ids: string[];
+  /** fullLayout[id] for each id in `ids`: null when Plotly deletes it (not shown) or it is not visible */
+  byId: Record<string, FullLegend | null>;
+  /** the legends that exist, in `ids` order (draw order) */
+  legends: FullLegend[];
+  /** what Plotly keeps of fullLayout[id] for each legend with `visible: false` (null in `byId`) */
+  hidden: Record<string, HiddenLegend>;
+}
+
+/**
+ * fullLayout[id] of a legend with `visible: false`: Plotly coerces font,
+ * bgcolor and bordercolor before `visible` and keeps them, because unified
+ * hover labels inherit them from `legend` even when it is hidden.
+ */
+export interface HiddenLegend {
+  _id: string;
+  visible: false;
+  font: LegendFont;
+  bgcolor: string;
+  bordercolor: string;
+}
+
 const lgroupOf = (t: { legendgroup?: string }) => t.legendgroup ?? '';
+/** The legend a trace (or click target) is in: Plotly's `trace.legend || 'legend'`. */
+const legendOf = (t: { legend?: string }) => t.legend || 'legend';
 const isGrouped = (l: { traceorder?: string }) => (l.traceorder || '').indexOf('grouped') !== -1;
 const isReversed = (l: { traceorder?: string }) => (l.traceorder || '').indexOf('reversed') !== -1;
 
 /**
- * legend/defaults.js for `layout.legend`, including Plotly's showlegend
- * default: on when at least one visible trace has showlegend and more than
- * one visible trace would be in the legend by default (a trace whose input
- * says `showlegend: true` counts twice; heatmaps only count with
- * showlegend: true). Also applies cleanLayout's fix-up of old-style x/y
- * (beyond -2..3).
+ * legend/defaults.js groupDefaults for one legend id. `prevShowlegend` is
+ * layoutOut.showlegend as the previous legends left it (undefined before the
+ * first); `legendCount` is the number of legend ids. Returns the legend
+ * (null when deleted or not visible) and the coerced showlegend (undefined
+ * when a hidden legend returns before coercing it).
  */
-export function supplyLegendDefaults(input: LegendDefaultsInput): LegendDefaults {
-  const layoutIn: Obj = isObj(input.layoutIn) ? input.layoutIn : {};
-  // plot_api/helpers.js cleanLayout
-  const legendIn: Obj = isObj(layoutIn.legend) ? { ...layoutIn.legend } : {};
-  if (legendIn.x > 3) {
-    legendIn.x = 1.02;
-    legendIn.xanchor = 'left';
-  } else if (legendIn.x < -2) {
-    legendIn.x = -0.02;
-    legendIn.xanchor = 'right';
-  }
-  if (legendIn.y > 3) {
-    legendIn.y = 1.02;
-    legendIn.yanchor = 'bottom';
-  } else if (legendIn.y < -2) {
-    legendIn.y = -0.02;
-    legendIn.yanchor = 'top';
+function legendGroupDefaults(
+  legendId: string,
+  layoutIn: Obj,
+  input: LegendDefaultsInput,
+  prevShowlegend: boolean | undefined,
+  legendCount: number,
+): { legend: FullLegend | null; showlegend?: boolean; hidden?: HiddenLegend } {
+  let legendIn: Obj = isObj(layoutIn[legendId]) ? layoutIn[legendId] : {};
+  if (legendId === 'legend') {
+    // plot_api/helpers.js cleanLayout (layout.legend only); like Plotly it rewrites the input in place
+    if (legendIn.x > 3) {
+      legendIn.x = 1.02;
+      legendIn.xanchor = 'left';
+    } else if (legendIn.x < -2) {
+      legendIn.x = -0.02;
+      legendIn.xanchor = 'right';
+    }
+    if (legendIn.y > 3) {
+      legendIn.y = 1.02;
+      legendIn.yanchor = 'bottom';
+    } else if (legendIn.y < -2) {
+      legendIn.y = -0.02;
+      legendIn.yanchor = 'top';
+    }
   }
 
   const globalFont: Font & Partial<LegendFont> = input.font;
   const font = coerceFont(legendIn.font, globalFont);
   const bgcolor = cColor(legendIn.bgcolor, input.paper_bgcolor);
   const bordercolor = cColor(legendIn.bordercolor, '#444');
-  if (!cBool(legendIn.visible, true)) return { showlegend: false, legend: null };
+  if (!cBool(legendIn.visible, true)) return { legend: null, hidden: { _id: legendId, visible: false, font, bgcolor, bordercolor } };
   const grouptitlefont = coerceFont(legendIn.grouptitlefont, { ...globalFont, size: Math.round(globalFont.size * 1.1) });
 
   let legendTraceCount = 0;
   let legendReallyHasATrace = false;
   let defaultOrder = 'normal';
   for (const trace of input.traces) {
+    if (legendOf(trace) !== legendId) continue;
     if (!trace.visible) continue;
     if (trace.showlegend || !SHOWLEGEND_DFLT_FALSE[trace.type]) {
       legendTraceCount++;
@@ -497,7 +571,8 @@ export function supplyLegendDefaults(input: LegendDefaultsInput): LegendDefaults
         if (trace._input && trace._input.showlegend === true) legendTraceCount++;
       }
     }
-    if (trace.fill === 'tonextx' || trace.fill === 'tonexty') {
+    // defaults.js 121-124: stacked bars list in reverse (layoutOut.barmode only is 'stack' when the input says so)
+    if (((trace.type === 'bar' || trace.type === 'histogram') && layoutIn.barmode === 'stack') || trace.fill === 'tonextx' || trace.fill === 'tonexty') {
       defaultOrder = isGrouped({ traceorder: defaultOrder }) ? 'grouped+reversed' : 'reversed';
     }
     if (trace.legendgroup !== undefined && trace.legendgroup !== '') {
@@ -505,8 +580,10 @@ export function supplyLegendDefaults(input: LegendDefaultsInput): LegendDefaults
     }
   }
 
-  const showlegend = cBool(layoutIn.showlegend, legendReallyHasATrace && legendTraceCount > 1);
-  if (!showlegend) return { showlegend: false, legend: null };
+  // one coerce of layout.showlegend per legend: a shown earlier legend keeps it on,
+  // and a later legend needs only one trace (the first legend two)
+  const showlegend = cBool(layoutIn.showlegend, prevShowlegend || (legendReallyHasATrace && legendTraceCount > (legendId === 'legend' ? 1 : 0)));
+  if (!showlegend) return { legend: null, showlegend: false };
 
   const uirevision = legendIn.uirevision === undefined ? input.uirevision : legendIn.uirevision;
   const borderwidth = cNum(legendIn.borderwidth, 0, 0);
@@ -555,7 +632,7 @@ export function supplyLegendDefaults(input: LegendDefaultsInput): LegendDefaults
   const traceorder = cFlaglist(legendIn.traceorder, ['reversed', 'grouped'], ['normal'], defaultOrder);
   const groupclick = cEnum(legendIn.groupclick, ['toggleitem', 'togglegroup'] as const, 'togglegroup');
   const legend: FullLegend = {
-    _id: 'legend',
+    _id: legendId,
     visible: true,
     bgcolor,
     bordercolor,
@@ -585,6 +662,15 @@ export function supplyLegendDefaults(input: LegendDefaultsInput): LegendDefaults
     valign: cEnum(legendIn.valign, ['top', 'middle', 'bottom'] as const, 'middle'),
     title: { text: '' },
   };
+  // Lib.noneOrAll(containerIn, containerOut, ['x', 'y']): the input gets the other coordinate's coerced value
+  if (isObj(layoutIn[legendId])) {
+    const hasX = legendIn.x !== undefined && legendIn.x !== null;
+    const hasY = legendIn.y !== undefined && legendIn.y !== null;
+    if ((hasX || hasY) && !(hasX && hasY)) {
+      legendIn.x = legend.x;
+      legendIn.y = legend.y;
+    }
+  }
   if (isGrouped(legend)) legend.tracegroupgap = cNum(legendIn.tracegroupgap, 10, 0);
 
   const titleIn: Obj = isObj(legendIn.title) ? legendIn.title : {};
@@ -593,24 +679,86 @@ export function supplyLegendDefaults(input: LegendDefaultsInput): LegendDefaults
   if (titleText) {
     legend.title.side = cEnum<LegendTitleSide>(titleIn.side, ['top', 'left', 'top left', 'top center', 'top right'], isHorizontal ? 'left' : 'top');
     legend.title.font = coerceFont(titleIn.font, { ...font, size: Math.round(1.2 * font.size) });
-    // one legend: both default to false
-    legend.titleclick = cEnum<LegendClickMode>(legendIn.titleclick, ['toggle', 'toggleothers', false], false);
-    legend.titledoubleclick = cEnum<LegendClickMode>(legendIn.titledoubleclick, ['toggle', 'toggleothers', false], false);
+    // off with one legend id; with several a title click toggles its legend, a double click isolates it
+    const hasMultipleLegends = legendCount > 1;
+    legend.titleclick = cEnum<LegendClickMode>(legendIn.titleclick, ['toggle', 'toggleothers', false], hasMultipleLegends ? 'toggle' : false);
+    legend.titledoubleclick = cEnum<LegendClickMode>(legendIn.titledoubleclick, ['toggle', 'toggleothers', false], hasMultipleLegends ? 'toggleothers' : false);
   }
-  return { showlegend: true, legend };
+  return { legend, showlegend: true };
+}
+
+/**
+ * legend/defaults.js: the legend ids in use ('legend' first, then each
+ * trace.legend in data order), and groupDefaults for each against
+ * `layout[id]`. Each legend counts only its own traces for the showlegend
+ * default: the first legend needs at least one visible trace with
+ * showlegend and more than one visible trace that would be in it by default
+ * (a trace whose input says `showlegend: true` counts twice; heatmaps only
+ * count with showlegend: true); a later legend needs one, or an earlier
+ * legend that is shown. A legend that is not shown is deleted (so its traces
+ * appear in no legend, even when a later legend turns showlegend on).
+ * Also applies cleanLayout's fix-up of old-style layout.legend x/y (beyond
+ * -2..3) and coerces each title click mode (default 'toggle' /
+ * 'toggleothers' when there are several legend ids).
+ */
+export function supplyLegendsDefaults(input: LegendDefaultsInput): LegendsDefaults {
+  const layoutIn: Obj = isObj(input.layoutIn) ? input.layoutIn : {};
+  const ids = ['legend'];
+  // Lib.pushUnique(legends, trace.legend): traces Plotly did not coerce (visible: false) add nothing
+  for (const t of input.traces) if (t.legend && ids.indexOf(t.legend) === -1) ids.push(t.legend);
+  let showlegend: boolean | undefined;
+  const byId: Record<string, FullLegend | null> = {};
+  const legends: FullLegend[] = [];
+  const hidden: Record<string, HiddenLegend> = {};
+  for (const id of ids) {
+    const res = legendGroupDefaults(id, layoutIn, input, showlegend, ids.length);
+    if (res.showlegend !== undefined) showlegend = res.showlegend;
+    byId[id] = res.legend;
+    if (res.legend) legends.push(res.legend);
+    if (res.hidden) hidden[id] = res.hidden;
+  }
+  return { showlegend: !!showlegend, ids, byId, legends, hidden };
+}
+
+/**
+ * legend/defaults.js for `layout.legend`: fullLayout.showlegend and
+ * fullLayout.legend (see supplyLegendsDefaults; with several legend ids the
+ * legend can be null while showlegend is true).
+ */
+export function supplyLegendDefaults(input: LegendDefaultsInput): LegendDefaults {
+  const res = supplyLegendsDefaults(input);
+  return { showlegend: res.showlegend, legend: res.byId.legend };
 }
 
 // ---------------------------------------------------------------- legend data (legend/get_legend_data.js)
+
+/** The legend fields getLegendData reads (`_id`, `groupclick` and `grouptitlefont` may be left out). */
+export type LegendDataOptions = Pick<FullLegend, 'traceorder'> & Partial<Pick<FullLegend, '_id' | 'groupclick' | 'grouptitlefont'>>;
+
+/** legend/defaults.js: a trace's legendgrouptitle.font, coerced against its legend's grouptitlefont. */
+function groupTitleFont(trace: LegendTrace, gt: LegendGroupTitle, dflt: LegendFont | undefined): LegendFont | undefined {
+  if (gt.font || !dflt) return gt.font;
+  const gtIn = trace._input && isObj(trace._input.legendgrouptitle) ? trace._input.legendgrouptitle : {};
+  return coerceFont(gtIn.font, dflt);
+}
 
 /**
  * The legend's items in drawing order, as groups (each becomes a g.groups):
  * one group with every item unless traceorder is 'grouped' and some trace has
  * a legendgroup. Sorted by legendrank (groups by their smallest rank), then
- * data order; 'reversed' reverses within each group.
+ * data order; 'reversed' reverses within each group. With `legend._id` set,
+ * only that legend's traces (trace.legend) are taken.
+ *
+ * A group whose items (in rank order) include one with a legendgrouptitle
+ * text starts with a title row: a pseudo trace carrying `groupTitle`, with
+ * the first-ranked item's showlegend / legendgroup / legend, and its visible
+ * (always true with groupclick 'toggleitem'). Without 'grouped' all items are
+ * one group, so the first such title goes on top of the whole legend.
  */
-export function getLegendData(traces: readonly LegendTrace[], legend: Pick<FullLegend, 'traceorder'>): LegendTrace[][] {
+export function getLegendData(traces: readonly LegendTrace[], legend: LegendDataOptions): LegendTrace[][] {
   const grouped = isGrouped(legend);
   const reversed = isReversed(legend);
+  const legendId = legend._id;
   const lgroupToTraces = new Map<string, LegendTrace[]>();
   const lgroups: string[] = [];
   let hasOneNonBlankGroup = false;
@@ -618,13 +766,15 @@ export function getLegendData(traces: readonly LegendTrace[], legend: Pick<FullL
 
   for (const trace of traces) {
     if (!trace.visible || !trace.showlegend) continue;
+    // addOneItem: with several legends only this legend's traces
+    if (legendId !== undefined && legendOf(trace) !== legendId) continue;
     const legendGroup = lgroupOf(trace);
     if (legendGroup === '' || !grouped) {
       const uniqueGroup = '~~i' + lgroupi;
       lgroups.push(uniqueGroup);
       lgroupToTraces.set(uniqueGroup, [trace]);
       lgroupi++;
-    } else if (lgroups.indexOf(legendGroup) === -1) {
+    } else if (!lgroupToTraces.has(legendGroup)) {
       lgroups.push(legendGroup);
       hasOneNonBlankGroup = true;
       lgroupToTraces.set(legendGroup, [trace]);
@@ -648,7 +798,27 @@ export function getLegendData(traces: readonly LegendTrace[], legend: Pick<FullL
   groups.sort((a, b) => a.groupMinRank - b.groupMinRank || a.pre - b.pre);
   return groups.map(({ items }) => {
     const sorted = items.map((t, k) => ({ t, k })).sort((a, b) => rank(a.t) - rank(b.t) || a.k - b.k).map((e) => e.t);
+    const first = sorted[0];
+    let title: LegendTrace | null = null;
+    for (const t of sorted) {
+      const gt = t.legendgrouptitle;
+      if (gt && gt.text) {
+        title = {
+          index: -1,
+          type: '',
+          uid: '',
+          name: gt.text,
+          visible: legend.groupclick === 'toggleitem' ? true : first.visible,
+          showlegend: first.showlegend,
+          legend: first.legend,
+          legendgroup: first.legendgroup,
+          groupTitle: { text: gt.text, font: groupTitleFont(t, gt, legend.grouptitlefont) },
+        };
+        break;
+      }
+    }
     if (reversed) sorted.reverse();
+    if (title) sorted.unshift(title);
     return sorted;
   });
 }
@@ -1320,6 +1490,7 @@ export interface LegendRect {
 }
 
 export interface LegendItemLayout {
+  /** the item's trace; on a group title row the pseudo trace (`trace.groupTitle` set) */
   trace: LegendTrace;
   /** index of its g.groups */
   group: number;
@@ -1339,9 +1510,16 @@ export interface LegendItemLayout {
   textY: number;
   /** rect.legendtoggle */
   toggle: LegendRect;
-  /** g.traces opacity: 0.5 for legendonly */
+  /**
+   * g.traces opacity: 0.5 for legendonly; on a group title row 0.5 unless a
+   * trace of its group in this legend is visible
+   */
   opacity: number;
   style: LegendItemStyle;
+  /** set on a group title row: the title (font resolved) */
+  groupTitle?: LegendGroupTitle & { font: LegendFont };
+  /** no rect.legendtoggle (group title rows with groupclick 'toggleitem') */
+  noToggle?: true;
 }
 
 export interface LegendTitleLayout {
@@ -1371,8 +1549,9 @@ export interface LegendScroll {
 }
 
 export interface LegendLayout {
+  /** the legend laid out (its `_id` names the DOM classes and the clip id) */
   legend: FullLegend;
-  /** every trace (for the title opacity and click handling) */
+  /** every trace, in every legend (for the title opacity and click handling) */
   traces: readonly LegendTrace[];
   items: LegendItemLayout[];
   /** per g.groups: its transform attribute (null: none) */
@@ -1397,9 +1576,9 @@ export interface LegendLayout {
   scrollbar: LegendRect;
   /** set when the legend scrolls */
   scroll: LegendScroll | null;
-  /** plots.autoMargin options for 'legend' when xref and yref are 'paper' */
+  /** plots.autoMargin options for this legend's id when xref and yref are 'paper' */
   push: MarginPush | null;
-  /** fullLayout._reservedMargin.legend when either ref is 'container' */
+  /** fullLayout._reservedMargin[id] when either ref is 'container' */
   reserved: ReservedMargin | null;
 }
 
@@ -1437,8 +1616,9 @@ function getTraceWidth(it: LegendItemLayout, legend: FullLegend, textGap: number
 /**
  * draw.js drawTexts / computeTextDimensions / computeLegendDimensions and the
  * positioning step (lx/ly, expandMargin, the autoexpand constraint, scrollbox
- * and clip sizes). Returns null when the legend has no item (Plotly removes
- * the legend and its margin push). Numbers equal Plotly's given the same text
+ * and clip sizes) for one legend; `traces` are all traces (each legend takes
+ * its own). Returns null when the legend has no item (Plotly removes the
+ * legend and its margin push). Numbers equal Plotly's given the same text
  * widths.
  */
 export function computeLegendLayout(
@@ -1453,9 +1633,11 @@ export function computeLegendLayout(
   if (!legendData.length) return null;
   const gs = fig.size;
   const bw = legend.borderwidth;
+  const legendId = legend._id;
 
+  // get_legend_data.js counts every listed trace's name, whichever legend it is in
   let maxNameLength = 0;
-  for (const group of legendData) for (const t of group) maxNameLength = Math.max(maxNameLength, (t.name || '').length);
+  for (const t of traces) if (t.visible && t.showlegend) maxNameLength = Math.max(maxNameLength, (t.name || '').length);
 
   // title: textLayout(..., MAIN_TITLE)
   let titleWidth = 0;
@@ -1479,23 +1661,38 @@ export function computeLegendLayout(
       x: bw + TITLE_PAD,
       y: bw + lineHeight,
       width: rawWidth,
-      opacity: traces.some((t) => t.visible === true) ? 1 : 0.5,
+      // dimmed when no trace of this legend is visible
+      opacity: traces.some((t) => legendOf(t) === legendId && t.visible === true) ? 1 : 0.5,
       toggle: null,
     };
   }
 
+  // draw.js dims a group title row unless a trace of its group in this legend
+  // is visible (Plotly scans every trace per title row; one pass gives the same set)
+  let visibleGroups: Set<string | undefined> | null = null;
+  const groupVisible = (groupName: string | undefined) => {
+    if (!visibleGroups) {
+      visibleGroups = new Set();
+      for (const t of traces) if (legendOf(t) === legendId && t.visible === true) visibleGroups.add(t.legendgroup);
+    }
+    return visibleGroups.has(groupName);
+  };
+
   // items: drawTexts + computeTextDimensions + style
   const groups: LegendItemLayout[][] = legendData.map((group, gi) =>
     group.map((trace) => {
-      const font = legend.font;
-      const text = trace.name ?? '';
+      const gt = trace.groupTitle;
+      // a group title row uses its own font, starts at itemGap and does not count the swatch width
+      const font = gt ? (gt.font ?? legend.grouptitlefont) : legend.font;
+      const text = gt ? gt.text : (trace.name ?? '');
       const lineHeight = font.size * LINE_SPACING;
       const lines = textLineCount(text);
       const textHeight = lineHeight * lines;
-      const width = measure(text, font);
+      let width = measure(text, font);
+      if (gt) width -= legend.indentation + legend.itemwidth;
       const fillItemHeight = ITEM_MIN_HEIGHT + legend.itemheight - DFLT_FILL_HEIGHT;
       const height = Math.max(textHeight, ITEM_MIN_HEIGHT, fillItemHeight) + ITEM_HEIGHT_PAD;
-      return {
+      const item: LegendItemLayout = {
         trace,
         group: gi,
         text,
@@ -1505,12 +1702,19 @@ export function computeLegendLayout(
         height,
         width,
         transform: '',
-        textX: ITEM_GAP * 2 + legend.indentation + legend.itemwidth,
+        textX: gt ? ITEM_GAP : ITEM_GAP * 2 + legend.indentation + legend.itemwidth,
         textY: -lineHeight * ((lines - 1) / 2 - 0.3),
         toggle: { x: 0, y: 0, width: 0, height: 0 },
         opacity: trace.visible === 'legendonly' ? 0.5 : 1,
         style: legendItemStyle(trace, legend, lineHeight, height),
       };
+      if (gt) {
+        item.groupTitle = { text: gt.text, font };
+        // dimmed when every trace of the group (in this legend) is hidden
+        item.opacity = groupVisible(trace.legendgroup) ? 1 : 0.5;
+        if (legend.groupclick === 'toggleitem') item.noToggle = true;
+      }
+      return item;
     }),
   );
   const items = groups.flat();
@@ -1845,6 +2049,7 @@ export function initialPlotSize(fig: LegendMarginFigure): PlotSize {
  * if that moved the margins by more than 1px, marginPushersAgain lays it out
  * once more against the new size and doAutoMargin runs again. The final
  * doAutoMargin of _doPlot sees the same pushes, so nothing moves after that.
+ * (legendsAutoMargin with one legend.)
  */
 export function legendAutoMargin(
   fig: LegendMarginFigure,
@@ -1853,6 +2058,39 @@ export function legendAutoMargin(
   measure: LegendMeasure,
   opts: LegendMarginOptions = {},
 ): LegendMarginResult {
+  const { scrollY, ...rest } = opts;
+  const res = legendsAutoMargin(fig, [legend], traces, measure, { ...rest, scrollY: legend && scrollY !== undefined ? { [legend._id]: scrollY } : undefined });
+  return { size: res.size, legendSize: res.legendSize, layout: res.layouts[0] };
+}
+
+export interface LegendsMarginOptions extends Omit<LegendMarginOptions, 'scrollY'> {
+  /** each legend's scroll offset by legend id (Plotly's fullLayout[id]._scrollY) */
+  scrollY?: Readonly<Record<string, number>>;
+}
+
+export interface LegendsMarginResult {
+  /** the final fullLayout._size */
+  size: PlotSize;
+  /** the _size the legends were laid out with (Plotly does not redraw them for a last move) */
+  legendSize: PlotSize;
+  /** one per entry of `legends`, in the same order (null: that legend is not drawn) */
+  layouts: (LegendLayout | null)[];
+}
+
+/**
+ * legendAutoMargin for every legend of a plot call (fullLayout._legends
+ * order): marginPushers draws each legend against the same starting size and
+ * each pushes the margins under its own id (or reserves a margin when
+ * container-referenced) before one doAutoMargin, together with the other
+ * pushers; marginPushersAgain repeats that once if the margins moved.
+ */
+export function legendsAutoMargin(
+  fig: LegendMarginFigure,
+  legends: readonly (FullLegend | null)[],
+  traces: readonly LegendTrace[],
+  measure: LegendMeasure,
+  opts: LegendsMarginOptions = {},
+): LegendsMarginResult {
   const am: AutoMarginLayout = {
     width: fig.width,
     height: fig.height,
@@ -1861,18 +2099,47 @@ export function legendAutoMargin(
     minreducedheight: fig.minreducedheight,
   };
   const autoexpand = fig.margin.autoexpand !== false;
-  const pass = (size: PlotSize) => {
-    const layout = computeLegendLayout({ width: fig.width, height: fig.height, size, autoexpand }, legend, traces, measure, opts);
+  const pass = (size: PlotSize, scrollY: Readonly<Record<string, number>>) => {
+    const layouts = legends.map((legend) =>
+      computeLegendLayout({ width: fig.width, height: fig.height, size, autoexpand }, legend, traces, measure, {
+        staticPlot: opts.staticPlot,
+        scrollY: legend ? scrollY[legend._id] : undefined,
+      }),
+    );
     const other = opts.others ? opts.others(size) : {};
-    const pushes = [...(layout && layout.push ? [layout.push] : []), ...(other.pushes ?? [])];
-    const reserved = [...(layout && layout.reserved ? [layout.reserved] : []), ...(other.reserved ?? [])];
-    return { layout, next: applyAutoMargin(am, pushes, reserved) };
+    const pushes: MarginPush[] = [];
+    const reserved: ReservedMargin[] = [];
+    for (const layout of layouts) {
+      if (layout && layout.push) pushes.push(layout.push);
+      if (layout && layout.reserved) reserved.push(layout.reserved);
+    }
+    pushes.push(...(other.pushes ?? []));
+    reserved.push(...(other.reserved ?? []));
+    return { layouts, next: applyAutoMargin(am, pushes, reserved) };
   };
   const size0 = opts.initialSize ?? initialPlotSize(fig);
-  const first = pass(size0);
-  if (!didMarginChange(size0, first.next)) return { size: first.next, legendSize: size0, layout: first.layout };
-  const again = pass(first.next);
-  return { size: again.next, legendSize: first.next, layout: again.layout };
+  const scrollY0 = opts.scrollY ?? {};
+  const first = pass(size0, scrollY0);
+  if (!didMarginChange(size0, first.next)) return { size: first.next, legendSize: size0, layouts: first.layouts };
+  // the first pass draws each legend in full: its scrollHandler stores the
+  // clamped offset (or deletes it when the legend does not scroll), and
+  // marginPushersAgain draws from that (legendScrollOffsets)
+  const again = pass(first.next, { ...scrollY0, ...legendScrollOffsets(first.layouts) });
+  return { size: again.next, legendSize: first.next, layouts: again.layouts };
+}
+
+/**
+ * The scroll offset each drawn legend keeps after a draw (draw.js: the
+ * scrollHandler stores the offset clamped to the new scroll range in
+ * fullLayout[legendId]._scrollY; a legend that does not scroll, or a static
+ * plot, deletes it, i.e. 0). Legends that are not drawn are absent: Plotly
+ * leaves their offset alone. drawLegends reports the same values through
+ * `onScroll` when it draws.
+ */
+export function legendScrollOffsets(layouts: readonly (LegendLayout | null)[]): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const l of layouts) if (l) out[l.legend._id] = l.scroll ? l.scroll.y : 0;
+  return out;
 }
 
 // ---------------------------------------------------------------- clicks (legend/handle_click.js)
@@ -1883,17 +2150,48 @@ export interface LegendClickTrace {
   index: number;
   visible: boolean | 'legendonly';
   showlegend?: boolean;
+  /** the trace's legend id (default 'legend') */
+  legend?: string;
+  legendgroup?: string;
+}
+
+/**
+ * A group title row as a click target: get_legend_data.js's pseudo trace
+ * (getLegendData puts it first in its group; LegendItemLayout.trace on a
+ * title row). It is no data trace: `visible` is its group's first-ranked
+ * trace's (true with groupclick 'toggleitem').
+ */
+export interface LegendGroupTitleTarget {
+  groupTitle: LegendGroupTitle;
+  visible: boolean | 'legendonly';
+  showlegend?: boolean;
+  legend?: string;
   legendgroup?: string;
 }
 
 /**
  * A visibility restyle: Plotly calls `_guiRestyle(gd, { visible }, indices)`
- * (`visible[k]` is the new value for trace `indices[k]`).
+ * (`visible[k]` is the new value for trace `indices[k]`). One case has a
+ * value with no index: a group title row without a legendgroup restyles the
+ * title's pseudo trace, whose index Plotly's restyle drops (so nothing
+ * changes, but plotly_restyle reports `[{ visible: [v] }, []]`).
  */
 export interface VisibilityUpdate {
   indices: number[];
   visible: (boolean | 'legendonly' | undefined)[];
 }
+
+/**
+ * True when a visibility update restyles no trace: a group title row without
+ * a legendgroup (`{ visible: [v] }` on []) or a group title action under
+ * groupclick / groupdoubleclick 'toggleitem' (the empty update `{}`).
+ * Plotly's restyle then still emits plotly_restyle (and adds an undo step),
+ * but no trace changes, so it neither replots nor redraws the legend
+ * (plot_api.js restyle: no fullReplot flag). The legend keeps its current
+ * position, which right after newPlot can differ from a replot's by a pixel
+ * (newPlot draws the legend before its autoMargin settles).
+ */
+export const visibilityChangesNothing = (u: VisibilityUpdate): boolean => u.indices.length === 0;
 
 export interface ItemClickResult extends VisibilityUpdate {
   /**
@@ -1903,31 +2201,40 @@ export interface ItemClickResult extends VisibilityUpdate {
   isolateTip: boolean;
 }
 
+const isGroupTitleTarget = (t: unknown): t is LegendGroupTitleTarget => isObj(t) && isObj(t.groupTitle);
+
 /**
- * handle_click.js handleItemClick (non-pie traces, one legend): the restyle a
- * click on the item of trace `curveNumber` makes. `mode` is the legend's
- * itemclick (numClicks 1) or itemdoubleclick (numClicks 2); groupclick /
- * groupdoubleclick decide whether its legendgroup toggles with it.
- * - 'toggle': true <-> 'legendonly' (the clicked trace, or its whole group).
- * - 'toggleothers': isolate the trace (or group): the others become
- *   'legendonly'; if it is already isolated, everything becomes visible.
- *   Traces not in the legend (no showlegend, no legendgroup) are set to true.
+ * handle_click.js handleItemClick (non-pie traces): the restyle a click on
+ * the item of trace `curveNumber` (or on a group title row: pass its pseudo
+ * trace) makes. `mode` is the legend's itemclick (numClicks 1) or
+ * itemdoubleclick (numClicks 2); groupclick / groupdoubleclick decide whether
+ * its legendgroup toggles with it.
+ * - 'toggle': true <-> 'legendonly' (the clicked trace, or its whole group:
+ *   every trace with that legendgroup, in any legend).
+ * - 'toggleothers': isolate the trace (or group) within its legend: the
+ *   legend's other traces become 'legendonly'; if it is already isolated,
+ *   they all become visible. Traces of other legends never change. Traces not
+ *   in the legend (no showlegend, no legendgroup) are set to true.
+ * - Group title rows act on their group with 'togglegroup' and do nothing
+ *   with 'toggleitem' (an empty restyle).
  * visible:false traces never change.
  */
 export function handleItemClick(
   traces: readonly LegendClickTrace[],
-  curveNumber: number,
+  curveNumber: number | LegendGroupTitleTarget,
   mode: 'toggle' | 'toggleothers',
   numClicks: 1 | 2,
   legend: Pick<FullLegend, 'groupclick' | 'groupdoubleclick' | 'itemdoubleclick'>,
 ): ItemClickResult {
   const out: ItemClickResult = { indices: [], visible: [], isolateTip: mode === 'toggle' && legend.itemdoubleclick === 'toggleothers' };
-  const pos = traces.findIndex((t) => t.index === curveNumber);
-  if (pos === -1) return out;
+  const title = isGroupTitleTarget(curveNumber) ? curveNumber : null;
+  const pos = title ? -1 : traces.findIndex((t) => t.index === curveNumber);
+  if (!title && pos === -1) return out;
   const groupClick = numClicks === 2 ? legend.groupdoubleclick : legend.groupclick;
   const toggleGroup = groupClick === 'togglegroup';
-  const fullTrace = traces[pos];
+  const fullTrace: Omit<LegendClickTrace, 'index'> = title ?? traces[pos];
   const legendgroup = lgroupOf(fullTrace);
+  const thisLegend = legendOf(fullTrace);
 
   const insertDataUpdate = (traceIndex: number, value: boolean | 'legendonly' | undefined) => {
     let attrIndex = out.indices.indexOf(traceIndex);
@@ -1938,6 +2245,7 @@ export function handleItemClick(
     out.visible[attrIndex] = value;
   };
   const setVisibility = (t: LegendClickTrace, visibility: boolean | 'legendonly' | undefined) => {
+    if (title && !toggleGroup) return;
     insertDataUpdate(t.index, t.visible === false ? false : visibility);
   };
 
@@ -1959,8 +2267,11 @@ export function handleItemClick(
       for (const item of traces) {
         if (item.visible !== false && lgroupOf(item) === legendgroup) setVisibility(item, nextVisibility);
       }
+    } else if (title) {
+      // the pseudo trace has no index: Plotly restyles index undefined, which restyle drops
+      if (toggleGroup) out.visible.push(nextVisibility);
     } else {
-      setVisibility(fullTrace, nextVisibility);
+      setVisibility(traces[pos], nextVisibility);
     }
   } else if (mode === 'toggleothers') {
     let isIsolated = true;
@@ -1970,14 +2281,15 @@ export function handleItemClick(
       const item = traces[i];
       if (i === pos || item.showlegend !== true) continue;
       const isInGroup = isolateGroup && lgroupOf(item) === legendgroup;
-      if (!isInGroup && item.visible === true) {
+      if (!isInGroup && legendOf(item) === thisLegend && item.visible === true) {
         isIsolated = false;
         break;
       }
     }
     for (let i = 0; i < traces.length; i++) {
       const item = traces[i];
-      if (item.visible === false) continue;
+      // false is sticky, and other legends keep their state
+      if (item.visible === false || legendOf(item) !== thisLegend) continue;
       switch (fullTrace.visible) {
         case 'legendonly':
           setVisibility(item, true);
@@ -1999,18 +2311,21 @@ export function handleItemClick(
 
 /**
  * The full effect of a click train on a legend item (draw.js
- * clickOrDoubleClick), given what the event handlers returned.
+ * clickOrDoubleClick), given what the event handlers returned. `curveNumber`
+ * is the item's trace index, or a group title row's pseudo trace.
  *
  * Event contract (plotly.js 4.3.1):
- * - Every mouseup of a click train on rect.legendtoggle emits
- *   `plotly_legendclick`; the second click of a double click (within
- *   config.doubleClickDelay, 500ms) emits it again and then
- *   `plotly_legenddoubleclick`. Both get the same object with exactly these
- *   keys: `event` (the mouseup MouseEvent), `node` (the item's g.traces),
- *   `curveNumber` and `expandedIndex` (both trace.index), `data` (gd.data),
- *   `layout` (gd.layout), `frames` (gd._transitionData._frames), `config`
- *   (gd._context), `fullData` and `fullLayout`; plus `group` for traces with
- *   a `_group` and `label` for pie-like traces.
+ * - Every mouseup of a click train on rect.legendtoggle (rect.legend2toggle,
+ *   ... in other legends) emits `plotly_legendclick`; the second click of a
+ *   double click (within config.doubleClickDelay, 500ms) emits it again and
+ *   then `plotly_legenddoubleclick`. Both get the same object with exactly
+ *   these keys: `event` (the mouseup MouseEvent), `node` (the item's
+ *   g.traces), `curveNumber` and `expandedIndex` (both trace.index; undefined
+ *   on a group title row), `data` (gd.data), `layout` (gd.layout), `frames`
+ *   (gd._transitionData._frames), `config` (gd._context), `fullData` and
+ *   `fullLayout`; plus `group` for traces with a `_group` and `label` for
+ *   pie-like traces. There is no legend id: `node` sits in g.legend /
+ *   g.legend2 / ...
  * - Single click: if the plotly_legendclick handler returned false nothing
  *   happens; otherwise, after doubleClickDelay (cancelled by a second click),
  *   handleItemClick runs with legend.itemclick (unless itemclick is false).
@@ -2023,14 +2338,17 @@ export function handleItemClick(
  *   `plotly_restyle` follows.
  * - Title clicks (legend.titleclick / titledoubleclick, rect.legendtitletoggle)
  *   emit `plotly_legendtitleclick` (only when titleclick is set) and
- *   `plotly_legendtitledoubleclick` with keys `event`, `legendId`, `data`,
- *   `layout`, `fullData`, `fullLayout`; returning false cancels the same way.
+ *   `plotly_legendtitledoubleclick` with keys `event`, `legendId` ('legend',
+ *   'legend2', ...), `data`, `layout`, `fullData`, `fullLayout`; returning
+ *   false cancels the same way.
+ * - The click-train clock (gd._legendMouseDownTime) is shared by all legends
+ *   of a graph; the pending single click is per legend.
  *
  * Returns null when nothing is restyled.
  */
 export function legendItemClick(
   traces: readonly LegendClickTrace[],
-  curveNumber: number,
+  curveNumber: number | LegendGroupTitleTarget,
   numClicks: 1 | 2,
   legend: Pick<FullLegend, 'itemclick' | 'itemdoubleclick' | 'groupclick' | 'groupdoubleclick'>,
   handlers: { click?: unknown; doubleClick?: unknown } = {},
@@ -2044,15 +2362,32 @@ export function legendItemClick(
 }
 
 /**
- * handle_click.js handleTitleClick for one legend: 'toggle' hides every trace
- * when any is visible, else shows them all; 'toggleothers' (no other legend)
- * shows them all. Applies to every trace of the legend, shown in it or not.
+ * handle_click.js handleTitleClick for the legend `legendId` (default
+ * 'legend'): 'toggle' hides every trace of the legend when any is visible,
+ * else shows them all; 'toggleothers' shows the legend's traces and hides
+ * the other legends' listed traces (shown in a legend, or with a
+ * legendgroup), or shows those too when none of them is visible. Applies to
+ * every trace of the legend, shown in it or not; never to visible:false.
  */
-export function handleTitleClick(traces: readonly LegendClickTrace[], mode: 'toggle' | 'toggleothers'): VisibilityUpdate {
-  const toggleThisLegend = mode === 'toggle' ? !traces.some((t) => t.visible === true) : true;
+export function handleTitleClick(traces: readonly LegendClickTrace[], mode: 'toggle' | 'toggleothers', legendId = 'legend'): VisibilityUpdate {
+  const isInLegend = (t: LegendClickTrace) => legendOf(t) === legendId;
+  let toggleThisLegend: boolean;
+  let toggleOtherLegends: boolean;
+  if (mode === 'toggle') {
+    toggleThisLegend = !traces.some((t) => isInLegend(t) && t.visible === true);
+    toggleOtherLegends = false;
+  } else {
+    toggleThisLegend = true;
+    toggleOtherLegends = !traces.some((t) => !isInLegend(t) && t.visible === true && t.showlegend !== false);
+  }
   const out: VisibilityUpdate = { indices: [], visible: [] };
-  const newVis = toggleThisLegend ? true : 'legendonly';
   for (const item of traces) {
+    const inThisLegend = isInLegend(item);
+    if (!inThisLegend) {
+      const notDisplayed = item.showlegend !== true && !item.legendgroup;
+      if (mode === 'toggle' || notDisplayed) continue;
+    }
+    const newVis = (inThisLegend ? toggleThisLegend : toggleOtherLegends) ? true : 'legendonly';
     if (item.visible !== false && item.visible !== newVis) {
       out.indices.push(item.index);
       out.visible.push(newVis);
@@ -2297,17 +2632,19 @@ export interface LegendItemEvent {
   event: MouseEvent;
   /** the item's g.traces */
   node: SVGGElement;
-  curveNumber: number;
-  expandedIndex: number;
+  /** trace.index; undefined on a group title row (Plotly's pseudo trace has no index) */
+  curveNumber: number | undefined;
+  expandedIndex: number | undefined;
 }
 
 export interface LegendTitleEvent {
   event: MouseEvent;
-  legendId: 'legend';
+  /** 'legend', 'legend2', ... */
+  legendId: string;
 }
 
 export interface LegendDrawOptions {
-  /** fullLayout._uid: the clip id is 'legend' + uid, gradient ids 'g' + uid + '-legendfill-' + trace.uid */
+  /** fullLayout._uid: the clip id is legend id + uid, gradient ids 'g' + uid + '-legendfill-' + trace.uid */
   uid?: string;
   /** Plotly's fullLayout._topdefs (the top svg's defs) for the clipPath; default: the parent svg's defs */
   topdefs?: Element;
@@ -2322,11 +2659,11 @@ export interface LegendDrawOptions {
   /** config.showTips: allow the one-time "isolate" notifier */
   showTips?: boolean;
   /**
-   * Click-train state shared by every redraw of one graph's legend: Plotly's
-   * gd._legendMouseDownTime and legend._clickTimeout. Pass the same object on
-   * each redraw so a double click and a pending single click survive a
-   * redraw between clicks (e.g. streaming updates); `{ mouseDownTime: 0 }`
-   * to start.
+   * Click-train state shared by every redraw of one graph's legends: Plotly's
+   * gd._legendMouseDownTime and each legend's _clickTimeout. Pass the same
+   * object on each redraw so a double click and a pending single click
+   * survive a redraw between clicks (e.g. streaming updates);
+   * `{ mouseDownTime: 0 }` to start.
    */
   clickState?: LegendClickState;
   /** gd._dragged || gd._editing: ignore clicks */
@@ -2341,20 +2678,28 @@ export interface LegendDrawOptions {
   onLegendDoubleClick?: (e: LegendItemEvent) => unknown;
   onTitleClick?: (e: LegendTitleEvent) => unknown;
   onTitleDoubleClick?: (e: LegendTitleEvent) => unknown;
-  /** apply a visibility change (Plotly: _guiRestyle(gd, { visible }, indices)) */
+  /**
+   * apply a visibility change (Plotly: _guiRestyle(gd, { visible }, indices)).
+   * With visibilityChangesNothing(update) only emit plotly_restyle: no replot.
+   */
   onVisibility?: (update: VisibilityUpdate) => void;
   /** Lib.notifier */
   onNotify?: (message: string) => void;
-  /** keep the offset for the next draw (Plotly's legend._scrollY) */
-  onScroll?: (scrollY: number) => void;
+  /** keep the offset for the next draw (Plotly's fullLayout[legendId]._scrollY) */
+  onScroll?: (scrollY: number, legendId: string) => void;
 }
 
-export interface LegendClickState {
-  /** time of the first mousedown of the current click train (0: none) */
-  mouseDownTime: number;
-  /** the pending single-click action */
+/** A legend's pending single clicks (Plotly's legend._clickTimeout / _titleClickTimeout). */
+export interface LegendClickTimeouts {
   clickTimeout?: ReturnType<typeof setTimeout>;
   titleClickTimeout?: ReturnType<typeof setTimeout>;
+}
+
+export interface LegendClickState extends LegendClickTimeouts {
+  /** time of the first mousedown of the current click train (0: none), shared by the graph's legends */
+  mouseDownTime: number;
+  /** the pending clicks of legend2, legend3, ... (layout.legend's are the fields above) */
+  others?: Record<string, LegendClickTimeouts>;
 }
 
 export interface LegendHandle {
@@ -2398,18 +2743,50 @@ function childById(p: Element, id: string): Element | null {
 function fullUrl(id: string, baseUrl?: string) {
   return baseUrl ? "url('" + baseUrl + '#' + id + "')" : 'url(#' + id + ')';
 }
+function timeoutsOf(state: LegendClickState, legendId: string): LegendClickTimeouts {
+  if (legendId === 'legend') return state;
+  const others = (state.others ??= {});
+  return (others[legendId] ??= {});
+}
+
+type RemoveOptions = Pick<LegendDrawOptions, 'uid' | 'topdefs' | 'defs'>;
+
+function removeGradients(parent: Element, uid: string, topdefs: Element, defs: Element | undefined) {
+  const gradients = findGradients(defs ?? topdefs);
+  if (gradients) for (const c of Array.from(gradients.children)) if (c.id.startsWith('g' + uid + '-legendfill-')) c.remove();
+}
 
 /**
- * Remove the legend (g.legend in `parent`), its clipPath and its swatch
- * gradients, as Plotly does when no legend is shown.
+ * Remove a legend (g.legend in `parent`, or g.legend2 ... with `id`), its
+ * clipPath and the swatch gradients, as Plotly does when no legend is shown.
  */
-export function removeLegend(parent: Element, opts: Pick<LegendDrawOptions, 'uid' | 'topdefs' | 'defs'> = {}): void {
-  for (const c of Array.from(parent.children)) if (c.tagName.toLowerCase() === 'g' && c.classList.contains('legend')) c.remove();
+export function removeLegend(parent: Element, opts: RemoveOptions & { id?: string } = {}): void {
+  const id = opts.id ?? 'legend';
+  const stack = legendStacks.get(parent);
+  if (stack) legendStacks.set(parent, stack.filter((s) => s !== id));
+  for (const c of Array.from(parent.children)) if (c.tagName.toLowerCase() === 'g' && c.classList.contains(id)) c.remove();
   const uid = opts.uid ?? autoUid(parent);
   const topdefs = opts.topdefs ?? ensureDefs(parent);
-  childById(topdefs, 'legend' + uid)?.remove();
-  const gradients = findGradients(opts.defs ?? topdefs);
-  if (gradients) for (const c of Array.from(gradients.children)) if (c.id.startsWith('g' + uid + '-legendfill-')) c.remove();
+  childById(topdefs, id + uid)?.remove();
+  removeGradients(parent, uid, topdefs, opts.defs);
+}
+
+/** Remove every legend (g.legend, g.legend2, ...) in `parent`, their clipPaths and the swatch gradients. */
+export function removeLegends(parent: Element, opts: RemoveOptions = {}): void {
+  legendStacks.delete(parent);
+  const uid = opts.uid ?? autoUid(parent);
+  const topdefs = opts.topdefs ?? ensureDefs(parent);
+  for (const c of Array.from(parent.children)) {
+    const cls = (c.getAttribute('class') || '').split(' ')[0];
+    if (c.tagName.toLowerCase() === 'g' && LEGEND_PATTERN.test(cls)) {
+      c.remove();
+      childById(topdefs, cls + uid)?.remove();
+    }
+  }
+  for (const c of Array.from(topdefs.children)) {
+    if (c.tagName.toLowerCase() === 'clippath' && c.id.endsWith(uid) && LEGEND_PATTERN.test(c.id.slice(0, c.id.length - uid.length))) c.remove();
+  }
+  removeGradients(parent, uid, topdefs, opts.defs);
 }
 
 function findGradients(defs: Element): Element | null {
@@ -2417,9 +2794,10 @@ function findGradients(defs: Element): Element | null {
 }
 
 /**
- * Draw (or redraw) the legend into `parent` (Plotly's infolayer, which lives
+ * Draw (or redraw) one legend into `parent` (Plotly's infolayer, which lives
  * in the top svg, above the drag layer) from a layout made by
- * computeLegendLayout / legendAutoMargin. A null layout removes it.
+ * computeLegendLayout / legendAutoMargin. A null layout removes it. For
+ * several legends use drawLegends (this one removes all swatch gradients).
  *
  * Plotly redraws the legend on every plot call (restyle, relayout, react):
  * call `destroy()` on the previous handle (or just draw again: the old DOM
@@ -2428,26 +2806,74 @@ function findGradients(defs: Element): Element | null {
  * `getTraces` returning the current traces.
  */
 export function drawLegend(parent: Element, layout: LegendLayout | null, opts: LegendDrawOptions = {}): LegendHandle | null {
-  removeLegend(parent, opts);
+  removeLegend(parent, { uid: opts.uid, topdefs: opts.topdefs, defs: opts.defs, id: layout ? layout.legend._id : 'legend' });
   if (!layout) return null;
+  return drawOneLegend(parent, layout, opts, true);
+}
+
+/** The legend ids drawn in each parent, bottom to top (drawLegends / removeLegends keep it). */
+const legendStacks = new WeakMap<Element, string[]>();
+
+/**
+ * The stacking order of the legends after a draw: draw.js removes the legends
+ * that are not drawn any more and Lib.ensureSingle keeps each remaining g in
+ * place, so a legend that was already drawn keeps its slot and a new one is
+ * appended on top (in fullLayout._legends order). `previous` is the order
+ * before the draw (bottom to top), `drawn` the ids drawn now in _legends order.
+ */
+export function legendStackOrder(previous: readonly string[], drawn: readonly string[]): string[] {
+  const now = new Set(drawn);
+  const kept = previous.filter((id) => now.has(id));
+  const had = new Set(kept);
+  return kept.concat(drawn.filter((id) => !had.has(id)));
+}
+
+/**
+ * Draw (or redraw) every legend of a plot call (draw.js draw: one g per
+ * legend id), after removing the legends drawn before. Null layouts are
+ * skipped. Stacking follows Plotly (legendStackOrder): a legend already drawn
+ * in `parent` keeps its place, a new one goes on top, so a freshly created
+ * parent (newPlot) stacks them in fullLayout._legends order. Handles come back
+ * in `layouts` order; each removes only its own legend.
+ */
+export function drawLegends(parent: Element, layouts: readonly (LegendLayout | null)[], opts: LegendDrawOptions = {}): LegendHandle[] {
+  const previous = legendStacks.get(parent) ?? [];
+  removeLegends(parent, opts);
+  const drawn = layouts.filter((l): l is LegendLayout => !!l);
+  const order = legendStackOrder(
+    previous,
+    drawn.map((l) => l.legend._id),
+  );
+  const byId = new Map<string, LegendHandle>();
+  for (const id of order) {
+    const layout = drawn.find((l) => l.legend._id === id)!;
+    byId.set(id, drawOneLegend(parent, layout, opts, false));
+  }
+  legendStacks.set(parent, order);
+  return drawn.map((l) => byId.get(l.legend._id)!);
+}
+
+function drawOneLegend(parent: Element, layout: LegendLayout, opts: LegendDrawOptions, removesAll: boolean): LegendHandle {
   const doc = parent.ownerDocument;
   const legend = layout.legend;
+  const legendId = legend._id;
   const bw = legend.borderwidth;
   const uid = opts.uid ?? autoUid(parent);
-  const clipId = 'legend' + uid;
+  const clipId = legendId + uid;
   const topdefs = opts.topdefs ?? ensureDefs(parent);
   const defs = opts.defs ?? topdefs;
   const staticPlot = !!opts.staticPlot;
   const delay = opts.doubleClickDelay ?? DOUBLE_CLICK_DELAY;
   const sharedClickState = !!opts.clickState;
   const clickState: LegendClickState = opts.clickState ?? { mouseDownTime: 0 };
+  const timeouts = timeoutsOf(clickState, legendId);
   const cleanups: (() => void)[] = [];
   const listen = (target: EventTarget, type: string, fn: (e: any) => void, o?: AddEventListenerOptions) => {
     target.addEventListener(type, fn, o);
     cleanups.push(() => target.removeEventListener(type, fn, o));
   };
 
-  const g = el(doc, 'g', { class: 'legend', 'pointer-events': 'all' }, parent);
+  const g = el(doc, 'g', { class: legendId, 'pointer-events': 'all' }, parent);
   const clipPath = el(doc, 'clipPath', { id: clipId }, topdefs);
   const clipRect = el(doc, 'rect', {}, clipPath);
 
@@ -2460,12 +2886,12 @@ export function drawLegend(parent: Element, layout: LegendLayout | null, opts: L
   let titleToggle: SVGRectElement | null = null;
   if (layout.title) {
     const t = layout.title;
-    titleEl = el(doc, 'text', { class: 'legendtitletext', 'text-anchor': 'start' }, scrollBox);
+    titleEl = el(doc, 'text', { class: legendId + 'titletext', 'text-anchor': 'start' }, scrollBox);
     setLegendText(titleEl, t.text, t.font);
     positionText(titleEl, t.x, t.y);
     titleEl.style.setProperty('opacity', String(t.opacity));
     if (t.toggle) {
-      titleToggle = el(doc, 'rect', { class: 'legendtitletoggle' }, scrollBox);
+      titleToggle = el(doc, 'rect', { class: legendId + 'titletoggle' }, scrollBox);
       if (!staticPlot) {
         titleToggle.style.setProperty('cursor', 'pointer');
         titleToggle.setAttribute('pointer-events', 'all');
@@ -2480,6 +2906,7 @@ export function drawLegend(parent: Element, layout: LegendLayout | null, opts: L
 
   // gradients (Drawing.gradient): defs > g.gradients
   let gradients: Element | null = null;
+  const madeGradients: Element[] = [];
   const gradientUrl = (spec: LegendGradient): string => {
     if (!gradients) {
       gradients = findGradients(defs) ?? el(doc, 'g', { class: 'gradients' }, defs);
@@ -2488,6 +2915,7 @@ export function drawLegend(parent: Element, layout: LegendLayout | null, opts: L
     childById(gradients, fullID)?.remove();
     const lg = el(doc, 'linearGradient', { x1: spec.x1, y1: spec.y1, x2: spec.x2, y2: spec.y2, gradientUnits: 'objectBoundingBox', id: fullID }, gradients);
     for (const s of spec.stops) el(doc, 'stop', { offset: s.offset, 'stop-color': s.color, 'stop-opacity': s.opacity }, lg);
+    madeGradients.push(lg);
     return fullUrl(fullID, opts.baseUrl);
   };
 
@@ -2497,11 +2925,11 @@ export function drawLegend(parent: Element, layout: LegendLayout | null, opts: L
     return ge;
   });
 
-  const itemEls: { item: LegendItemLayout; g: SVGGElement; toggle: SVGRectElement }[] = [];
+  const itemEls: { item: LegendItemLayout; g: SVGGElement; toggle: SVGRectElement | null }[] = [];
   for (const item of layout.items) {
     const tg = el(doc, 'g', { class: 'traces', transform: item.transform }, groupEls[item.group]);
     tg.style.setProperty('opacity', String(item.opacity));
-    const text = el(doc, 'text', { class: 'legendtext', 'text-anchor': 'start' }, tg);
+    const text = el(doc, 'text', { class: legendId + 'text', 'text-anchor': 'start' }, tg);
     setLegendText(text, item.text, item.font);
     positionText(text, item.textX, item.textY);
 
@@ -2529,13 +2957,17 @@ export function drawLegend(parent: Element, layout: LegendLayout | null, opts: L
     if (st.line) drawPath(st.line, linesG);
     for (const spec of st.points) drawPath(spec, pointsG);
 
-    const toggle = el(doc, 'rect', { class: 'legendtoggle' }, tg);
-    if (!staticPlot) {
-      toggle.style.setProperty('cursor', 'pointer');
-      toggle.setAttribute('pointer-events', 'all');
+    // setupTraceToggle (group title rows get none with groupclick 'toggleitem')
+    let toggle: SVGRectElement | null = null;
+    if (!item.noToggle) {
+      toggle = el(doc, 'rect', { class: legendId + 'toggle' }, tg);
+      if (!staticPlot) {
+        toggle.style.setProperty('cursor', 'pointer');
+        toggle.setAttribute('pointer-events', 'all');
+      }
+      applyCss(toggle, new Css().fill('rgba(0,0,0,0)'));
+      setRect(toggle, item.toggle);
     }
-    applyCss(toggle, new Css().fill('rgba(0,0,0,0)'));
-    setRect(toggle, item.toggle);
     itemEls.push({ item, g: tg, toggle });
   }
 
@@ -2547,6 +2979,9 @@ export function drawLegend(parent: Element, layout: LegendLayout | null, opts: L
   setRect(scrollBar, layout.scrollbar);
 
   let scrollY = layout.scroll ? layout.scroll.y : 0;
+  // draw.js stores the clamped offset at draw time (scrollHandler), or deletes
+  // it when the legend no longer scrolls: report it so the next draw starts there
+  opts.onScroll?.(scrollY, legendId);
   const alive = () => !opts.isAlive || opts.isAlive();
 
   // scrolling
@@ -2559,7 +2994,7 @@ export function drawLegend(parent: Element, layout: LegendLayout | null, opts: L
       scrollBox.setAttribute('transform', s.scrollboxTransform);
       setRect(scrollBar, s.scrollbar);
       clipRect.setAttribute('y', String(s.clipY));
-      opts.onScroll?.(y);
+      opts.onScroll?.(y, legendId);
     };
     listen(
       g,
@@ -2615,7 +3050,8 @@ export function drawLegend(parent: Element, layout: LegendLayout | null, opts: L
   const runItemClick = (item: LegendItemLayout, mode: 'toggle' | 'toggleothers', numClicks: 1 | 2) => {
     if (opts.isBusy?.()) return;
     const traces = opts.getTraces ? opts.getTraces() : layout.traces;
-    const res = handleItemClick(traces, item.trace.index, mode, numClicks, legend);
+    const target = isGroupTitleTarget(item.trace) ? item.trace : item.trace.index;
+    const res = handleItemClick(traces, target, mode, numClicks, legend);
     if (res.isolateTip && showIsolateTip && opts.showTips) {
       opts.onNotify?.(ISOLATE_TIP);
       showIsolateTip = false;
@@ -2640,17 +3076,19 @@ export function drawLegend(parent: Element, layout: LegendLayout | null, opts: L
   };
   if (!staticPlot) {
     for (const { item, g: tg, toggle } of itemEls) {
+      if (!toggle) continue;
+      const curveNumber = item.groupTitle ? undefined : item.trace.index;
       trainHandlers(toggle, (numClicks, e) => {
-        const payload: LegendItemEvent = { event: e, node: tg, curveNumber: item.trace.index, expandedIndex: item.trace.index };
+        const payload: LegendItemEvent = { event: e, node: tg, curveNumber, expandedIndex: curveNumber };
         const clickVal = opts.onLegendClick?.(payload);
         if (numClicks === 1) {
           if (clickVal === false) return;
-          clickState.clickTimeout = setTimeout(() => {
+          timeouts.clickTimeout = setTimeout(() => {
             if (!alive()) return;
             if (legend.itemclick) runItemClick(item, legend.itemclick, 1);
           }, delay);
         } else if (numClicks === 2) {
-          if (clickState.clickTimeout) clearTimeout(clickState.clickTimeout);
+          if (timeouts.clickTimeout) clearTimeout(timeouts.clickTimeout);
           clickState.mouseDownTime = 0;
           const dblClickVal = opts.onLegendDoubleClick?.(payload);
           if (dblClickVal !== false && clickVal !== false && legend.itemdoubleclick) runItemClick(item, legend.itemdoubleclick, 2);
@@ -2659,19 +3097,19 @@ export function drawLegend(parent: Element, layout: LegendLayout | null, opts: L
     }
     if (titleToggle) {
       const runTitle = (mode: 'toggle' | 'toggleothers') => {
-        const res = handleTitleClick(opts.getTraces ? opts.getTraces() : layout.traces, mode);
+        const res = handleTitleClick(opts.getTraces ? opts.getTraces() : layout.traces, mode, legendId);
         if (res.indices.length) opts.onVisibility?.(res);
       };
       trainHandlers(titleToggle, (numClicks, e) => {
-        const payload: LegendTitleEvent = { event: e, legendId: 'legend' };
+        const payload: LegendTitleEvent = { event: e, legendId };
         if (numClicks === 1 && legend.titleclick) {
           if (opts.onTitleClick?.(payload) === false) return;
           const mode = legend.titleclick;
-          clickState.titleClickTimeout = setTimeout(() => {
+          timeouts.titleClickTimeout = setTimeout(() => {
             if (alive()) runTitle(mode);
           }, delay);
         } else if (numClicks === 2) {
-          if (clickState.titleClickTimeout) clearTimeout(clickState.titleClickTimeout);
+          if (timeouts.titleClickTimeout) clearTimeout(timeouts.titleClickTimeout);
           clickState.mouseDownTime = 0;
           const dbl = opts.onTitleDoubleClick?.(payload);
           if (dbl !== false && legend.titledoubleclick) runTitle(legend.titledoubleclick);
@@ -2689,11 +3127,16 @@ export function drawLegend(parent: Element, layout: LegendLayout | null, opts: L
     destroy() {
       // a pending single click outlives a redraw when the click state is shared (isAlive guards it)
       if (!sharedClickState) {
-        if (clickState.clickTimeout) clearTimeout(clickState.clickTimeout);
-        if (clickState.titleClickTimeout) clearTimeout(clickState.titleClickTimeout);
+        if (timeouts.clickTimeout) clearTimeout(timeouts.clickTimeout);
+        if (timeouts.titleClickTimeout) clearTimeout(timeouts.titleClickTimeout);
       }
       for (const c of cleanups) c();
-      if (g.parentNode) removeLegend(parent, { uid, topdefs, defs });
+      if (removesAll) {
+        if (g.parentNode) removeLegend(parent, { uid, topdefs, defs, id: legendId });
+      } else {
+        g.remove();
+        for (const lg of madeGradients) lg.remove();
+      }
       clipPath.remove();
     },
   };

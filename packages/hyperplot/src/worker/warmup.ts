@@ -59,6 +59,9 @@ export function warmUp(r: Renderer) {
     line: { width: 2, color: [0.1, 0.4, 0.7, 1] },
     opacity: 1,
     heatmap: null,
+    xaxis: 'x',
+    yaxis: 'y',
+    rank: 12,
   };
   const marker = (m: Partial<TraceStyle['marker']>): TraceStyle => ({ ...base, marker: { ...base.marker, ...m } });
   const lines: TraceStyle = { ...base, lines: true, markers: false };

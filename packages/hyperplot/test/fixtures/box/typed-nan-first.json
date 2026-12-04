@@ -1,0 +1,171 @@
+{
+ "name": "typed-nan-first",
+ "input": {
+  "data": [
+   {
+    "type": "box",
+    "x": {
+     "__typed": "Float64Array",
+     "data": [
+      "__NaN__",
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3
+     ]
+    },
+    "y": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  ],
+  "layout": {}
+ },
+ "fullLayout": {
+  "boxmode": "overlay",
+  "boxgap": 0.3,
+  "boxgroupgap": 0.3,
+  "_numBoxes": 0,
+  "hovermode": "closest",
+  "hoverdistance": 20,
+  "separators": ".,",
+  "plot_bgcolor": "#fff",
+  "paper_bgcolor": "#fff",
+  "xaxis": {
+   "type": "linear",
+   "range": [
+    -1,
+    6
+   ],
+   "autorange": true,
+   "_m": 77.14285714285714,
+   "_b": 77.14285714285714,
+   "_offset": 80,
+   "_length": 540,
+   "_categories": [],
+   "_minDtick": "__undefined__",
+   "_forceTick0": "__undefined__",
+   "dtick": 1,
+   "tick0": 0,
+   "_tickround": 2,
+   "hoverformat": ""
+  },
+  "yaxis": {
+   "type": "linear",
+   "range": [
+    0.5,
+    10.5
+   ],
+   "autorange": true,
+   "_m": -27,
+   "_b": 283.5,
+   "_offset": 100,
+   "_length": 270,
+   "_categories": [],
+   "_minDtick": "__undefined__",
+   "_forceTick0": "__undefined__",
+   "dtick": 2,
+   "tick0": 0,
+   "_tickround": 2,
+   "hoverformat": ""
+  },
+  "gdOffset": {
+   "left": 8,
+   "top": 8
+  }
+ },
+ "traces": [
+  {
+   "index": 0,
+   "full": {
+    "type": "box",
+    "visible": true,
+    "name": "trace 0",
+    "orientation": "v",
+    "boxpoints": "outliers",
+    "jitter": 0,
+    "pointpos": 0,
+    "boxmean": false,
+    "notched": false,
+    "whiskerwidth": 0.5,
+    "showwhiskers": true,
+    "width": 0,
+    "quartilemethod": "linear",
+    "sizemode": "quartiles",
+    "fillcolor": "rgba(31, 119, 180, 0.5)",
+    "hoveron": "boxes+points",
+    "hoverinfo": "x+y+z+text",
+    "_length": 10,
+    "_hasPreCompStats": "__undefined__",
+    "xhoverformat": "",
+    "yhoverformat": "",
+    "opacity": 1,
+    "hovertemplate": "",
+    "zorder": 0,
+    "xaxis": "x",
+    "yaxis": "y",
+    "index": 0,
+    "uid": "035306",
+    "line": {
+     "color": "#1f77b4",
+     "width": 2
+    },
+    "marker": {
+     "outliercolor": "rgba(0, 0, 0, 0)",
+     "symbol": "circle",
+     "opacity": 1,
+     "size": 6,
+     "angle": 0,
+     "color": "#1f77b4",
+     "line": {
+      "color": "#444",
+      "width": 0
+     }
+    },
+    "hasMarker": true
+   },
+   "t": {
+    "wdPos": "__NaN__",
+    "empty": true
+   },
+   "items": [],
+   "extremes": {
+    "y": {
+     "min": [
+      {
+       "val": 1,
+       "pad": 0,
+       "extrapad": true
+      }
+     ],
+     "max": [
+      {
+       "val": 10,
+       "pad": 0,
+       "extrapad": true
+      }
+     ]
+    }
+   },
+   "arrayAttrs": [
+    "y",
+    "x"
+   ]
+  }
+ ],
+ "hovers": []
+}

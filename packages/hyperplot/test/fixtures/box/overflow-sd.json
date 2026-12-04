@@ -1,0 +1,258 @@
+{
+ "name": "overflow-sd",
+ "input": {
+  "data": [
+   {
+    "type": "box",
+    "y": [
+     -1e+300,
+     1e+300,
+     1.5e+300,
+     1.7e+308,
+     -1.7e+308,
+     0
+    ],
+    "boxmean": "sd",
+    "name": "huge"
+   }
+  ],
+  "layout": {}
+ },
+ "fullLayout": {
+  "boxmode": "overlay",
+  "boxgap": 0.3,
+  "boxgroupgap": 0.3,
+  "_numBoxes": 1,
+  "hovermode": "closest",
+  "hoverdistance": 20,
+  "separators": ".,",
+  "plot_bgcolor": "#fff",
+  "paper_bgcolor": "#fff",
+  "xaxis": {
+   "type": "category",
+   "range": [
+    -0.5,
+    0.5
+   ],
+   "autorange": true,
+   "_m": 540,
+   "_b": 270,
+   "_offset": 80,
+   "_length": 540,
+   "_categories": [
+    "huge"
+   ],
+   "_minDtick": 0,
+   "_forceTick0": "__undefined__",
+   "dtick": 1,
+   "tick0": 0,
+   "_tickround": 2
+  },
+  "yaxis": {
+   "type": "linear",
+   "range": [
+    -1.138888888888889e+300,
+    1.6388888888888888e+300
+   ],
+   "autorange": true,
+   "_m": -9.72e-299,
+   "_b": 159.29999999999998,
+   "_offset": 100,
+   "_length": 270,
+   "_categories": [],
+   "_minDtick": "__undefined__",
+   "_forceTick0": "__undefined__",
+   "dtick": 5e+299,
+   "tick0": 0,
+   "_tickround": -297,
+   "hoverformat": ""
+  },
+  "gdOffset": {
+   "left": 8,
+   "top": 8
+  }
+ },
+ "traces": [
+  {
+   "index": 0,
+   "full": {
+    "type": "box",
+    "visible": true,
+    "name": "huge",
+    "orientation": "v",
+    "boxpoints": "outliers",
+    "jitter": 0,
+    "pointpos": 0,
+    "boxmean": "sd",
+    "notched": false,
+    "whiskerwidth": 0.5,
+    "showwhiskers": true,
+    "width": 0,
+    "quartilemethod": "linear",
+    "sizemode": "quartiles",
+    "sdmultiple": 1,
+    "fillcolor": "rgba(31, 119, 180, 0.5)",
+    "hoveron": "boxes+points",
+    "hoverinfo": "x+y+z+text",
+    "_length": 6,
+    "_hasPreCompStats": "__undefined__",
+    "xhoverformat": "",
+    "yhoverformat": "",
+    "opacity": 1,
+    "hovertemplate": "",
+    "zorder": 0,
+    "xaxis": "x",
+    "yaxis": "y",
+    "index": 0,
+    "uid": "146b80",
+    "line": {
+     "color": "#1f77b4",
+     "width": 2
+    },
+    "marker": {
+     "outliercolor": "rgba(0, 0, 0, 0)",
+     "symbol": "circle",
+     "opacity": 1,
+     "size": 6,
+     "angle": 0,
+     "color": "#1f77b4",
+     "line": {
+      "color": "#444",
+      "width": 0
+     }
+    },
+    "hasMarker": true
+   },
+   "t": {
+    "num": 0,
+    "dPos": 0.5,
+    "bPos": 0,
+    "bdPos": 0.24499999999999997,
+    "wHover": 0.5,
+    "wdPos": 0.12249999999999998,
+    "posLetter": "x",
+    "valLetter": "y",
+    "labels": {
+     "med": "median:",
+     "min": "min:",
+     "q1": "q1:",
+     "q3": "q3:",
+     "max": "max:",
+     "mean": "mean ± σ:",
+     "lf": "lower fence:",
+     "uf": "upper fence:"
+    }
+   },
+   "items": [
+    {
+     "pos": 0,
+     "x": 0,
+     "y": 6,
+     "q1": -1e+300,
+     "med": 5e+299,
+     "q3": 1.5e+300,
+     "min": -1.7e+308,
+     "max": 1.7e+308,
+     "mean": 2.50000001662081e+299,
+     "sd": 5.3229064742237706e+153,
+     "lf": -1.7e+308,
+     "uf": 1.7e+308,
+     "lo": -8.500000000000001e+300,
+     "uo": 9.000000000000001e+300,
+     "ln": -1.1023745400706624e+300,
+     "un": 2.1023745400706625e+300,
+     "N": 6,
+     "pts": [
+      [
+       -1.7e+308,
+       4
+      ],
+      [
+       -1e+300,
+       0
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1e+300,
+       1
+      ],
+      [
+       1.5e+300,
+       2
+      ],
+      [
+       1.7e+308,
+       3
+      ]
+     ],
+     "pts2": []
+    }
+   ],
+   "extremes": {
+    "y": {
+     "min": [
+      {
+       "val": -1e+300,
+       "pad": 0,
+       "extrapad": true
+      }
+     ],
+     "max": [
+      {
+       "val": 1.5e+300,
+       "pad": 0,
+       "extrapad": true
+      }
+     ]
+    },
+    "x": {
+     "min": [
+      {
+       "val": -0.5,
+       "pad": 0,
+       "extrapad": false
+      }
+     ],
+     "max": [
+      {
+       "val": 0.5,
+       "pad": 0,
+       "extrapad": false
+      }
+     ]
+    }
+   },
+   "arrayAttrs": [
+    "y"
+   ],
+   "dom": {
+    "box": [
+     "M137.7,110.7H402.3M137.7,256.5H402.3V13.5H137.7ZM270,256.5V16524000159.3M270,13.5V-16523999840.7M203.85,16524000159.3H336.15M203.85,-16523999840.7H336.15"
+    ],
+    "mean": [
+     "M137.7,135H402.3m0,0L270,135L137.7,135L270,135Z"
+    ],
+    "points": [
+     []
+    ],
+    "pointStyle": null,
+    "soPointStyle": null,
+    "boxStyle": {
+     "fill": "rgb(31, 119, 180)",
+     "stroke": "rgb(31, 119, 180)",
+     "strokeWidth": "2px"
+    },
+    "meanStyle": {
+     "stroke": "rgb(31, 119, 180)",
+     "strokeWidth": "2",
+     "dash": "4px, 2px"
+    },
+    "opacity": "1"
+   }
+  }
+ ],
+ "hovers": []
+}

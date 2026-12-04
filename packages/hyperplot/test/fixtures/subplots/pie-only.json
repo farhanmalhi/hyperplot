@@ -1,0 +1,71 @@
+{
+ "name": "pie-only",
+ "description": "no cartesian trace and no axis references: no cartesian axes at all",
+ "plotlyVersion": "4.3.1",
+ "timezone": "Europe/Berlin",
+ "measured": {
+  "width": 700,
+  "height": 450
+ },
+ "input": {
+  "data": [
+   {
+    "type": "pie",
+    "values": [
+     1,
+     2,
+     3
+    ]
+   }
+  ],
+  "layout": {
+   "showlegend": false,
+   "xaxis": {
+    "domain": [
+     0.2,
+     0.8
+    ]
+   }
+  },
+  "config": {}
+ },
+ "plotly": {
+  "width": 700,
+  "height": 450,
+  "_size": {
+   "l": 80,
+   "r": 80,
+   "t": 100,
+   "b": 80,
+   "p": 0,
+   "w": 540,
+   "h": 270
+  },
+  "margin": {
+   "l": 80,
+   "r": 80,
+   "t": 100,
+   "b": 80,
+   "pad": 0,
+   "autoexpand": true
+  },
+  "_subplots": {
+   "cartesian": [],
+   "xaxis": [],
+   "yaxis": []
+  },
+  "_plots": {},
+  "axes": {},
+  "_axisMatchGroups": null,
+  "_axisConstraintGroups": null,
+  "grid": null,
+  "traces": [
+   {
+    "type": "pie",
+    "visible": true,
+    "_extremes": {}
+   }
+  ],
+  "layoutAfter": {}
+ }
+}

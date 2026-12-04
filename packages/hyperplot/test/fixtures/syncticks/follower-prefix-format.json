@@ -1,0 +1,405 @@
+{
+ "name": "follower-prefix-format",
+ "description": "follower with a tickformat and separatethousands",
+ "plotlyVersion": "4.3.1",
+ "timezone": "Europe/Berlin",
+ "measured": {
+  "width": 700,
+  "height": 450
+ },
+ "input": {
+  "data": [
+   {
+    "x": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "y": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "x": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "y": [
+     1000,
+     25000,
+     4000,
+     123456
+    ],
+    "yaxis": "y2"
+   }
+  ],
+  "layout": {
+   "showlegend": false,
+   "yaxis2": {
+    "overlaying": "y",
+    "side": "right",
+    "tickformat": ",.1f",
+    "separatethousands": true
+   }
+  },
+  "config": {}
+ },
+ "plotly": {
+  "width": 700,
+  "height": 450,
+  "_size": {
+   "l": 80,
+   "r": 80,
+   "t": 100,
+   "b": 80,
+   "p": 0,
+   "w": 540,
+   "h": 270
+  },
+  "_subplots": {
+   "cartesian": [
+    "xy",
+    "xy2"
+   ],
+   "xaxis": [
+    "x"
+   ],
+   "yaxis": [
+    "y",
+    "y2"
+   ]
+  },
+  "axes": {
+   "x": {
+    "_id": "x",
+    "_letter": "x",
+    "range": [
+     -0.1927899686520376,
+     3.1927899686520376
+    ],
+    "rangeL": [
+     -0.1927899686520376,
+     3.1927899686520376
+    ],
+    "_mainAxis": "x",
+    "type": "linear",
+    "tickmode": "auto",
+    "nticks": 0,
+    "dtick": 0.5,
+    "tick0": 0,
+    "_roughDTick": 0.43684902416826776,
+    "_tickround": 3,
+    "_tickexponent": 0,
+    "tickformat": "",
+    "hoverformat": "",
+    "exponentformat": "B",
+    "showexponent": "all",
+    "minexponent": 3,
+    "separatethousands": false,
+    "_separators": ".,",
+    "tickprefix": "",
+    "ticksuffix": "",
+    "autorange": true,
+    "showspikes": false,
+    "_length": 540,
+    "_m": 159.5,
+    "_b": 30.749999999999996,
+    "_vals": [
+     {
+      "x": 0,
+      "text": "0"
+     },
+     {
+      "x": 0.5,
+      "text": "0.5"
+     },
+     {
+      "x": 1,
+      "text": "1"
+     },
+     {
+      "x": 1.5,
+      "text": "1.5"
+     },
+     {
+      "x": 2,
+      "text": "2"
+     },
+     {
+      "x": 2.5,
+      "text": "2.5"
+     },
+     {
+      "x": 3,
+      "text": "3"
+     }
+    ]
+   },
+   "y": {
+    "_id": "y",
+    "_letter": "y",
+    "range": [
+     0.7802547770700636,
+     4.219745222929936
+    ],
+    "rangeL": [
+     0.7802547770700636,
+     4.219745222929936
+    ],
+    "_mainAxis": "y",
+    "type": "linear",
+    "tickmode": "auto",
+    "nticks": 0,
+    "dtick": 0.5,
+    "tick0": 0,
+    "_roughDTick": 0.44380521882062873,
+    "_tickround": 3,
+    "_tickexponent": 0,
+    "tickformat": "",
+    "hoverformat": "",
+    "exponentformat": "B",
+    "showexponent": "all",
+    "minexponent": 3,
+    "separatethousands": false,
+    "_separators": ".,",
+    "tickprefix": "",
+    "ticksuffix": "",
+    "autorange": true,
+    "showspikes": false,
+    "_length": 270,
+    "_m": -78.5,
+    "_b": 331.25,
+    "_vals": [
+     {
+      "x": 1,
+      "text": "1"
+     },
+     {
+      "x": 1.5,
+      "text": "1.5"
+     },
+     {
+      "x": 2,
+      "text": "2"
+     },
+     {
+      "x": 2.5,
+      "text": "2.5"
+     },
+     {
+      "x": 3,
+      "text": "3"
+     },
+     {
+      "x": 3.5,
+      "text": "3.5"
+     },
+     {
+      "x": 4,
+      "text": "4"
+     }
+    ]
+   },
+   "y2": {
+    "_id": "y2",
+    "_letter": "y",
+    "range": [
+     -7969.707006369428,
+     132425.70700636943
+    ],
+    "rangeL": [
+     -7969.707006369428,
+     132425.70700636943
+    ],
+    "_mainAxis": "y",
+    "type": "linear",
+    "tickmode": "sync",
+    "nticks": 0,
+    "dtick": 20000,
+    "tick0": 0,
+    "_roughDTick": 18115.537291966302,
+    "_tickround": -2,
+    "_tickexponent": 5,
+    "tickformat": ",.1f",
+    "hoverformat": "",
+    "_separators": ".,",
+    "tickprefix": "",
+    "ticksuffix": "",
+    "overlaying": "y",
+    "autorange": true,
+    "showspikes": false,
+    "_length": 270,
+    "_m": -0.0019231397399882407,
+    "_b": 254.67313973998824,
+    "_vals": [
+     {
+      "x": 1000.0000000000017,
+      "text": "1,000.0"
+     },
+     {
+      "x": 21409.333333333336,
+      "text": "21,409.3"
+     },
+     {
+      "x": 41818.666666666664,
+      "text": "41,818.7"
+     },
+     {
+      "x": 62228,
+      "text": "62,228.0"
+     },
+     {
+      "x": 82637.33333333333,
+      "text": "82,637.3"
+     },
+     {
+      "x": 103046.66666666667,
+      "text": "103,046.7"
+     },
+     {
+      "x": 123456,
+      "text": "123,456.0"
+     }
+    ]
+   }
+  },
+  "initial": {
+   "axes": {
+    "x": {
+     "range": [
+      -0.1927899686520376,
+      3.1927899686520376
+     ],
+     "autorange": true,
+     "_showSpikeInitial": false
+    },
+    "y": {
+     "range": [
+      0.7802547770700636,
+      4.219745222929936
+     ],
+     "autorange": true,
+     "_showSpikeInitial": false
+    },
+    "y2": {
+     "range": [
+      -7969.707006369428,
+      132425.70700636943
+     ],
+     "autorange": true,
+     "_showSpikeInitial": false
+    }
+   },
+   "_cartesianSpikesEnabled": "off"
+  },
+  "traces": [
+   {
+    "type": "scatter",
+    "visible": true,
+    "xaxis": "x",
+    "yaxis": "y",
+    "_extremes": {
+     "x": {
+      "min": [
+       {
+        "val": 0,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "max": [
+       {
+        "val": 3,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "opts": {
+       "padded": true,
+       "ppad": 3.75
+      }
+     },
+     "y": {
+      "min": [
+       {
+        "val": 1,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "max": [
+       {
+        "val": 4,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "opts": {
+       "padded": true,
+       "ppad": 3.75
+      }
+     }
+    }
+   },
+   {
+    "type": "scatter",
+    "visible": true,
+    "xaxis": "x",
+    "yaxis": "y2",
+    "_extremes": {
+     "x": {
+      "min": [
+       {
+        "val": 0,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "max": [
+       {
+        "val": 3,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "opts": {
+       "padded": true,
+       "ppad": 3.75
+      }
+     },
+     "y2": {
+      "min": [
+       {
+        "val": 1000,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "max": [
+       {
+        "val": 123456,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "opts": {
+       "padded": true,
+       "ppad": 3.75
+      }
+     }
+    }
+   }
+  ],
+  "depths": {
+   "xaxis": 0,
+   "yaxis": 0,
+   "yaxis2": 0
+  }
+ }
+}

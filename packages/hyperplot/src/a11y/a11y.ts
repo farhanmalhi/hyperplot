@@ -82,7 +82,8 @@ export class A11y {
   update() {
     const fl = this.host.fullLayout();
     const fd = this.host.fullData();
-    if (!fl || !fd) return;
+    // a layout without an x or y axis (no cartesian subplot) has nothing to describe
+    if (!fl || !fd || !fl.xaxis || !fl.yaxis) return;
     const visible = fd.filter((t) => t.visible === true);
     const kinds = [...new Set(visible.map((t) => (t.type === 'heatmap' ? 'heatmap' : t.mode.includes('markers') && !t.mode.includes('lines') ? 'scatter' : 'line')))];
     const fmt = (v: number) => (Number.isFinite(v) ? Number(v.toPrecision(4)).toString() : String(v));

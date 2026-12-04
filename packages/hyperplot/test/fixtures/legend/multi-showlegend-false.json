@@ -1,0 +1,163 @@
+{
+ "name": "multi-showlegend-false",
+ "note": "layout.showlegend false removes every legend",
+ "data": [
+  {
+   "type": "scatter",
+   "mode": "lines+markers",
+   "x": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "y": [
+    2,
+    5,
+    8,
+    2
+   ],
+   "name": "a"
+  },
+  {
+   "type": "scatter",
+   "mode": "lines+markers",
+   "x": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "y": [
+    2,
+    5,
+    8,
+    2
+   ],
+   "name": "b"
+  },
+  {
+   "type": "scatter",
+   "mode": "lines+markers",
+   "x": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "y": [
+    2,
+    5,
+    8,
+    2
+   ],
+   "name": "c",
+   "legend": "legend2"
+  }
+ ],
+ "layout": {
+  "width": 700,
+  "height": 450,
+  "showlegend": false,
+  "legend2": {
+   "y": 0.2
+  }
+ },
+ "widths": [],
+ "plotly": {
+  "showlegend": false,
+  "legends": [
+   "legend",
+   "legend2"
+  ],
+  "size": {
+   "l": 80,
+   "r": 80,
+   "t": 100,
+   "b": 80,
+   "p": 0,
+   "w": 540,
+   "h": 270
+  },
+  "full": {
+   "legend": null,
+   "legend2": null
+  },
+  "fullData": [
+   {
+    "index": 0,
+    "name": "a",
+    "visible": true,
+    "showlegend": true,
+    "legend": "legend",
+    "legendgroup": "",
+    "legendgrouptitle": {
+     "text": "",
+     "font": {
+      "family": "\"Open Sans\", verdana, arial, sans-serif",
+      "size": 13,
+      "color": "#444",
+      "weight": "normal",
+      "style": "normal",
+      "variant": "normal",
+      "lineposition": "none",
+      "textcase": "normal",
+      "shadow": "none"
+     }
+    },
+    "legendrank": 1000
+   },
+   {
+    "index": 1,
+    "name": "b",
+    "visible": true,
+    "showlegend": true,
+    "legend": "legend",
+    "legendgroup": "",
+    "legendgrouptitle": {
+     "text": "",
+     "font": {
+      "family": "\"Open Sans\", verdana, arial, sans-serif",
+      "size": 13,
+      "color": "#444",
+      "weight": "normal",
+      "style": "normal",
+      "variant": "normal",
+      "lineposition": "none",
+      "textcase": "normal",
+      "shadow": "none"
+     }
+    },
+    "legendrank": 1000
+   },
+   {
+    "index": 2,
+    "name": "c",
+    "visible": true,
+    "showlegend": true,
+    "legend": "legend2",
+    "legendgroup": "",
+    "legendgrouptitle": {
+     "text": "",
+     "font": {
+      "family": "\"Open Sans\", verdana, arial, sans-serif",
+      "size": 13,
+      "color": "#444",
+      "weight": "normal",
+      "style": "normal",
+      "variant": "normal",
+      "lineposition": "none",
+      "textcase": "normal",
+      "shadow": "none"
+     }
+    },
+    "legendrank": 1000
+   }
+  ],
+  "dom": {
+   "order": [],
+   "legends": {}
+  }
+ },
+ "clicks": []
+}

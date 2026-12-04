@@ -1,0 +1,8547 @@
+{
+ "name": "shared-y-columns",
+ "description": "two columns sharing one y axis (subplots xy and x2y)",
+ "plotlyVersion": "4.3.1",
+ "input": {
+  "data": [
+   {
+    "x": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "y": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "x": [
+     10,
+     11,
+     12,
+     13
+    ],
+    "y": [
+     8,
+     6,
+     7,
+     5
+    ],
+    "xaxis": "x2",
+    "mode": "markers",
+    "marker": {
+     "size": 12
+    }
+   }
+  ],
+  "layout": {
+   "showlegend": false,
+   "xaxis": {
+    "domain": [
+     0,
+     0.45
+    ]
+   },
+   "xaxis2": {
+    "domain": [
+     0.55,
+     1
+    ]
+   }
+  }
+ },
+ "cases": [
+  {
+   "name": "xy/zoom-xy",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "drag",
+    "dragger": "nsewdrag",
+    "subplot": "xy",
+    "from": [
+     0.3,
+     0.3
+    ],
+    "delta": [
+     60,
+     40
+    ]
+   },
+   "mouse": {
+    "x": 153,
+    "y": 181
+   },
+   "dragger": {
+    "class": "nsewdrag",
+    "requested": "nsewdrag",
+    "subplot": "xy",
+    "box": {
+     "left": 80,
+     "top": 100,
+     "width": 243,
+     "height": 270
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 0.8110795454545456,
+      "xaxis.range[1]": 1.0241477272727275,
+      "yaxis.range[0]": 5.885652642934197,
+      "yaxis.range[1]": 6.187702265372168
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 0.8110795454545456,
+      "xaxis.range[1]": 1.2372159090909094,
+      "yaxis.range[0]": 5.583603020496224,
+      "yaxis.range[1]": 6.187702265372168
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 0.8110795454545456,
+      "xaxis.range[1]": 1.450284090909091,
+      "yaxis.range[0]": 5.281553398058253,
+      "yaxis.range[1]": 6.187702265372168
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 0.8110795454545456,
+      "xaxis.range[1]": 1.6633522727272727,
+      "yaxis.range[0]": 4.97950377562028,
+      "yaxis.range[1]": 6.187702265372168
+     }
+    }
+   ],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 0.8110795454545456,
+      "xaxis.range[1]": 1.6633522727272727,
+      "yaxis.range[0]": 4.97950377562028,
+      "yaxis.range[1]": 6.187702265372168
+     }
+    }
+   ],
+   "doubleclick": 0,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       0.8110795454545456,
+       1.6633522727272727
+      ],
+      "autorange": false
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       4.97950377562028,
+       6.187702265372168
+      ],
+      "autorange": false
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/zoom-x",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "drag",
+    "dragger": "nsewdrag",
+    "subplot": "xy",
+    "from": [
+     0.2,
+     0.5
+    ],
+    "delta": [
+     80,
+     2
+    ]
+   },
+   "mouse": {
+    "x": 129,
+    "y": 235
+   },
+   "dragger": {
+    "class": "nsewdrag",
+    "requested": "nsewdrag",
+    "subplot": "xy",
+    "box": {
+     "left": 80,
+     "top": 100,
+     "width": 243,
+     "height": 270
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 0.47017045454545453,
+      "xaxis.range[1]": 0.7542613636363638
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 0.47017045454545453,
+      "xaxis.range[1]": 1.038352272727273
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 0.47017045454545453,
+      "xaxis.range[1]": 1.322443181818182
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 0.47017045454545453,
+      "xaxis.range[1]": 1.6065340909090913
+     }
+    }
+   ],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 0.47017045454545453,
+      "xaxis.range[1]": 1.6065340909090913
+     }
+    }
+   ],
+   "doubleclick": 0,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       0.47017045454545453,
+       1.6065340909090913
+      ],
+      "autorange": false
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "autorange": true
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/zoom-y",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "drag",
+    "dragger": "nsewdrag",
+    "subplot": "xy",
+    "from": [
+     0.5,
+     0.2
+    ],
+    "delta": [
+     2,
+     70
+    ]
+   },
+   "mouse": {
+    "x": 202,
+    "y": 154
+   },
+   "dragger": {
+    "class": "nsewdrag",
+    "requested": "nsewdrag",
+    "subplot": "xy",
+    "box": {
+     "left": 80,
+     "top": 100,
+     "width": 243,
+     "height": 270
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [
+    {
+     "keys": [
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "yaxis.range[0]": 6.459546925566342,
+      "yaxis.range[1]": 7.003236245954693
+     }
+    },
+    {
+     "keys": [
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "yaxis.range[0]": 5.946062567421791,
+      "yaxis.range[1]": 7.003236245954693
+     }
+    },
+    {
+     "keys": [
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "yaxis.range[0]": 5.402373247033442,
+      "yaxis.range[1]": 7.003236245954693
+     }
+    },
+    {
+     "keys": [
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "yaxis.range[0]": 4.888888888888889,
+      "yaxis.range[1]": 7.003236245954693
+     }
+    }
+   ],
+   "relayout": [
+    {
+     "keys": [
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "yaxis.range[0]": 4.888888888888889,
+      "yaxis.range[1]": 7.003236245954693
+     }
+    }
+   ],
+   "doubleclick": 0,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "autorange": true
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       4.888888888888889,
+       7.003236245954693
+      ],
+      "autorange": false
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/zoom-beyond-edge",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "drag",
+    "dragger": "nsewdrag",
+    "subplot": "xy",
+    "from": [
+     0.8,
+     0.8
+    ],
+    "delta": [
+     400,
+     300
+    ]
+   },
+   "mouse": {
+    "x": 274,
+    "y": 316
+   },
+   "dragger": {
+    "class": "nsewdrag",
+    "requested": "nsewdrag",
+    "subplot": "xy",
+    "box": {
+     "left": 80,
+     "top": 100,
+     "width": 243,
+     "height": 270
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 2.529829545454546,
+      "xaxis.range[1]": 3.225852272727273,
+      "yaxis.range[0]": 0.47896440129449835,
+      "yaxis.range[1]": 2.110032362459547
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 2.529829545454546,
+      "xaxis.range[1]": 3.225852272727273,
+      "yaxis.range[0]": 0.47896440129449835,
+      "yaxis.range[1]": 2.110032362459547
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 2.529829545454546,
+      "xaxis.range[1]": 3.225852272727273,
+      "yaxis.range[0]": 0.47896440129449835,
+      "yaxis.range[1]": 2.110032362459547
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 2.529829545454546,
+      "xaxis.range[1]": 3.225852272727273,
+      "yaxis.range[0]": 0.47896440129449835,
+      "yaxis.range[1]": 2.110032362459547
+     }
+    }
+   ],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 2.529829545454546,
+      "xaxis.range[1]": 3.225852272727273,
+      "yaxis.range[0]": 0.47896440129449835,
+      "yaxis.range[1]": 2.110032362459547
+     }
+    }
+   ],
+   "doubleclick": 0,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       2.529829545454546,
+       3.225852272727273
+      ],
+      "autorange": false
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       0.47896440129449835,
+       2.110032362459547
+      ],
+      "autorange": false
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/pan-shift",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "drag",
+    "dragger": "nsewdrag",
+    "subplot": "xy",
+    "from": [
+     0.5,
+     0.5
+    ],
+    "delta": [
+     40,
+     -25
+    ],
+    "shift": true
+   },
+   "mouse": {
+    "x": 202,
+    "y": 235
+   },
+   "dragger": {
+    "class": "nsewdrag",
+    "requested": "nsewdrag",
+    "subplot": "xy",
+    "box": {
+     "left": 80,
+     "top": 100,
+     "width": 243,
+     "height": 270
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.3678977272727273,
+      "xaxis.range[1]": 3.0838068181818183,
+      "yaxis.range[0]": 0.47896440129449835,
+      "yaxis.range[1]": 8.63430420711974
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.5099431818181819,
+      "xaxis.range[1]": 2.9417613636363638,
+      "yaxis.range[0]": 0.11650485436893199,
+      "yaxis.range[1]": 8.271844660194175
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.6519886363636365,
+      "xaxis.range[1]": 2.799715909090909,
+      "yaxis.range[0]": -0.09492988133764846,
+      "yaxis.range[1]": 8.060409924487594
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.794034090909091,
+      "xaxis.range[1]": 2.6576704545454546,
+      "yaxis.range[0]": -0.2761596548004316,
+      "yaxis.range[1]": 7.87918015102481
+     }
+    }
+   ],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.794034090909091,
+      "xaxis.range[1]": 2.6576704545454546,
+      "yaxis.range[0]": -0.2761596548004316,
+      "yaxis.range[1]": 7.87918015102481
+     }
+    }
+   ],
+   "doubleclick": 0,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.794034090909091,
+       2.6576704545454546
+      ],
+      "autorange": false
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       -0.2761596548004316,
+       7.87918015102481
+      ],
+      "autorange": false
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/pan-dragmode",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "drag",
+    "dragger": "nsewdrag",
+    "subplot": "xy",
+    "from": [
+     0.5,
+     0.5
+    ],
+    "delta": [
+     -50,
+     30
+    ],
+    "dragmode": "pan"
+   },
+   "mouse": {
+    "x": 202,
+    "y": 235
+   },
+   "dragger": {
+    "class": "nsewdrag",
+    "requested": "nsewdrag",
+    "subplot": "xy",
+    "box": {
+     "left": 80,
+     "top": 100,
+     "width": 243,
+     "height": 270
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "pan",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.05539772727272729,
+      "xaxis.range[1]": 3.3963068181818183,
+      "yaxis.range[0]": 0.7206040992448759,
+      "yaxis.range[1]": 8.875943905070118
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 0.12926136363636365,
+      "xaxis.range[1]": 3.580965909090909,
+      "yaxis.range[0]": 0.9320388349514563,
+      "yaxis.range[1]": 9.087378640776699
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 0.299715909090909,
+      "xaxis.range[1]": 3.7514204545454546,
+      "yaxis.range[0]": 1.173678532901834,
+      "yaxis.range[1]": 9.329018338727076
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 0.48437499999999994,
+      "xaxis.range[1]": 3.936079545454546,
+      "yaxis.range[0]": 1.3851132686084142,
+      "yaxis.range[1]": 9.540453074433657
+     }
+    }
+   ],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 0.48437499999999994,
+      "xaxis.range[1]": 3.936079545454546,
+      "yaxis.range[0]": 1.3851132686084142,
+      "yaxis.range[1]": 9.540453074433657
+     }
+    }
+   ],
+   "doubleclick": 0,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       0.48437499999999994,
+       3.936079545454546
+      ],
+      "autorange": false
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       1.3851132686084142,
+       9.540453074433657
+      ],
+      "autorange": false
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/zoom-shift-in-pan",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "drag",
+    "dragger": "nsewdrag",
+    "subplot": "xy",
+    "from": [
+     0.3,
+     0.3
+    ],
+    "delta": [
+     50,
+     40
+    ],
+    "dragmode": "pan",
+    "shift": true
+   },
+   "mouse": {
+    "x": 153,
+    "y": 181
+   },
+   "dragger": {
+    "class": "nsewdrag",
+    "requested": "nsewdrag",
+    "subplot": "xy",
+    "box": {
+     "left": 80,
+     "top": 100,
+     "width": 243,
+     "height": 270
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "pan",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 0.8110795454545456,
+      "xaxis.range[1]": 0.9957386363636365,
+      "yaxis.range[0]": 5.885652642934197,
+      "yaxis.range[1]": 6.187702265372168
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 0.8110795454545456,
+      "xaxis.range[1]": 1.1661931818181819,
+      "yaxis.range[0]": 5.583603020496224,
+      "yaxis.range[1]": 6.187702265372168
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 0.8110795454545456,
+      "xaxis.range[1]": 1.350852272727273,
+      "yaxis.range[0]": 5.281553398058253,
+      "yaxis.range[1]": 6.187702265372168
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 0.8110795454545456,
+      "xaxis.range[1]": 1.5213068181818186,
+      "yaxis.range[0]": 4.97950377562028,
+      "yaxis.range[1]": 6.187702265372168
+     }
+    }
+   ],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 0.8110795454545456,
+      "xaxis.range[1]": 1.5213068181818186,
+      "yaxis.range[0]": 4.97950377562028,
+      "yaxis.range[1]": 6.187702265372168
+     }
+    }
+   ],
+   "doubleclick": 0,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       0.8110795454545456,
+       1.5213068181818186
+      ],
+      "autorange": false
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       4.97950377562028,
+       6.187702265372168
+      ],
+      "autorange": false
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/xaxis-pan",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "drag",
+    "dragger": "ewdrag",
+    "subplot": "xy",
+    "from": [
+     0.5,
+     0.5
+    ],
+    "delta": [
+     30,
+     0
+    ]
+   },
+   "mouse": {
+    "x": 202,
+    "y": 381
+   },
+   "dragger": {
+    "class": "ewdrag",
+    "requested": "ewdrag",
+    "subplot": "xy",
+    "box": {
+     "left": 104.30000305175781,
+     "top": 370.5,
+     "width": 194.40000915527344,
+     "height": 20
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.3394886363636364,
+      "xaxis.range[1]": 3.112215909090909
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.4389204545454546,
+      "xaxis.range[1]": 3.0127840909090913
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.5525568181818182,
+      "xaxis.range[1]": 2.8991477272727275
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.6519886363636365,
+      "xaxis.range[1]": 2.799715909090909
+     }
+    }
+   ],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.6519886363636365,
+      "xaxis.range[1]": 2.799715909090909
+     }
+    }
+   ],
+   "doubleclick": 0,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.6519886363636365,
+       2.799715909090909
+      ],
+      "autorange": false
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "autorange": true
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/xaxis-pan-far",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "drag",
+    "dragger": "ewdrag",
+    "subplot": "xy",
+    "from": [
+     0.5,
+     0.5
+    ],
+    "delta": [
+     -90,
+     6
+    ]
+   },
+   "mouse": {
+    "x": 202,
+    "y": 381
+   },
+   "dragger": {
+    "class": "ewdrag",
+    "requested": "ewdrag",
+    "subplot": "xy",
+    "box": {
+     "left": 104.30000305175781,
+     "top": 370.5,
+     "width": 194.40000915527344,
+     "height": 20
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 0.08664772727272729,
+      "xaxis.range[1]": 3.538352272727273
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 0.41335227272727276,
+      "xaxis.range[1]": 3.8650568181818183
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 0.7258522727272727,
+      "xaxis.range[1]": 4.177556818181818
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 1.0525568181818183,
+      "xaxis.range[1]": 4.504261363636364
+     }
+    }
+   ],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": 1.0525568181818183,
+      "xaxis.range[1]": 4.504261363636364
+     }
+    }
+   ],
+   "doubleclick": 0,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       1.0525568181818183,
+       4.504261363636364
+      ],
+      "autorange": false
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "autorange": true
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/yaxis-pan",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "drag",
+    "dragger": "nsdrag",
+    "subplot": "xy",
+    "from": [
+     0.5,
+     0.5
+    ],
+    "delta": [
+     0,
+     40
+    ]
+   },
+   "mouse": {
+    "x": 70,
+    "y": 235
+   },
+   "dragger": {
+    "class": "nsdrag",
+    "requested": "nsdrag",
+    "subplot": "xy",
+    "box": {
+     "left": 59.5,
+     "top": 127,
+     "width": 20,
+     "height": 216
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [
+    {
+     "keys": [
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "yaxis.range[0]": 0.7810140237324703,
+      "yaxis.range[1]": 8.936353829557712
+     }
+    },
+    {
+     "keys": [
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "yaxis.range[0]": 1.0830636461704422,
+      "yaxis.range[1]": 9.238403451995683
+     }
+    },
+    {
+     "keys": [
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "yaxis.range[0]": 1.3851132686084142,
+      "yaxis.range[1]": 9.540453074433657
+     }
+    },
+    {
+     "keys": [
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "yaxis.range[0]": 1.6871628910463863,
+      "yaxis.range[1]": 9.842502696871628
+     }
+    }
+   ],
+   "relayout": [
+    {
+     "keys": [
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "yaxis.range[0]": 1.6871628910463863,
+      "yaxis.range[1]": 9.842502696871628
+     }
+    }
+   ],
+   "doubleclick": 0,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "autorange": true
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       1.6871628910463863,
+       9.842502696871628
+      ],
+      "autorange": false
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/xaxis-w",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "drag",
+    "dragger": "wdrag",
+    "subplot": "xy",
+    "from": [
+     0.5,
+     0.5
+    ],
+    "delta": [
+     25,
+     0
+    ]
+   },
+   "mouse": {
+    "x": 92,
+    "y": 381
+   },
+   "dragger": {
+    "class": "wdrag",
+    "requested": "wdrag",
+    "subplot": "xy",
+    "box": {
+     "left": 80,
+     "top": 370.5,
+     "width": 24.300003051757812,
+     "height": 20
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.4209486166007905,
+      "xaxis.range[1]": 3.225852272727273
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.518630783279221,
+      "xaxis.range[1]": 3.225852272727273
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.6216899499582986,
+      "xaxis.range[1]": 3.225852272727273
+     }
+    }
+   ],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.6216899499582986,
+      "xaxis.range[1]": 3.225852272727273
+     }
+    }
+   ],
+   "doubleclick": 0,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.6216899499582986,
+       3.225852272727273
+      ],
+      "autorange": false
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "autorange": true
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/xaxis-e",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "drag",
+    "dragger": "edrag",
+    "subplot": "xy",
+    "from": [
+     0.5,
+     0.5
+    ],
+    "delta": [
+     -30,
+     0
+    ]
+   },
+   "mouse": {
+    "x": 311,
+    "y": 381
+   },
+   "dragger": {
+    "class": "edrag",
+    "requested": "edrag",
+    "subplot": "xy",
+    "box": {
+     "left": 298.70001220703125,
+     "top": 370.5,
+     "width": 24.29998779296875,
+     "height": 20
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.22585227272727276,
+      "xaxis.range[1]": 3.4529380980861246
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.22585227272727276,
+      "xaxis.range[1]": 3.569460870012341
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.22585227272727276,
+      "xaxis.range[1]": 3.7120078425096033
+     }
+    }
+   ],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.22585227272727276,
+      "xaxis.range[1]": 3.7120078425096033
+     }
+    }
+   ],
+   "doubleclick": 0,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.22585227272727276,
+       3.7120078425096033
+      ],
+      "autorange": false
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "autorange": true
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/yaxis-n",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "drag",
+    "dragger": "ndrag",
+    "subplot": "xy",
+    "from": [
+     0.5,
+     0.5
+    ],
+    "delta": [
+     0,
+     20
+    ]
+   },
+   "mouse": {
+    "x": 70,
+    "y": 114
+   },
+   "dragger": {
+    "class": "ndrag",
+    "requested": "ndrag",
+    "subplot": "xy",
+    "box": {
+     "left": 59.5,
+     "top": 100,
+     "width": 20,
+     "height": 27
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [
+    {
+     "keys": [
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "yaxis.range[0]": 0.47896440129449835,
+      "yaxis.range[1]": 8.947971122728402
+     }
+    },
+    {
+     "keys": [
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "yaxis.range[0]": 0.47896440129449835,
+      "yaxis.range[1]": 9.114030078050638
+     }
+    },
+    {
+     "keys": [
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "yaxis.range[0]": 0.47896440129449835,
+      "yaxis.range[1]": 9.286731391585759
+     }
+    }
+   ],
+   "relayout": [
+    {
+     "keys": [
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "yaxis.range[0]": 0.47896440129449835,
+      "yaxis.range[1]": 9.286731391585759
+     }
+    }
+   ],
+   "doubleclick": 0,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "autorange": true
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       0.47896440129449835,
+       9.286731391585759
+      ],
+      "autorange": false
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/yaxis-s",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "drag",
+    "dragger": "sdrag",
+    "subplot": "xy",
+    "from": [
+     0.5,
+     0.5
+    ],
+    "delta": [
+     0,
+     -35
+    ]
+   },
+   "mouse": {
+    "x": 70,
+    "y": 357
+   },
+   "dragger": {
+    "class": "sdrag",
+    "requested": "sdrag",
+    "subplot": "xy",
+    "box": {
+     "left": 59.5,
+     "top": 343,
+     "width": 20,
+     "height": 27
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [
+    {
+     "keys": [
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "yaxis.range[0]": 0.1977457873005246,
+      "yaxis.range[1]": 8.63430420711974
+     }
+    },
+    {
+     "keys": [
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "yaxis.range[0]": -0.06902285838545907,
+      "yaxis.range[1]": 8.63430420711974
+     }
+    },
+    {
+     "keys": [
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "yaxis.range[0]": -0.3900472173590117,
+      "yaxis.range[1]": 8.63430420711974
+     }
+    },
+    {
+     "keys": [
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "yaxis.range[0]": -0.7356606761688358,
+      "yaxis.range[1]": 8.63430420711974
+     }
+    }
+   ],
+   "relayout": [
+    {
+     "keys": [
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "yaxis.range[0]": -0.7356606761688358,
+      "yaxis.range[1]": 8.63430420711974
+     }
+    }
+   ],
+   "doubleclick": 0,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "autorange": true
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       -0.7356606761688358,
+       8.63430420711974
+      ],
+      "autorange": false
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/corner-nw",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "drag",
+    "dragger": "nwdrag",
+    "subplot": "xy",
+    "from": [
+     0.5,
+     0.5
+    ],
+    "delta": [
+     20,
+     15
+    ]
+   },
+   "mouse": {
+    "x": 70,
+    "y": 90
+   },
+   "dragger": {
+    "class": "nwdrag",
+    "requested": "nwdrag",
+    "subplot": "xy",
+    "box": {
+     "left": 60,
+     "top": 80,
+     "width": 20,
+     "height": 20
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.3739940987124468,
+      "xaxis.range[1]": 3.225852272727273,
+      "yaxis.range[0]": 0.47896440129449835,
+      "yaxis.range[1]": 8.883322216457916
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.4529380980861246,
+      "xaxis.range[1]": 3.225852272727273,
+      "yaxis.range[0]": 0.47896440129449835,
+      "yaxis.range[1]": 8.980669990378727
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.5354221871178151,
+      "xaxis.range[1]": 3.225852272727273,
+      "yaxis.range[0]": 0.47896440129449835,
+      "yaxis.range[1]": 9.114030078050638
+     }
+    }
+   ],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.5354221871178151,
+      "xaxis.range[1]": 3.225852272727273,
+      "yaxis.range[0]": 0.47896440129449835,
+      "yaxis.range[1]": 9.114030078050638
+     }
+    }
+   ],
+   "doubleclick": 0,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.5354221871178151,
+       3.225852272727273
+      ],
+      "autorange": false
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       0.47896440129449835,
+       9.114030078050638
+      ],
+      "autorange": false
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/corner-ne",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "drag",
+    "dragger": "nedrag",
+    "subplot": "xy",
+    "from": [
+     0.5,
+     0.5
+    ],
+    "delta": [
+     -25,
+     10
+    ]
+   },
+   "mouse": {
+    "x": 333,
+    "y": 90
+   },
+   "dragger": {
+    "class": "nedrag",
+    "requested": "nedrag",
+    "subplot": "xy",
+    "box": {
+     "left": 323,
+     "top": 80,
+     "width": 20,
+     "height": 20
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.22585227272727276,
+      "xaxis.range[1]": 3.405161599763873,
+      "yaxis.range[0]": 0.47896440129449835,
+      "yaxis.range[1]": 8.63430420711974
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.22585227272727276,
+      "xaxis.range[1]": 3.518630783279221,
+      "yaxis.range[0]": 0.47896440129449835,
+      "yaxis.range[1]": 8.883322216457916
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.22585227272727276,
+      "xaxis.range[1]": 3.6216899499582986,
+      "yaxis.range[0]": 0.47896440129449835,
+      "yaxis.range[1]": 8.947971122728402
+     }
+    }
+   ],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.22585227272727276,
+      "xaxis.range[1]": 3.6216899499582986,
+      "yaxis.range[0]": 0.47896440129449835,
+      "yaxis.range[1]": 8.947971122728402
+     }
+    }
+   ],
+   "doubleclick": 0,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.22585227272727276,
+       3.6216899499582986
+      ],
+      "autorange": false
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       0.47896440129449835,
+       8.947971122728402
+      ],
+      "autorange": false
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/corner-sw",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "drag",
+    "dragger": "swdrag",
+    "subplot": "xy",
+    "from": [
+     0.5,
+     0.5
+    ],
+    "delta": [
+     18,
+     -22
+    ]
+   },
+   "mouse": {
+    "x": 70,
+    "y": 380
+   },
+   "dragger": {
+    "class": "swdrag",
+    "requested": "swdrag",
+    "subplot": "xy",
+    "box": {
+     "left": 60,
+     "top": 370,
+     "width": 20,
+     "height": 20
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.35861013986014,
+      "xaxis.range[1]": 3.225852272727273,
+      "yaxis.range[0]": 0.13259861803551054,
+      "yaxis.range[1]": 8.63430420711974
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.43687351131401364,
+      "xaxis.range[1]": 3.225852272727273,
+      "yaxis.range[0]": -0.034757791198430255,
+      "yaxis.range[1]": 8.63430420711974
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.5019886363636368,
+      "xaxis.range[1]": 3.225852272727273,
+      "yaxis.range[0]": -0.2444931621254831,
+      "yaxis.range[1]": 8.63430420711974
+     }
+    }
+   ],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.5019886363636368,
+      "xaxis.range[1]": 3.225852272727273,
+      "yaxis.range[0]": -0.2444931621254831,
+      "yaxis.range[1]": 8.63430420711974
+     }
+    }
+   ],
+   "doubleclick": 0,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.5019886363636368,
+       3.225852272727273
+      ],
+      "autorange": false
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       -0.2444931621254831,
+       8.63430420711974
+      ],
+      "autorange": false
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/corner-se",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "drag",
+    "dragger": "sedrag",
+    "subplot": "xy",
+    "from": [
+     0.5,
+     0.5
+    ],
+    "delta": [
+     -30,
+     -20
+    ]
+   },
+   "mouse": {
+    "x": 333,
+    "y": 380
+   },
+   "dragger": {
+    "class": "sedrag",
+    "requested": "sedrag",
+    "subplot": "xy",
+    "box": {
+     "left": 323,
+     "top": 370,
+     "width": 20,
+     "height": 20
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.22585227272727276,
+      "xaxis.range[1]": 3.4529380980861246,
+      "yaxis.range[0]": 0.16529748568583535,
+      "yaxis.range[1]": 8.63430420711974
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.22585227272727276,
+      "xaxis.range[1]": 3.569460870012341,
+      "yaxis.range[0]": -0.0007614696363997808,
+      "yaxis.range[1]": 8.63430420711974
+     }
+    },
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.22585227272727276,
+      "xaxis.range[1]": 3.7120078425096033,
+      "yaxis.range[0]": -0.1734627831715212,
+      "yaxis.range[1]": 8.63430420711974
+     }
+    }
+   ],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.22585227272727276,
+      "xaxis.range[1]": 3.7120078425096033,
+      "yaxis.range[0]": -0.1734627831715212,
+      "yaxis.range[1]": 8.63430420711974
+     }
+    }
+   ],
+   "doubleclick": 0,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.22585227272727276,
+       3.7120078425096033
+      ],
+      "autorange": false
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       -0.1734627831715212,
+       8.63430420711974
+      ],
+      "autorange": false
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/wheel-main-in",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "wheel",
+    "dragger": "nsewdrag",
+    "subplot": "xy",
+    "from": [
+     0.4,
+     0.6
+    ],
+    "deltaY": -100,
+    "clientX": 177,
+    "clientY": 262
+   },
+   "mouse": {
+    "x": 177,
+    "y": 262
+   },
+   "dragger": {
+    "class": "nsewdrag",
+    "requested": "nsewdrag",
+    "subplot": "xy",
+    "box": {
+     "left": 80,
+     "top": 100,
+     "width": 243,
+     "height": 270
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.09473337428250095,
+      "xaxis.range[1]": 3.0284980544495754,
+      "yaxis.range[0]": 0.7893976783810772,
+      "yaxis.range[1]": 8.168654291489872
+     }
+    }
+   ],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.09473337428250095,
+      "xaxis.range[1]": 3.0284980544495754,
+      "yaxis.range[0]": 0.7893976783810772,
+      "yaxis.range[1]": 8.168654291489872
+     }
+    }
+   ],
+   "doubleclick": 0,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.09473337428250095,
+       3.0284980544495754
+      ],
+      "autorange": false
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       0.7893976783810772,
+       8.168654291489872
+      ],
+      "autorange": false
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/wheel-main-out",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "wheel",
+    "dragger": "nsewdrag",
+    "subplot": "xy",
+    "from": [
+     0.4,
+     0.6
+    ],
+    "deltaY": 60,
+    "clientX": 177,
+    "clientY": 262
+   },
+   "mouse": {
+    "x": 177,
+    "y": 262
+   },
+   "dragger": {
+    "class": "nsewdrag",
+    "requested": "nsewdrag",
+    "subplot": "xy",
+    "box": {
+     "left": 80,
+     "top": 100,
+     "width": 243,
+     "height": 270
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.37076106609854875,
+      "xaxis.range[1]": 3.443962415327338,
+      "yaxis.range[0]": 0.13588257145549232,
+      "yaxis.range[1]": 9.148926951878249
+     }
+    }
+   ],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.37076106609854875,
+      "xaxis.range[1]": 3.443962415327338,
+      "yaxis.range[0]": 0.13588257145549232,
+      "yaxis.range[1]": 9.148926951878249
+     }
+    }
+   ],
+   "doubleclick": 0,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.37076106609854875,
+       3.443962415327338
+      ],
+      "autorange": false
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       0.13588257145549232,
+       9.148926951878249
+      ],
+      "autorange": false
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/wheel-xaxis",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "wheel",
+    "dragger": "ewdrag",
+    "subplot": "xy",
+    "from": [
+     0.25,
+     0.5
+    ],
+    "deltaY": -60,
+    "clientX": 153,
+    "clientY": 381
+   },
+   "mouse": {
+    "x": 153,
+    "y": 381
+   },
+   "dragger": {
+    "class": "ewdrag",
+    "requested": "ewdrag",
+    "subplot": "xy",
+    "box": {
+     "left": 104.30000305175781,
+     "top": 370.5,
+     "width": 194.40000915527344,
+     "height": 20
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.12717516358842385,
+      "xaxis.range[1]": 2.996056265143653
+     }
+    }
+   ],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis.range[0]",
+      "xaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis.range[0]": -0.12717516358842385,
+      "xaxis.range[1]": 2.996056265143653
+     }
+    }
+   ],
+   "doubleclick": 0,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.12717516358842385,
+       2.996056265143653
+      ],
+      "autorange": false
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "autorange": true
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/wheel-yaxis",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "wheel",
+    "dragger": "nsdrag",
+    "subplot": "xy",
+    "from": [
+     0.5,
+     0.75
+    ],
+    "deltaY": 80,
+    "clientX": 70,
+    "clientY": 289
+   },
+   "mouse": {
+    "x": 70,
+    "y": 289
+   },
+   "dragger": {
+    "class": "nsdrag",
+    "requested": "nsdrag",
+    "subplot": "xy",
+    "box": {
+     "left": 59.5,
+     "top": 127,
+     "width": 20,
+     "height": 216
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [
+    {
+     "keys": [
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "yaxis.range[0]": 0.22165302891524385,
+      "yaxis.range[1]": 9.234697409338
+     }
+    }
+   ],
+   "relayout": [
+    {
+     "keys": [
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "yaxis.range[0]": 0.22165302891524385,
+      "yaxis.range[1]": 9.234697409338
+     }
+    }
+   ],
+   "doubleclick": 0,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "autorange": true
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       0.22165302891524385,
+       9.234697409338
+      ],
+      "autorange": false
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/dblclick-initial",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "dblclick",
+    "dragger": "nsewdrag",
+    "subplot": "xy",
+    "from": [
+     0.5,
+     0.5
+    ]
+   },
+   "mouse": {
+    "x": 202,
+    "y": 235
+   },
+   "dragger": {
+    "class": "nsewdrag",
+    "requested": "nsewdrag",
+    "subplot": "xy",
+    "box": {
+     "left": 80,
+     "top": 100,
+     "width": 243,
+     "height": 270
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis.autorange",
+      "yaxis.autorange"
+     ],
+     "payload": {
+      "xaxis.autorange": true,
+      "yaxis.autorange": true
+     }
+    }
+   ],
+   "doubleclick": 1,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "autorange": true
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "autorange": true
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/dblclick-after-zoom-reset",
+   "config": {},
+   "setup": [
+    {
+     "kind": "drag",
+     "dragger": "nsewdrag",
+     "subplot": "xy",
+     "from": [
+      0.3,
+      0.3
+     ],
+     "delta": [
+      70,
+      50
+     ]
+    }
+   ],
+   "step": {
+    "kind": "dblclick",
+    "dragger": "nsewdrag",
+    "subplot": "xy",
+    "from": [
+     0.5,
+     0.5
+    ]
+   },
+   "mouse": {
+    "x": 202,
+    "y": 235
+   },
+   "dragger": {
+    "class": "nsewdrag",
+    "requested": "nsewdrag",
+    "subplot": "xy",
+    "box": {
+     "left": 80,
+     "top": 100,
+     "width": 243,
+     "height": 270
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       0.8110795454545456,
+       1.8053977272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 244.38857142857148,
+      "_b": -198.21857142857152,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": false,
+      "overlaying": false,
+      "_rl": [
+       0.8110795454545456,
+       1.8053977272727273
+      ],
+      "_r": [
+       0.8110795454545456,
+       1.8053977272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       4.677454153182309,
+       6.187702265372168
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -178.77857142857152,
+      "_b": 1106.228571428572,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": false,
+      "_rl": [
+       4.677454153182309,
+       6.187702265372168
+      ],
+      "_r": [
+       4.677454153182309,
+       6.187702265372168
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis.autorange",
+      "yaxis.autorange"
+     ],
+     "payload": {
+      "xaxis.autorange": true,
+      "yaxis.autorange": true
+     }
+    }
+   ],
+   "doubleclick": 1,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "autorange": true
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "autorange": true
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/dblclick-after-reset-autosize",
+   "config": {},
+   "setup": [
+    {
+     "kind": "drag",
+     "dragger": "nsewdrag",
+     "subplot": "xy",
+     "from": [
+      0.3,
+      0.3
+     ],
+     "delta": [
+      70,
+      50
+     ]
+    },
+    {
+     "kind": "dblclick",
+     "dragger": "nsewdrag",
+     "subplot": "xy",
+     "from": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "step": {
+    "kind": "dblclick",
+    "dragger": "nsewdrag",
+    "subplot": "xy",
+    "from": [
+     0.5,
+     0.5
+    ]
+   },
+   "mouse": {
+    "x": 202,
+    "y": 235
+   },
+   "dragger": {
+    "class": "nsewdrag",
+    "requested": "nsewdrag",
+    "subplot": "xy",
+    "box": {
+     "left": 80,
+     "top": 100,
+     "width": 243,
+     "height": 270
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis.autorange",
+      "yaxis.autorange"
+     ],
+     "payload": {
+      "xaxis.autorange": true,
+      "yaxis.autorange": true
+     }
+    }
+   ],
+   "doubleclick": 1,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "autorange": true
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "autorange": true
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/dblclick-xaxis-after-zoom",
+   "config": {},
+   "setup": [
+    {
+     "kind": "drag",
+     "dragger": "nsewdrag",
+     "subplot": "xy",
+     "from": [
+      0.3,
+      0.3
+     ],
+     "delta": [
+      70,
+      50
+     ]
+    }
+   ],
+   "step": {
+    "kind": "dblclick",
+    "dragger": "ewdrag",
+    "subplot": "xy",
+    "from": [
+     0.5,
+     0.5
+    ]
+   },
+   "mouse": {
+    "x": 202,
+    "y": 381
+   },
+   "dragger": {
+    "class": "ewdrag",
+    "requested": "ewdrag",
+    "subplot": "xy",
+    "box": {
+     "left": 104.30000305175781,
+     "top": 370.5,
+     "width": 194.40000915527344,
+     "height": 20
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       0.8110795454545456,
+       1.8053977272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 244.38857142857148,
+      "_b": -198.21857142857152,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": false,
+      "overlaying": false,
+      "_rl": [
+       0.8110795454545456,
+       1.8053977272727273
+      ],
+      "_r": [
+       0.8110795454545456,
+       1.8053977272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       4.677454153182309,
+       6.187702265372168
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -178.77857142857152,
+      "_b": 1106.228571428572,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": false,
+      "_rl": [
+       4.677454153182309,
+       6.187702265372168
+      ],
+      "_r": [
+       4.677454153182309,
+       6.187702265372168
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis.autorange"
+     ],
+     "payload": {
+      "xaxis.autorange": true
+     }
+    }
+   ],
+   "doubleclick": 1,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "autorange": true
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       4.677454153182309,
+       6.187702265372168
+      ],
+      "autorange": false
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/dblclick-yaxis-after-zoom",
+   "config": {},
+   "setup": [
+    {
+     "kind": "drag",
+     "dragger": "nsewdrag",
+     "subplot": "xy",
+     "from": [
+      0.3,
+      0.3
+     ],
+     "delta": [
+      70,
+      50
+     ]
+    }
+   ],
+   "step": {
+    "kind": "dblclick",
+    "dragger": "nsdrag",
+    "subplot": "xy",
+    "from": [
+     0.5,
+     0.5
+    ]
+   },
+   "mouse": {
+    "x": 70,
+    "y": 235
+   },
+   "dragger": {
+    "class": "nsdrag",
+    "requested": "nsdrag",
+    "subplot": "xy",
+    "box": {
+     "left": 59.5,
+     "top": 127,
+     "width": 20,
+     "height": 216
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       0.8110795454545456,
+       1.8053977272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 244.38857142857148,
+      "_b": -198.21857142857152,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": false,
+      "overlaying": false,
+      "_rl": [
+       0.8110795454545456,
+       1.8053977272727273
+      ],
+      "_r": [
+       0.8110795454545456,
+       1.8053977272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       4.677454153182309,
+       6.187702265372168
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -178.77857142857152,
+      "_b": 1106.228571428572,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": false,
+      "_rl": [
+       4.677454153182309,
+       6.187702265372168
+      ],
+      "_r": [
+       4.677454153182309,
+       6.187702265372168
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [],
+   "relayout": [
+    {
+     "keys": [
+      "yaxis.autorange"
+     ],
+     "payload": {
+      "yaxis.autorange": true
+     }
+    }
+   ],
+   "doubleclick": 1,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       0.8110795454545456,
+       1.8053977272727273
+      ],
+      "autorange": false
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "autorange": true
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/dblclick-xaxis-initial",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "dblclick",
+    "dragger": "ewdrag",
+    "subplot": "xy",
+    "from": [
+     0.5,
+     0.5
+    ]
+   },
+   "mouse": {
+    "x": 202,
+    "y": 381
+   },
+   "dragger": {
+    "class": "ewdrag",
+    "requested": "ewdrag",
+    "subplot": "xy",
+    "box": {
+     "left": 104.30000305175781,
+     "top": 370.5,
+     "width": 194.40000915527344,
+     "height": 20
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis.autorange"
+     ],
+     "payload": {
+      "xaxis.autorange": true
+     }
+    }
+   ],
+   "doubleclick": 1,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "autorange": true
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "autorange": true
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/dblclick-reset-config",
+   "config": {
+    "doubleClick": "reset"
+   },
+   "setup": [],
+   "step": {
+    "kind": "dblclick",
+    "dragger": "nsewdrag",
+    "subplot": "xy",
+    "from": [
+     0.5,
+     0.5
+    ]
+   },
+   "mouse": {
+    "x": 202,
+    "y": 235
+   },
+   "dragger": {
+    "class": "nsewdrag",
+    "requested": "nsewdrag",
+    "subplot": "xy",
+    "box": {
+     "left": 80,
+     "top": 100,
+     "width": 243,
+     "height": 270
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis.autorange",
+      "yaxis.autorange"
+     ],
+     "payload": {
+      "xaxis.autorange": true,
+      "yaxis.autorange": true
+     }
+    }
+   ],
+   "doubleclick": 1,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "autorange": true
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "autorange": true
+     }
+    }
+   }
+  },
+  {
+   "name": "xy/dblclick-autosize-config",
+   "config": {
+    "doubleClick": "autosize"
+   },
+   "setup": [
+    {
+     "kind": "drag",
+     "dragger": "nsewdrag",
+     "subplot": "xy",
+     "from": [
+      0.3,
+      0.3
+     ],
+     "delta": [
+      70,
+      50
+     ]
+    }
+   ],
+   "step": {
+    "kind": "dblclick",
+    "dragger": "nsewdrag",
+    "subplot": "xy",
+    "from": [
+     0.5,
+     0.5
+    ]
+   },
+   "mouse": {
+    "x": 202,
+    "y": 235
+   },
+   "dragger": {
+    "class": "nsewdrag",
+    "requested": "nsewdrag",
+    "subplot": "xy",
+    "box": {
+     "left": 80,
+     "top": 100,
+     "width": 243,
+     "height": 270
+    }
+   },
+   "mainNsew": {
+    "left": 80,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       0.8110795454545456,
+       1.8053977272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 244.38857142857148,
+      "_b": -198.21857142857152,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": false,
+      "overlaying": false,
+      "_rl": [
+       0.8110795454545456,
+       1.8053977272727273
+      ],
+      "_r": [
+       0.8110795454545456,
+       1.8053977272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       4.677454153182309,
+       6.187702265372168
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -178.77857142857152,
+      "_b": 1106.228571428572,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": false,
+      "_rl": [
+       4.677454153182309,
+       6.187702265372168
+      ],
+      "_r": [
+       4.677454153182309,
+       6.187702265372168
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis.autorange",
+      "yaxis.autorange"
+     ],
+     "payload": {
+      "xaxis.autorange": true,
+      "yaxis.autorange": true
+     }
+    }
+   ],
+   "doubleclick": 1,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "autorange": true
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "autorange": true
+     }
+    }
+   }
+  },
+  {
+   "name": "x2y/zoom-xy",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "drag",
+    "dragger": "nsewdrag",
+    "subplot": "x2y",
+    "from": [
+     0.3,
+     0.3
+    ],
+    "delta": [
+     60,
+     40
+    ]
+   },
+   "mouse": {
+    "x": 450,
+    "y": 181
+   },
+   "dragger": {
+    "class": "nsewdrag",
+    "requested": "nsewdrag",
+    "subplot": "x2y",
+    "box": {
+     "left": 377,
+     "top": 100,
+     "width": 243,
+     "height": 270
+    }
+   },
+   "mainNsew": {
+    "left": 377,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [
+    {
+     "keys": [
+      "xaxis2.range[0]",
+      "xaxis2.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis2.range[0]": 10.785714285714285,
+      "xaxis2.range[1]": 11.006627393225331,
+      "yaxis.range[0]": 5.885652642934197,
+      "yaxis.range[1]": 6.187702265372168
+     }
+    },
+    {
+     "keys": [
+      "xaxis2.range[0]",
+      "xaxis2.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis2.range[0]": 10.785714285714285,
+      "xaxis2.range[1]": 11.227540500736378,
+      "yaxis.range[0]": 5.583603020496224,
+      "yaxis.range[1]": 6.187702265372168
+     }
+    },
+    {
+     "keys": [
+      "xaxis2.range[0]",
+      "xaxis2.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis2.range[0]": 10.785714285714285,
+      "xaxis2.range[1]": 11.448453608247423,
+      "yaxis.range[0]": 5.281553398058253,
+      "yaxis.range[1]": 6.187702265372168
+     }
+    },
+    {
+     "keys": [
+      "xaxis2.range[0]",
+      "xaxis2.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis2.range[0]": 10.785714285714285,
+      "xaxis2.range[1]": 11.669366715758468,
+      "yaxis.range[0]": 4.97950377562028,
+      "yaxis.range[1]": 6.187702265372168
+     }
+    }
+   ],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis2.range[0]",
+      "xaxis2.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis2.range[0]": 10.785714285714285,
+      "xaxis2.range[1]": 11.669366715758468,
+      "yaxis.range[0]": 4.97950377562028,
+      "yaxis.range[1]": 6.187702265372168
+     }
+    }
+   ],
+   "doubleclick": 0,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "autorange": true
+     },
+     "x2": {
+      "range": [
+       10.785714285714285,
+       11.669366715758468
+      ],
+      "autorange": false
+     },
+     "y": {
+      "range": [
+       4.97950377562028,
+       6.187702265372168
+      ],
+      "autorange": false
+     }
+    }
+   }
+  },
+  {
+   "name": "x2y/pan-shift",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "drag",
+    "dragger": "nsewdrag",
+    "subplot": "x2y",
+    "from": [
+     0.5,
+     0.5
+    ],
+    "delta": [
+     40,
+     -25
+    ],
+    "shift": true
+   },
+   "mouse": {
+    "x": 499,
+    "y": 235
+   },
+   "dragger": {
+    "class": "nsewdrag",
+    "requested": "nsewdrag",
+    "subplot": "x2y",
+    "box": {
+     "left": 377,
+     "top": 100,
+     "width": 243,
+     "height": 270
+    }
+   },
+   "mainNsew": {
+    "left": 377,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [
+    {
+     "keys": [
+      "xaxis2.range[0]",
+      "xaxis2.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis2.range[0]": 9.563328424153166,
+      "xaxis2.range[1]": 13.142120765832107,
+      "yaxis.range[0]": 0.47896440129449835,
+      "yaxis.range[1]": 8.63430420711974
+     }
+    },
+    {
+     "keys": [
+      "xaxis2.range[0]",
+      "xaxis2.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis2.range[0]": 9.416053019145801,
+      "xaxis2.range[1]": 12.994845360824742,
+      "yaxis.range[0]": 0.11650485436893199,
+      "yaxis.range[1]": 8.271844660194175
+     }
+    },
+    {
+     "keys": [
+      "xaxis2.range[0]",
+      "xaxis2.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis2.range[0]": 9.268777614138438,
+      "xaxis2.range[1]": 12.847569955817379,
+      "yaxis.range[0]": -0.09492988133764846,
+      "yaxis.range[1]": 8.060409924487594
+     }
+    },
+    {
+     "keys": [
+      "xaxis2.range[0]",
+      "xaxis2.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis2.range[0]": 9.121502209131075,
+      "xaxis2.range[1]": 12.700294550810016,
+      "yaxis.range[0]": -0.2761596548004316,
+      "yaxis.range[1]": 7.87918015102481
+     }
+    }
+   ],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis2.range[0]",
+      "xaxis2.range[1]",
+      "yaxis.range[0]",
+      "yaxis.range[1]"
+     ],
+     "payload": {
+      "xaxis2.range[0]": 9.121502209131075,
+      "xaxis2.range[1]": 12.700294550810016,
+      "yaxis.range[0]": -0.2761596548004316,
+      "yaxis.range[1]": 7.87918015102481
+     }
+    }
+   ],
+   "doubleclick": 0,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "autorange": true
+     },
+     "x2": {
+      "range": [
+       9.121502209131075,
+       12.700294550810016
+      ],
+      "autorange": false
+     },
+     "y": {
+      "range": [
+       -0.2761596548004316,
+       7.87918015102481
+      ],
+      "autorange": false
+     }
+    }
+   }
+  },
+  {
+   "name": "x2y/xaxis-w",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "drag",
+    "dragger": "wdrag",
+    "subplot": "x2y",
+    "from": [
+     0.5,
+     0.5
+    ],
+    "delta": [
+     25,
+     0
+    ]
+   },
+   "mouse": {
+    "x": 389,
+    "y": 381
+   },
+   "dragger": {
+    "class": "wdrag",
+    "requested": "wdrag",
+    "subplot": "x2y",
+    "box": {
+     "left": 377,
+     "top": 370.5,
+     "width": 24.29998779296875,
+     "height": 20
+    }
+   },
+   "mainNsew": {
+    "left": 377,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [
+    {
+     "keys": [
+      "xaxis2.range[0]",
+      "xaxis2.range[1]"
+     ],
+     "payload": {
+      "xaxis2.range[0]": 9.508324262022155,
+      "xaxis2.range[1]": 13.28939617083947
+     }
+    },
+    {
+     "keys": [
+      "xaxis2.range[0]",
+      "xaxis2.range[1]"
+     ],
+     "payload": {
+      "xaxis2.range[0]": 9.407045550178834,
+      "xaxis2.range[1]": 13.28939617083947
+     }
+    },
+    {
+     "keys": [
+      "xaxis2.range[0]",
+      "xaxis2.range[1]"
+     ],
+     "payload": {
+      "xaxis2.range[0]": 9.30019186337166,
+      "xaxis2.range[1]": 13.28939617083947
+     }
+    }
+   ],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis2.range[0]",
+      "xaxis2.range[1]"
+     ],
+     "payload": {
+      "xaxis2.range[0]": 9.30019186337166,
+      "xaxis2.range[1]": 13.28939617083947
+     }
+    }
+   ],
+   "doubleclick": 0,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "autorange": true
+     },
+     "x2": {
+      "range": [
+       9.30019186337166,
+       13.28939617083947
+      ],
+      "autorange": false
+     },
+     "y": {
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "autorange": true
+     }
+    }
+   }
+  },
+  {
+   "name": "x2y/dblclick-initial",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "dblclick",
+    "dragger": "nsewdrag",
+    "subplot": "x2y",
+    "from": [
+     0.5,
+     0.5
+    ]
+   },
+   "mouse": {
+    "x": 499,
+    "y": 235
+   },
+   "dragger": {
+    "class": "nsewdrag",
+    "requested": "nsewdrag",
+    "subplot": "x2y",
+    "box": {
+     "left": 377,
+     "top": 100,
+     "width": 243,
+     "height": 270
+    }
+   },
+   "mainNsew": {
+    "left": 377,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis2.autorange",
+      "yaxis.autorange"
+     ],
+     "payload": {
+      "xaxis2.autorange": true,
+      "yaxis.autorange": true
+     }
+    }
+   ],
+   "doubleclick": 1,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "autorange": true
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "autorange": true
+     }
+    }
+   }
+  },
+  {
+   "name": "x2y/dblclick-after-zoom-reset",
+   "config": {},
+   "setup": [
+    {
+     "kind": "drag",
+     "dragger": "nsewdrag",
+     "subplot": "x2y",
+     "from": [
+      0.3,
+      0.3
+     ],
+     "delta": [
+      70,
+      50
+     ]
+    }
+   ],
+   "step": {
+    "kind": "dblclick",
+    "dragger": "nsewdrag",
+    "subplot": "x2y",
+    "from": [
+     0.5,
+     0.5
+    ]
+   },
+   "mouse": {
+    "x": 499,
+    "y": 235
+   },
+   "dragger": {
+    "class": "nsewdrag",
+    "requested": "nsewdrag",
+    "subplot": "x2y",
+    "box": {
+     "left": 377,
+     "top": 100,
+     "width": 243,
+     "height": 270
+    }
+   },
+   "mainNsew": {
+    "left": 377,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       10.785714285714285,
+       11.816642120765833
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 235.70999999999958,
+      "_b": -2542.3007142857095,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": false,
+      "overlaying": false,
+      "_rl": [
+       10.785714285714285,
+       11.816642120765833
+      ],
+      "_r": [
+       10.785714285714285,
+       11.816642120765833
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       4.677454153182309,
+       6.187702265372168
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -178.77857142857152,
+      "_b": 1106.228571428572,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": false,
+      "_rl": [
+       4.677454153182309,
+       6.187702265372168
+      ],
+      "_r": [
+       4.677454153182309,
+       6.187702265372168
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis2.autorange",
+      "yaxis.autorange"
+     ],
+     "payload": {
+      "xaxis2.autorange": true,
+      "yaxis.autorange": true
+     }
+    }
+   ],
+   "doubleclick": 1,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "autorange": true
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "autorange": true
+     }
+    }
+   }
+  },
+  {
+   "name": "x2y/dblclick-after-reset-autosize",
+   "config": {},
+   "setup": [
+    {
+     "kind": "drag",
+     "dragger": "nsewdrag",
+     "subplot": "x2y",
+     "from": [
+      0.3,
+      0.3
+     ],
+     "delta": [
+      70,
+      50
+     ]
+    },
+    {
+     "kind": "dblclick",
+     "dragger": "nsewdrag",
+     "subplot": "x2y",
+     "from": [
+      0.5,
+      0.5
+     ]
+    }
+   ],
+   "step": {
+    "kind": "dblclick",
+    "dragger": "nsewdrag",
+    "subplot": "x2y",
+    "from": [
+     0.5,
+     0.5
+    ]
+   },
+   "mouse": {
+    "x": 499,
+    "y": 235
+   },
+   "dragger": {
+    "class": "nsewdrag",
+    "requested": "nsewdrag",
+    "subplot": "x2y",
+    "box": {
+     "left": 377,
+     "top": 100,
+     "width": 243,
+     "height": 270
+    }
+   },
+   "mainNsew": {
+    "left": 377,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis2.autorange",
+      "yaxis.autorange"
+     ],
+     "payload": {
+      "xaxis2.autorange": true,
+      "yaxis.autorange": true
+     }
+    }
+   ],
+   "doubleclick": 1,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "autorange": true
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "autorange": true
+     }
+    }
+   }
+  },
+  {
+   "name": "x2y/dblclick-xaxis-after-zoom",
+   "config": {},
+   "setup": [
+    {
+     "kind": "drag",
+     "dragger": "nsewdrag",
+     "subplot": "x2y",
+     "from": [
+      0.3,
+      0.3
+     ],
+     "delta": [
+      70,
+      50
+     ]
+    }
+   ],
+   "step": {
+    "kind": "dblclick",
+    "dragger": "ewdrag",
+    "subplot": "x2y",
+    "from": [
+     0.5,
+     0.5
+    ]
+   },
+   "mouse": {
+    "x": 498,
+    "y": 381
+   },
+   "dragger": {
+    "class": "ewdrag",
+    "requested": "ewdrag",
+    "subplot": "x2y",
+    "box": {
+     "left": 401.29998779296875,
+     "top": 370.5,
+     "width": 194.39996337890625,
+     "height": 20
+    }
+   },
+   "mainNsew": {
+    "left": 377,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       10.785714285714285,
+       11.816642120765833
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 235.70999999999958,
+      "_b": -2542.3007142857095,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": false,
+      "overlaying": false,
+      "_rl": [
+       10.785714285714285,
+       11.816642120765833
+      ],
+      "_r": [
+       10.785714285714285,
+       11.816642120765833
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       4.677454153182309,
+       6.187702265372168
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -178.77857142857152,
+      "_b": 1106.228571428572,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": false,
+      "_rl": [
+       4.677454153182309,
+       6.187702265372168
+      ],
+      "_r": [
+       4.677454153182309,
+       6.187702265372168
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis2.autorange"
+     ],
+     "payload": {
+      "xaxis2.autorange": true
+     }
+    }
+   ],
+   "doubleclick": 1,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "autorange": true
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       4.677454153182309,
+       6.187702265372168
+      ],
+      "autorange": false
+     }
+    }
+   }
+  },
+  {
+   "name": "x2y/dblclick-xaxis-initial",
+   "config": {},
+   "setup": [],
+   "step": {
+    "kind": "dblclick",
+    "dragger": "ewdrag",
+    "subplot": "x2y",
+    "from": [
+     0.5,
+     0.5
+    ]
+   },
+   "mouse": {
+    "x": 498,
+    "y": 381
+   },
+   "dragger": {
+    "class": "ewdrag",
+    "requested": "ewdrag",
+    "subplot": "x2y",
+    "box": {
+     "left": 401.29998779296875,
+     "top": 370.5,
+     "width": 194.39996337890625,
+     "height": 20
+    }
+   },
+   "mainNsew": {
+    "left": 377,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset+autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis2.autorange"
+     ],
+     "payload": {
+      "xaxis2.autorange": true
+     }
+    }
+   ],
+   "doubleclick": 1,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "autorange": true
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "autorange": true
+     }
+    }
+   }
+  },
+  {
+   "name": "x2y/dblclick-reset-config",
+   "config": {
+    "doubleClick": "reset"
+   },
+   "setup": [],
+   "step": {
+    "kind": "dblclick",
+    "dragger": "nsewdrag",
+    "subplot": "x2y",
+    "from": [
+     0.5,
+     0.5
+    ]
+   },
+   "mouse": {
+    "x": 499,
+    "y": 235
+   },
+   "dragger": {
+    "class": "nsewdrag",
+    "requested": "nsewdrag",
+    "subplot": "x2y",
+    "box": {
+     "left": 377,
+     "top": 100,
+     "width": 243,
+     "height": 270
+    }
+   },
+   "mainNsew": {
+    "left": 377,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "reset",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 67.89999999999996,
+      "_b": -659.3499999999996,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "_r": [
+       9.71060382916053,
+       13.28939617083947
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -33.107142857142854,
+      "_b": 285.8571428571428,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": true,
+      "_rl": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "_r": [
+       0.47896440129449835,
+       8.63430420711974
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis2.autorange",
+      "yaxis.autorange"
+     ],
+     "payload": {
+      "xaxis2.autorange": true,
+      "yaxis.autorange": true
+     }
+    }
+   ],
+   "doubleclick": 1,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "autorange": true
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "autorange": true
+     }
+    }
+   }
+  },
+  {
+   "name": "x2y/dblclick-autosize-config",
+   "config": {
+    "doubleClick": "autosize"
+   },
+   "setup": [
+    {
+     "kind": "drag",
+     "dragger": "nsewdrag",
+     "subplot": "x2y",
+     "from": [
+      0.3,
+      0.3
+     ],
+     "delta": [
+      70,
+      50
+     ]
+    }
+   ],
+   "step": {
+    "kind": "dblclick",
+    "dragger": "nsewdrag",
+    "subplot": "x2y",
+    "from": [
+     0.5,
+     0.5
+    ]
+   },
+   "mouse": {
+    "x": 499,
+    "y": 235
+   },
+   "dragger": {
+    "class": "nsewdrag",
+    "requested": "nsewdrag",
+    "subplot": "x2y",
+    "box": {
+     "left": 377,
+     "top": 100,
+     "width": 243,
+     "height": 270
+    }
+   },
+   "mainNsew": {
+    "left": 377,
+    "top": 100,
+    "width": 243,
+    "height": 270,
+    "bottom": 370
+   },
+   "before": {
+    "dragmode": "zoom",
+    "doubleClick": "autosize",
+    "subplots": [
+     "xy",
+     "x2y"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     },
+     "x2y": {
+      "id": "x2y",
+      "xaxis": "x2",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_length": 243,
+      "_offset": 80,
+      "_m": 70.39999999999999,
+      "_b": 15.9,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": true,
+      "overlaying": false,
+      "_rl": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "_r": [
+       -0.22585227272727276,
+       3.225852272727273
+      ]
+     },
+     "x2": {
+      "_id": "x2",
+      "_name": "xaxis2",
+      "type": "linear",
+      "range": [
+       10.785714285714285,
+       11.816642120765833
+      ],
+      "_length": 242.99999999999997,
+      "_offset": 377,
+      "_m": 235.70999999999958,
+      "_b": -2542.3007142857095,
+      "fixedrange": false,
+      "constraintoward": "center",
+      "tickmode": "auto",
+      "autorange": false,
+      "overlaying": false,
+      "_rl": [
+       10.785714285714285,
+       11.816642120765833
+      ],
+      "_r": [
+       10.785714285714285,
+       11.816642120765833
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       4.677454153182309,
+       6.187702265372168
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -178.77857142857152,
+      "_b": 1106.228571428572,
+      "fixedrange": false,
+      "constraintoward": "middle",
+      "tickmode": "auto",
+      "autorange": false,
+      "_rl": [
+       4.677454153182309,
+       6.187702265372168
+      ],
+      "_r": [
+       4.677454153182309,
+       6.187702265372168
+      ]
+     }
+    },
+    "_axisMatchGroups": [],
+    "_axisConstraintGroups": []
+   },
+   "relayouting": [],
+   "relayout": [
+    {
+     "keys": [
+      "xaxis2.autorange",
+      "yaxis.autorange"
+     ],
+     "payload": {
+      "xaxis2.autorange": true,
+      "yaxis.autorange": true
+     }
+    }
+   ],
+   "doubleclick": 1,
+   "after": {
+    "axes": {
+     "x": {
+      "range": [
+       -0.22585227272727276,
+       3.225852272727273
+      ],
+      "autorange": true
+     },
+     "x2": {
+      "range": [
+       9.71060382916053,
+       13.28939617083947
+      ],
+      "autorange": true
+     },
+     "y": {
+      "range": [
+       0.47896440129449835,
+       8.63430420711974
+      ],
+      "autorange": true
+     }
+    }
+   }
+  }
+ ]
+}

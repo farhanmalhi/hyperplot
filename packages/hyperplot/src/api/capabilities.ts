@@ -5,8 +5,8 @@
  * list only grows when an attribute passes the image and event parity suites.
  */
 
-import { resolveAxisType } from '../layout/axistype';
 import { isValidScale } from '../layout/colorscale';
+import { cleanId, listAxes, supplySubplotDefaults, type SubplotLayout } from '../layout/subplots';
 
 type Validator = (v: unknown) => boolean;
 type Rule = true | Validator | { [key: string]: Rule };
@@ -91,6 +91,43 @@ const AXIS: Rule = {
   fixedrange: isBool,
   uirevision: any,
   automargin: oneOf(false),
+};
+
+/**
+ * Multi-subplot axis attributes (only with `config.hyperplot.experimentalSubplots`
+ * until the capability flip): where an axis sits and how it links to others.
+ * No position / autoshift / shift / domainpad yet.
+ */
+const domainPair: Validator = (v) => Array.isArray(v) && v.length === 2 && v.every((e) => isNum(e) && (e as number) >= 0 && (e as number) <= 1);
+const AXIS_SUBPLOTS: Record<string, Rule> = {
+  domain: domainPair,
+  anchor: (v) => v === 'free' || (typeof v === 'string' && cleanId(v) !== undefined),
+  overlaying: (v) => v === false || v === 'free' || (typeof v === 'string' && cleanId(v) !== undefined),
+  side: oneOf('top', 'bottom', 'left', 'right'),
+  matches: (v) => typeof v === 'string' && cleanId(v) !== undefined,
+  scaleanchor: (v) => v === false || (typeof v === 'string' && cleanId(v) !== undefined),
+  scaleratio: (v) => isNum(v) && (v as number) > 0,
+  constrain: oneOf('range', 'domain'),
+  constraintoward: oneOf('left', 'center', 'right', 'bottom', 'middle', 'top'),
+  mirror: oneOf(true, false, 'ticks', 'all', 'allticks'),
+  layer: oneOf('above traces', 'below traces'),
+};
+
+/** layout.grid (components/grid) */
+const posInt: Validator = (v) => isNum(v) && Number.isInteger(v) && (v as number) >= 1;
+const GRID: Rule = {
+  rows: posInt,
+  columns: posInt,
+  pattern: oneOf('independent', 'coupled'),
+  roworder: oneOf('top to bottom', 'bottom to top'),
+  xgap: unit,
+  ygap: unit,
+  domain: { x: domainPair, y: domainPair },
+  subplots: (v) => Array.isArray(v) && v.every((row) => Array.isArray(row) && row.every(isStr)),
+  xaxes: (v) => Array.isArray(v) && v.every(isStr),
+  yaxes: (v) => Array.isArray(v) && v.every(isStr),
+  xside: oneOf('bottom', 'bottom plot', 'top plot', 'top'),
+  yside: oneOf('left', 'left plot', 'right plot', 'right'),
 };
 
 /** layout.legend (one legend; overlay/legend.ts ports legend/defaults.js, draw.js and handle_click.js) */
@@ -315,8 +352,70 @@ export interface CapabilityReport {
   reasons: string[];
 }
 
+export interface CheckOptions {
+  /** accept several subplots (`config.hyperplot.experimentalSubplots`) */
+  subplots?: boolean;
+}
+
+/** a trace's axis reference with several subplots: any valid id ('x', 'x2', ...; cleanData accepts 'x1' too) */
+const traceAxis = (letter: 'x' | 'y'): Validator => (v) => typeof v === 'string' && cleanId(v, letter) !== undefined && !/ domain$/.test(v);
+const TRACE_SUBPLOTS: Rule = { ...(TRACE as Record<string, Rule>), xaxis: traceAxis('x'), yaxis: traceAxis('y') };
+const HEATMAP_SUBPLOTS: Rule = { ...(HEATMAP as Record<string, Rule>), xaxis: traceAxis('x'), yaxis: traceAxis('y') };
+const AXIS_WITH_SUBPLOTS: Rule = { ...(AXIS as Record<string, Rule>), ...AXIS_SUBPLOTS };
+const AXIS_NAME = /^[xy]axis([2-9]|[1-9]\d+)?$/;
+
+/** the layout rule with `xaxis2`, `yaxis3`, ... and `grid` when several subplots are allowed */
+function layoutRule(layout: Record<string, unknown>, subplots: boolean): Rule {
+  if (!subplots) return LAYOUT;
+  const rule: Record<string, Rule> = { ...(LAYOUT as Record<string, Rule>), xaxis: AXIS_WITH_SUBPLOTS, yaxis: AXIS_WITH_SUBPLOTS, grid: GRID };
+  for (const key of Object.keys(layout)) if (AXIS_NAME.test(key)) rule[key] = AXIS_WITH_SUBPLOTS;
+  return rule;
+}
+
+/** traces that Plotly draws in the SVG pass (scattergl draws on its own canvas above everything) */
+const isSvgPass = (t: Record<string, unknown>) => (t.type ?? 'scatter') !== 'scattergl';
+
+/**
+ * Subplot-layout checks (run after the attribute manifest passed): attributes
+ * the layout port does not support yet, heatmaps on log/category axes,
+ * category axes with implicit coordinates, and inset subplots that overlap
+ * another subplot where the canvas would cover SVG-drawn traces.
+ */
+function checkSubplots(data: unknown[], layout: unknown, subplots: boolean, reasons: string[]) {
+  let fl: SubplotLayout;
+  try {
+    fl = supplySubplotDefaults((layout ?? {}) as Record<string, unknown>, data, { measured: { width: 700, height: 450 } });
+  } catch {
+    reasons.push('layout (subplots: could not resolve the axes)');
+    return;
+  }
+  for (const u of fl._hyperplotUnsupported) reasons.push(u.startsWith('data[') ? u : `layout.${u}`);
+  const traces = data.map((t) => (t && typeof t === 'object' ? (t as Record<string, unknown>) : {}));
+  for (const ax of listAxes(fl)) {
+    const letter = ax._id.charAt(0) as 'x' | 'y';
+    const on = ax._traceIndices.map((i) => traces[i]).filter(Boolean);
+    // heatmaps on log/category axes need cell remapping that is not ported yet
+    if ((ax.type === 'log' || ax.type === 'category') && on.some((t) => t.type === 'heatmap')) reasons.push(`layout.${ax._name}.type (${ax.type} heatmap)`);
+    // category axes: every trace needs its own coordinate array (no x0/dx categories)
+    else if (ax.type === 'category' && on.some((t) => !arrayLike(t[letter]))) reasons.push(`data[].${letter} (implicit on category axis)`);
+  }
+  if (subplots && fl._subplots.cartesian.length > 1) {
+    const ids = fl._subplots.cartesian.filter((id) => !fl._plots[id].mainplot);
+    const hasSvg = (id: string) => traces.some((t, i) => t.visible !== false && isSvgPass(t) && fl._plots[id] && [fl._plots[id].xaxis, fl._plots[id].yaxis].every((ax) => ax._traceIndices.includes(i)));
+    for (let a = 0; a < ids.length; a++) {
+      for (let b = a + 1; b < ids.length; b++) {
+        const r = fl._plots[ids[a]].rect;
+        const q = fl._plots[ids[b]].rect;
+        const overlap = r.x < q.x + q.w - 0.5 && q.x < r.x + r.w - 0.5 && r.y < q.y + q.h - 0.5 && q.y < r.y + r.h - 0.5;
+        if (overlap && (hasSvg(ids[a]) || hasSvg(ids[b]))) reasons.push(`layout (inset subplot ${ids[b]} over ${ids[a]} with SVG-drawn traces)`);
+      }
+    }
+  }
+}
+
 /** Check a figure against the manifest. Reasons are attribute paths. */
-export function checkFigure(data: unknown, layout: unknown, frames?: unknown): CapabilityReport {
+export function checkFigure(data: unknown, layout: unknown, frames?: unknown, opts: CheckOptions = {}): CapabilityReport {
+  const subplots = opts.subplots === true;
   const reasons: string[] = [];
   if (typeof OffscreenCanvas === 'undefined' || typeof Worker === 'undefined') {
     reasons.push('environment: OffscreenCanvas/Worker unavailable');
@@ -332,27 +431,17 @@ export function checkFigure(data: unknown, layout: unknown, frames?: unknown): C
       const t = trace as Record<string, unknown>;
       // Plotly's default trace type is 'scatter'
       const typed = 'type' in t ? t : { ...t, type: 'scatter' };
-      const rule = typed.type === 'heatmap' ? HEATMAP : TRACE;
+      const rule = typed.type === 'heatmap' ? (subplots ? HEATMAP_SUBPLOTS : HEATMAP) : subplots ? TRACE_SUBPLOTS : TRACE;
       for (const p of checkObj(typed as Record<string, unknown>, rule, '', [])) reasons.push(`data[${i}].${p}`);
     });
   }
-  if (Array.isArray(data)) {
-    const traces = data.filter((t): t is Record<string, unknown> => !!t && typeof t === 'object');
-    const heatmaps = traces.some((t) => t.type === 'heatmap');
-    for (const letter of ['x', 'y'] as const) {
-      const kind = resolveAxisType(letter, data, layout as Record<string, unknown> | undefined);
-      if (kind === 'other') reasons.push(`layout.${letter}axis.type (multicategory)`);
-      // heatmaps on log/category axes need cell remapping that is not ported yet
-      else if ((kind === 'log' || kind === 'category') && heatmaps) reasons.push(`layout.${letter}axis.type (${kind} heatmap)`);
-      // category axes: every trace needs its own coordinate array (no x0/dx categories)
-      else if (kind === 'category' && traces.some((t) => !arrayLike(t[letter]))) reasons.push(`data[].${letter} (implicit on category axis)`);
-    }
-  }
   if (layout !== undefined && layout !== null) {
     if (typeof layout !== 'object') reasons.push('layout');
-    else for (const p of checkObj(layout as Record<string, unknown>, LAYOUT, '', [])) reasons.push(`layout.${p}`);
+    else for (const p of checkObj(layout as Record<string, unknown>, layoutRule(layout as Record<string, unknown>, subplots), '', [])) reasons.push(`layout.${p}`);
   }
   if (Array.isArray(frames) && frames.length) reasons.push('frames');
+  // the axes, types and subplot checks need a figure the attribute manifest accepts
+  if (Array.isArray(data) && !reasons.some((r) => !r.startsWith('environment'))) checkSubplots(data, layout, subplots, reasons);
   return { accelerated: reasons.length === 0, reasons };
 }
 

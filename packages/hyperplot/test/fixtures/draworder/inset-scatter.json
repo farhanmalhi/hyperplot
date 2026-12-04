@@ -1,0 +1,166 @@
+{
+ "name": "inset-scatter",
+ "description": "an inset subplot (domain inside the main one) with SVG-pass traces in both",
+ "plotlyVersion": "4.3.1",
+ "measured": {
+  "width": 700,
+  "height": 450
+ },
+ "input": {
+  "data": [
+   {
+    "type": "scatter",
+    "x": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "y": [
+     1,
+     3,
+     5,
+     2,
+     4
+    ]
+   },
+   {
+    "type": "scatter",
+    "x": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "y": [
+     1,
+     3,
+     5,
+     2,
+     4
+    ],
+    "xaxis": "x2",
+    "yaxis": "y2"
+   },
+   {
+    "type": "heatmap",
+    "z": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      3,
+      1,
+      2
+     ],
+     [
+      2,
+      3,
+      1
+     ]
+    ],
+    "xaxis": "x2",
+    "yaxis": "y2"
+   }
+  ],
+  "layout": {
+   "showlegend": false,
+   "xaxis2": {
+    "domain": [
+     0.6,
+     0.95
+    ],
+    "anchor": "y2"
+   },
+   "yaxis2": {
+    "domain": [
+     0.6,
+     0.95
+    ],
+    "anchor": "x2"
+   }
+  }
+ },
+ "plotly": {
+  "_subplots": {
+   "cartesian": [
+    "xy",
+    "x2y2"
+   ]
+  },
+  "_size": {
+   "l": 80,
+   "t": 100,
+   "w": 527,
+   "h": 270
+  },
+  "plots": {
+   "xy": {
+    "xaxis": "x",
+    "yaxis": "y",
+    "mainplot": null,
+    "overlays": [],
+    "rect": {
+     "x": 80,
+     "y": 100,
+     "w": 527,
+     "h": 270
+    }
+   },
+   "x2y2": {
+    "xaxis": "x2",
+    "yaxis": "y2",
+    "mainplot": null,
+    "overlays": [],
+    "rect": {
+     "x": 396.2,
+     "y": 113.50000000000001,
+     "w": 184.45,
+     "h": 94.5
+    }
+   }
+  },
+  "fd": [
+   {
+    "index": 0,
+    "type": "scatter",
+    "visible": true,
+    "xaxis": "x",
+    "yaxis": "y",
+    "_length": 5
+   },
+   {
+    "index": 1,
+    "type": "scatter",
+    "visible": true,
+    "xaxis": "x2",
+    "yaxis": "y2",
+    "_length": 5
+   },
+   {
+    "index": 2,
+    "type": "heatmap",
+    "visible": true,
+    "xaxis": "x2",
+    "yaxis": "y2",
+    "_length": null
+   }
+  ],
+  "svgOrder": [
+   0,
+   2,
+   1
+  ],
+  "glCalls": [],
+  "glOrder": [],
+  "order": [
+   0,
+   2,
+   1
+  ]
+ }
+}

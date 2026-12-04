@@ -7,9 +7,12 @@
  * legend of a real Plotly plot. Each block names the Plotly function the
  * numbers come from.
  */
+import { readdirSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_FONT, supplyLayoutDefaults, supplyTraceDefaults } from '../src/layout/defaults';
+import { DEFAULT_FONT, supplyLayoutDefaults, supplyTraceDefaults, usesMarkerScale } from '../src/layout/defaults';
 import { DEFAULT_SCALE, SCALES, supplyColorscaleDefaults } from '../src/layout/colorscale';
+import { colorbarDefaults, colorbarPushAt, type MarginPush, type PlotSize, type ReservedMargin } from '../src/overlay/colorbar';
 import {
   computeLegendLayout,
   getLegendData,
@@ -19,15 +22,21 @@ import {
   legendItemClick,
   legendItemStyle,
   legendScrollTo,
+  legendScrollOffsets,
+  legendsAutoMargin,
+  legendStackOrder,
   legendTextStyle,
   legendTraceFromFull,
   legendWheelScroll,
   makePointPath,
   supplyLegendDefaults,
+  supplyLegendsDefaults,
   symbolNumber,
   textLineCount,
+  visibilityChangesNothing,
   type FullLegend,
   type LegendClickTrace,
+  type LegendGroupTitleTarget,
   type LegendLayout,
   type LegendMeasure,
   type LegendTrace,
@@ -708,5 +717,553 @@ describe('legend clicks (legend/handle_click.js, draw.js clickOrDoubleClick)', (
     ts = apply(ts, { indices: [0], visible: [L] });
     expect(step('toggle')).toEqual([L, L, L]);
     expect(step('toggleothers')).toEqual([true, true, true]);
+  });
+});
+
+// ------------------------------------------------------------------ multiple legends and group titles
+
+/** Data through supplyTraceDefaults + legendTraceFromFull, as chart.ts builds the legend traces. */
+function legendTraces(data: Obj[], layoutIn: Obj = {}): LegendTrace[] {
+  const fl = supplyLayoutDefaults(layoutIn, { width: 700, height: 450 });
+  let colorCnt = 0;
+  return data.map((input, i) => {
+    const t = { type: 'scatter', x: [1, 2], y: [1, 2], ...input };
+    const full = supplyTraceDefaults(t, i, fl, data.length, colorCnt);
+    if (t.visible !== false) colorCnt++;
+    return legendTraceFromFull(full);
+  });
+}
+const multi = (traces: LegendTrace[], layoutIn: Obj = {}) => supplyLegendsDefaults({ layoutIn, traces, font: DEFAULT_FONT, paper_bgcolor: '#fff' });
+const L2 = 'legendonly';
+
+describe('multiple legends: supplyLegendsDefaults (legend/defaults.js, one groupDefaults per legend id)', () => {
+  it("lists 'legend', then each valid trace.legend in data order; invalid ids fall back to 'legend'", () => {
+    const ts = legendTraces([
+      { legend: 'legend3' },
+      { legend: 'legend1' },
+      { legend: 'legend10' },
+      { legend: 7 },
+      { legend: 'legend4', visible: false },
+      { legend: 'legend2' },
+      { legend: 'foo' },
+    ]);
+    // trace.legend is only coerced for visible traces
+    expect(ts.map((t) => t.legend)).toEqual(['legend3', 'legend', 'legend10', 'legend', undefined, 'legend2', 'legend']);
+    expect(multi(ts).ids).toEqual(['legend', 'legend3', 'legend10', 'legend2']);
+  });
+
+  it('chains showlegend: the first legend needs two traces, later ones one, and an unshown legend is deleted', () => {
+    // one trace each: legend 1 is not shown (deleted, its trace in no legend) but legend2 turns showlegend on
+    const quirk = multi(legendTraces([{}, { legend: 'legend2' }]));
+    expect([quirk.showlegend, quirk.byId.legend, quirk.byId.legend2?._id, quirk.legends.map((l) => l._id)]).toEqual([true, null, 'legend2', ['legend2']]);
+    // the backward-compatible single-legend call reports the same
+    expect(supplyLegendDefaults({ layoutIn: {}, traces: legendTraces([{}, { legend: 'legend2' }]), font: DEFAULT_FONT, paper_bgcolor: '#fff' })).toEqual({ showlegend: true, legend: null });
+    const both = multi(legendTraces([{}, {}, { legend: 'legend2' }]));
+    expect(both.legends.map((l) => l._id)).toEqual(['legend', 'legend2']);
+    expect(multi(legendTraces([{}, {}, { legend: 'legend2' }]), { showlegend: false }).legends).toEqual([]);
+    expect(multi(legendTraces([{}, { legend: 'legend2' }]), { showlegend: true }).legends.map((l) => l._id)).toEqual(['legend', 'legend2']);
+  });
+
+  it('leaves a hidden legend null without coercing showlegend', () => {
+    const res = multi(legendTraces([{}, {}, { legend: 'legend2' }, { legend: 'legend3' }]), { legend2: { visible: false, bgcolor: '#eeeeee' } });
+    expect([res.byId.legend2, res.legends.map((l) => l._id), res.showlegend]).toEqual([null, ['legend', 'legend3'], true]);
+    // Plotly keeps its font and colours (unified hover labels inherit them from `legend`)
+    expect(res.hidden).toEqual({ legend2: { _id: 'legend2', visible: false, font: res.byId.legend!.font, bgcolor: '#eeeeee', bordercolor: '#444' } });
+    const first = multi(legendTraces([{}, { legend: 'legend2' }]), { legend: { visible: false } });
+    expect([first.byId.legend, first.byId.legend2?._id]).toEqual([null, 'legend2']);
+  });
+
+  it('coerces each legend from its own layout key; titles toggle and isolate by default with several ids', () => {
+    const ts = legendTraces([{}, {}, { legend: 'legend2', legendgroup: 'g' }]);
+    const res = multi(ts, { legend: { title: { text: 'One' } }, legend2: { orientation: 'h', title: { text: 'Two' }, titledoubleclick: false, font: { size: 10 } } });
+    const [a, b] = res.legends;
+    expect([a._id, a.orientation, a.x, a.y, a.traceorder, a.titleclick, a.titledoubleclick, a.grouptitlefont.size]).toEqual(['legend', 'v', 1.02, 1, 'normal', 'toggle', 'toggleothers', 13]);
+    expect([b._id, b.orientation, b.x, b.y, b.yanchor, b.traceorder, b.tracegroupgap, b.titleclick, b.titledoubleclick, b.title.side, b.font.size, b.title.font!.size]).toEqual([
+      'legend2', 'h', 0, -0.1, 'top', 'grouped', 10, 'toggle', false, 'left', 10, 12,
+    ]);
+    // one legend id: titles are not clickable unless asked
+    const one = multi(legendTraces([{}, {}]), { legend: { title: { text: 'One' } } }).legends[0];
+    expect([one.titleclick, one.titledoubleclick]).toEqual([false, false]);
+  });
+});
+
+describe('group titles: getLegendData (legend/get_legend_data.js)', () => {
+  it('takes only its own legend and puts a pseudo trace for the group title first', () => {
+    const ts = legendTraces([
+      { name: 'a1', legendgroup: 'a' },
+      { name: 'a2', legendgroup: 'a', legendgrouptitle: { text: 'Group A', font: { color: '#ff0000' } } },
+      { name: 'b1', legendgroup: 'b', legend: 'legend2', legendgrouptitle: { text: 'B' } },
+      { name: 'c1', legendgroup: 'c', visible: 'legendonly', legendgrouptitle: { text: 'C' } },
+    ]);
+    const { byId } = multi(ts, { legend: { grouptitlefont: { size: 16 } } });
+    const groups = getLegendData(ts, byId.legend!);
+    expect(groups.map((g) => g.map((t) => t.name))).toEqual([['Group A', 'a1', 'a2'], ['C', 'c1']]);
+    const [title] = groups[0];
+    expect([title.index, title.legendgroup, title.legend, title.visible, title.groupTitle!.text]).toEqual([-1, 'a', 'legend', true, 'Group A']);
+    // legendgrouptitle.font is coerced against the legend's grouptitlefont
+    expect([title.groupTitle!.font!.size, title.groupTitle!.font!.color]).toEqual([16, '#ff0000']);
+    // the title row takes its first-ranked trace's visibility (true with groupclick 'toggleitem')
+    expect(groups[1][0].visible).toBe(L2);
+    expect(getLegendData(ts, { ...byId.legend!, groupclick: 'toggleitem' })[1][0].visible).toBe(true);
+    expect(getLegendData(ts, byId.legend2!).map((g) => g.map((t) => t.name))).toEqual([['B', 'b1']]);
+  });
+
+  it("puts a title on top of an ungrouped legend ('normal' order: one group)", () => {
+    const ts = legendTraces([{ name: 'x' }, { name: 'y', legendgrouptitle: { text: 'All' } }, { name: 'z' }]);
+    const groups = getLegendData(ts, multi(ts).byId.legend!);
+    expect(groups.map((g) => g.map((t) => t.name))).toEqual([['All', 'x', 'y', 'z']]);
+    expect(groups[0][0].legendgroup).toBe('');
+  });
+});
+
+describe('multiple legends and group titles: clicks (legend/handle_click.js)', () => {
+  const state = (ts: LegendTrace[]): LegendClickTrace[] => ts.map((t) => ({ index: t.index, visible: t.visible, showlegend: t.showlegend, legend: t.legend, legendgroup: t.legendgroup }));
+  const ts = state(
+    legendTraces([
+      { name: 'g in 1', legendgroup: 'g' },
+      { name: 'other in 1' },
+      { name: 'g in 2', legend: 'legend2', legendgroup: 'g' },
+      { name: 'other in 2', legend: 'legend2' },
+    ]),
+  );
+  const lg = multi(legendTraces([{}, {}, { legend: 'legend2' }])).byId.legend!;
+
+  it('toggles a legendgroup in every legend, but isolates only within the clicked legend', () => {
+    expect(handleItemClick(ts, 0, 'toggle', 1, lg)).toMatchObject({ indices: [0, 2], visible: [L2, L2] });
+    expect(handleItemClick(ts, 3, 'toggleothers', 2, lg)).toMatchObject({ indices: [2, 3], visible: [L2, true] });
+    // already isolated in its legend: everything in that legend comes back
+    const isolated = ts.map((t) => (t.index === 2 ? { ...t, visible: L2 as const } : t));
+    expect(handleItemClick(isolated, 3, 'toggleothers', 2, lg)).toMatchObject({ indices: [2, 3], visible: [true, true] });
+  });
+
+  it('acts on its group from a group title row with togglegroup, and does nothing with toggleitem', () => {
+    const title: LegendGroupTitleTarget = { groupTitle: { text: 'G' }, visible: true, showlegend: true, legend: 'legend2', legendgroup: 'g' };
+    expect(handleItemClick(ts, title, 'toggle', 1, lg)).toMatchObject({ indices: [0, 2], visible: [L2, L2] });
+    expect(handleItemClick(ts, title, 'toggleothers', 2, lg)).toMatchObject({ indices: [2, 3], visible: [true, L2] });
+    expect(handleItemClick(ts, title, 'toggle', 1, { ...lg, groupclick: 'toggleitem' })).toMatchObject({ indices: [], visible: [] });
+    expect(handleItemClick(ts, title, 'toggleothers', 2, { ...lg, groupdoubleclick: 'toggleitem' })).toMatchObject({ indices: [], visible: [] });
+    // a title without legendgroup (ungrouped legend): Plotly restyles the pseudo trace's missing index
+    expect(handleItemClick(ts, { ...title, legendgroup: '' }, 'toggle', 1, lg)).toMatchObject({ indices: [], visible: [L2] });
+  });
+
+  it('toggles or isolates one legend from its title (handleTitleClick with a legend id)', () => {
+    expect(handleTitleClick(ts, 'toggle', 'legend2')).toEqual({ indices: [2, 3], visible: [L2, L2] });
+    expect(handleTitleClick(ts, 'toggleothers', 'legend2')).toEqual({ indices: [0, 1], visible: [L2, L2] });
+    const off = ts.map((t) => (t.legend === 'legend' ? { ...t, visible: L2 as const } : t));
+    expect(handleTitleClick(off, 'toggleothers', 'legend2')).toEqual({ indices: [0, 1], visible: [true, true] });
+    expect(handleTitleClick(ts, 'toggle')).toEqual({ indices: [0, 1], visible: [L2, L2] });
+  });
+});
+
+describe('multiple legends: legendsAutoMargin (each legend pushes under its own id)', () => {
+  it('lays every legend out against the same size and returns one layout per legend', () => {
+    const ts = legendTraces([{}, {}, { legend: 'legend2' }, { legend: 'legend2' }]);
+    const { byId, legends } = multi(ts, { legend2: { orientation: 'h' } });
+    const res = legendsAutoMargin(FIG, [byId.legend, null, byId.legend2], ts, measureFrom(traceWidths(4)));
+    expect(res.layouts.map((l) => l && l.legend._id)).toEqual(['legend', null, 'legend2']);
+    // the vertical legend pushes the right margin (r 80 -> 110), the horizontal one the bottom (within b 80)
+    const [v, , h] = res.layouts;
+    expect([v!.push, h!.push]).toEqual([
+      { x: 1.02, y: 1, l: 0, r: v!.width, b: v!.effHeight, t: 0 },
+      { x: 0, y: -0.1, l: 0, r: h!.width, b: h!.effHeight, t: 0 },
+    ]);
+    expect(sizeOf(res.size)).toEqual([80, 110, 100, 80, 510, 270]);
+    // a single legend through legendAutoMargin gives the same as through legendsAutoMargin
+    const one = legendAutoMargin(FIG, legends[0], ts, measureFrom(traceWidths(4)));
+    const many1 = legendsAutoMargin(FIG, [legends[0]], ts, measureFrom(traceWidths(4)));
+    expect([one.size, one.legendSize, one.layout]).toEqual([many1.size, many1.legendSize, many1.layouts[0]]);
+  });
+});
+
+describe('multiple legends: stacking and scroll offsets across draws (legend/draw.js)', () => {
+  it('keeps the slot of a legend already drawn and puts a new one on top (Lib.ensureSingle)', () => {
+    expect(legendStackOrder([], ['legend', 'legend2'])).toEqual(['legend', 'legend2']);
+    // legend 1 appears on a later plot call (react): it goes above legend2
+    expect(legendStackOrder(['legend2'], ['legend', 'legend2'])).toEqual(['legend2', 'legend']);
+    // a legend that is not drawn any more leaves the stack; when it comes back it is appended again
+    expect(legendStackOrder(['legend2', 'legend'], ['legend2'])).toEqual(['legend2']);
+    expect(legendStackOrder(['legend2', 'legend', 'legend3'], ['legend', 'legend2', 'legend3'])).toEqual(['legend2', 'legend', 'legend3']);
+    expect(legendStackOrder(['legend3', 'legend'], ['legend', 'legend2', 'legend3'])).toEqual(['legend3', 'legend', 'legend2']);
+  });
+
+  it('keeps the offset clamped at draw time, 0 for a legend that does not scroll (draw.js deletes _scrollY)', () => {
+    const ts = legendTraces([...Array.from({ length: 20 }, () => ({})), { legend: 'legend2' }, { legend: 'legend2' }]);
+    const { legends } = multi(ts, { legend: { maxheight: 100 } });
+    const res = legendsAutoMargin(FIG, legends, ts, measureFrom(traceWidths(22)), { scrollY: { legend: 1e6, legend2: 50, legend3: 7 } });
+    const [l1, l2] = res.layouts;
+    expect(l1!.scroll!.y).toBe(l1!.scroll!.max);
+    expect(l2!.scroll).toBeNull();
+    // legend3 is not drawn: absent (Plotly leaves its offset alone)
+    expect(legendScrollOffsets([...res.layouts, null])).toEqual({ legend: l1!.scroll!.max, legend2: 0 });
+  });
+});
+
+// ------------------------------------------------------------------ fixtures (bench/gen-fixtures-legend.mjs)
+
+interface LegendFixture {
+  name: string;
+  note: string;
+  data: Obj[];
+  layout: Obj;
+  /** [text, legendTextStyle(font), width] as Chrome measured them */
+  widths: [string, string, number][];
+  /** colour bar pushes by `${traceIndex}|${JSON.stringify(size)}` (their labels are measured in the browser) */
+  colorbarPushes?: [string, { push: MarginPush | null; reserved: ReservedMargin | null }][];
+  plotly: {
+    showlegend: boolean;
+    legends: string[];
+    size: Obj;
+    full: Record<string, Obj | null>;
+    fullData: Obj[];
+    dom: { order: string[]; legends: Record<string, Obj> };
+  };
+  /** `order`: Plotly's legend stacking (infolayer order) after the action */
+  clicks: { action: Obj; missing?: string; visible: unknown[]; events: Obj[]; order: string[]; after: Record<string, Obj> }[];
+}
+
+const FIXTURE_DIR = fileURLToPath(new URL('./fixtures/legend/', import.meta.url));
+const FIXTURES: LegendFixture[] = readdirSync(FIXTURE_DIR)
+  .filter((f) => f.endsWith('.json'))
+  .sort()
+  .map((f) => JSON.parse(readFileSync(FIXTURE_DIR + f, 'utf8')));
+
+/** The coerced fullLayout[legendId] attributes the generator records. */
+const LEGEND_KEYS = [
+  '_id', 'visible', 'bgcolor', 'bordercolor', 'borderwidth', 'font', 'grouptitlefont', 'orientation', 'xref', 'yref', 'x', 'y', 'xanchor', 'yanchor', 'traceorder', 'tracegroupgap',
+  'entrywidth', 'entrywidthmode', 'indentation', 'itemsizing', 'itemwidth', 'itemheight', 'itemclick', 'itemdoubleclick', 'groupclick', 'groupdoubleclick', 'maxheight', 'valign', 'title',
+  'titleclick', 'titledoubleclick',
+];
+const pickLegend = (l: Obj) => JSON.parse(JSON.stringify(Object.fromEntries(LEGEND_KEYS.filter((k) => l[k] !== undefined).map((k) => [k, l[k]]))));
+const rectOf = (r: { x: number; y: number; width: number; height: number } | null | undefined) => (r ? { x: r.x, y: r.y, width: r.width, height: r.height } : null);
+const visOf = (t: Obj) => (t.visible === undefined ? 'unset' : t.visible);
+const argVis = (v: unknown) => (v === undefined ? 'undefined' : v);
+
+function fixtureMeasure(f: LegendFixture): LegendMeasure {
+  const widths = new Map(f.widths.map(([text, style, w]) => [text + '\u0000' + style, w]));
+  return (text, font) => {
+    const w = widths.get(text + '\u0000' + legendTextStyle(font));
+    if (w === undefined) throw new Error(`${f.name}: no width for ${JSON.stringify(text)} in ${legendTextStyle(font)}`);
+    return w;
+  };
+}
+
+/**
+ * plots.sanitizeMargins as Plotly writes it: only a negative plot size is
+ * corrected, to width-1 / height-1. layout/defaults.ts still keeps a 64px plot
+ * area instead (a shared file, outside the legend track), so the fixtures
+ * re-apply Plotly's rule to the requested margins, as the generator does. A
+ * no-op for every figure with a plot area of at least 64px.
+ */
+function plotlySanitizeMargins(layout: Obj, fl: { width: number; height: number; margin: { l: number; r: number; t: number; b: number } }) {
+  const mi = (layout.margin ?? {}) as Obj;
+  const nn = (v: unknown, d: number) => (typeof v === 'number' && v >= 0 ? v : d);
+  const m = { l: nn(mi.l, 80), r: nn(mi.r, 80), t: nn(mi.t, 100), b: nn(mi.b, 80) };
+  if (fl.width - (m.l + m.r) < 0) {
+    const c = (fl.width - 1) / (m.l + m.r);
+    m.l = Math.floor(c * m.l);
+    m.r = Math.floor(c * m.r);
+  }
+  if (fl.height - (m.t + m.b) < 0) {
+    const c = (fl.height - 1) / (m.t + m.b);
+    m.t = Math.floor(c * m.t);
+    m.b = Math.floor(c * m.b);
+  }
+  Object.assign(fl.margin, m);
+}
+
+/**
+ * One plot call of the fixture as chart.ts runs it: defaults, colour scales,
+ * legend traces, legend defaults, then the legends' autoMargin pass together
+ * with the colour bars. `initialSize` is the previous call's final size on a
+ * replot (Plotly.restyle after a legend click, Plotly.react); `layout`
+ * replaces the fixture's layout (a react action).
+ */
+function plotFixture(f: LegendFixture, data: Obj[], opts: { scrollY?: Record<string, number>; initialSize?: PlotSize; layout?: Obj } = {}) {
+  const layout = opts.layout ?? f.layout;
+  const fl = supplyLayoutDefaults(layout, { width: layout.width, height: layout.height });
+  plotlySanitizeMargins(layout, fl);
+  let colorCnt = 0;
+  const fd = data.map((t, i) => {
+    const full = supplyTraceDefaults(t, i, fl, data.length, colorCnt);
+    if (t.visible !== false) colorCnt++;
+    return full;
+  });
+  const colorscales = fd.map((t) => {
+    if (t.type === 'heatmap') {
+      const z = (t._input.z as number[][]).flat();
+      return supplyColorscaleDefaults(t._input, { prefix: 'z', dataMin: Math.min(...z), dataMax: Math.max(...z) });
+    }
+    if (usesMarkerScale(t)) {
+      const c = t._input.marker.color as number[];
+      return supplyColorscaleDefaults(t._input.marker, { prefix: 'c', dataMin: Math.min(...c), dataMax: Math.max(...c) });
+    }
+    return null;
+  });
+  const traces = fd.map((t, i) => legendTraceFromFull(t, colorscales[i]));
+  const lg = supplyLegendsDefaults({ layoutIn: layout, traces, font: fl.font, paper_bgcolor: fl.paper_bgcolor, uirevision: layout.uirevision });
+  const m = fl.margin;
+  const base = {
+    width: fl.width,
+    height: fl.height,
+    margin: m,
+    _size: { l: m.l, r: m.r, t: m.t, b: m.b, w: fl.width - m.l - m.r, h: fl.height - m.t - m.b, p: m.pad },
+    separators: fl.separators,
+    paper_bgcolor: fl.paper_bgcolor,
+  };
+  const bars = fd.flatMap((t, index) => {
+    const cs = colorscales[index];
+    return cs && cs.showscale && t.visible === true ? [{ index, cs, cb: colorbarDefaults(cs.colorbar, fl.font, { width: fl.width, height: fl.height, margin: m }) }] : [];
+  });
+  const recorded = new Map(f.colorbarPushes ?? []);
+  const res = legendsAutoMargin({ width: fl.width, height: fl.height, margin: m }, lg.legends, traces, fixtureMeasure(f), {
+    scrollY: opts.scrollY,
+    initialSize: opts.initialSize,
+    others: (size) => {
+      const pushes: MarginPush[] = [];
+      const reserved: ReservedMargin[] = [];
+      for (const b of bars) {
+        // what colorbarPushAt gave in the browser for this size (under node its label widths are estimates)
+        const r = recorded.get(b.index + '|' + JSON.stringify(size));
+        if (!r) throw new Error(`${f.name}: no recorded colour bar push for trace ${b.index} at ${JSON.stringify(size)}`);
+        expect(colorbarPushAt(base, b.cb, size, b.cs).push === null).toBe(r.push === null);
+        if (r.push) pushes.push(r.push);
+        if (r.reserved) reserved.push(r.reserved);
+      }
+      return { pushes, reserved };
+    },
+  });
+  return { traces, lg, res };
+}
+
+const layoutOf = (layouts: (LegendLayout | null)[], id: string) => layouts.find((l) => l && l.legend._id === id) ?? null;
+
+/** A legend's layout against Plotly's DOM of it (same attribute values). */
+function expectDom(l: LegendLayout, dom: Obj) {
+  expect(l.transform).toBe(dom.transform);
+  expect(l.scrollboxTransform).toBe(dom.scrollbox ?? '');
+  expect(rectOf(l.bg)).toEqual(rectOf(dom.bg));
+  expect(rectOf(l.clip)).toEqual(rectOf(dom.clip));
+  expect(rectOf(l.scrollbar)).toEqual(rectOf(dom.scrollbar));
+  if (dom.title) {
+    expect(l.title).not.toBeNull();
+    const t = l.title!;
+    // the title's style also carries its opacity
+    expect([t.text, t.x, t.y, t.opacity, `${legendTextStyle(t.font)} opacity: ${t.opacity};`]).toEqual([dom.title.text, +dom.title.x, +dom.title.y, +dom.title.opacity, dom.title.style]);
+    expect(rectOf(t.toggle)).toEqual(rectOf(dom.titleToggle));
+  } else expect(l.title).toBeNull();
+  expect(l.groupTransforms.map((t) => t ?? null)).toEqual(dom.groups.map((g: Obj) => g.transform ?? null));
+  const items = dom.groups.flatMap((g: Obj, group: number) => g.items.map((it: Obj) => ({ ...it, group })));
+  expect(l.items.map((it) => it.text)).toEqual(items.map((it: Obj) => it.text.text));
+  l.items.forEach((it, k) => {
+    const d = items[k];
+    expect([it.group, it.transform, it.textX, it.textY, it.opacity, legendTextStyle(it.font)]).toEqual([d.group, d.transform ?? '', +d.text.x, +d.text.y, +d.opacity, d.text.style]);
+    expect(it.noToggle ? null : rectOf(it.toggle)).toEqual(rectOf(d.toggle));
+  });
+}
+
+/** What the fixture keeps of the DOM after an action, from our layouts. */
+function afterOf(layouts: (LegendLayout | null)[]) {
+  return Object.fromEntries(
+    layouts
+      .filter((l): l is LegendLayout => !!l)
+      .map((l) => [
+        l.legend._id,
+        {
+          transform: l.transform,
+          scrollbox: l.scrollboxTransform,
+          scrollbar: { y: l.scrollbar.y, height: l.scrollbar.height },
+          clipY: l.clip.y,
+          title: l.title ? String(l.title.opacity) : null,
+          items: l.items.map((it) => String(it.opacity)),
+        },
+      ]),
+  );
+}
+
+describe('fixtures: multiple legends and group titles vs plotly.js 4.3.1 (bench/gen-fixtures-legend.mjs)', () => {
+  it('has the fixtures', () => {
+    expect(FIXTURES.length).toBeGreaterThanOrEqual(12);
+  });
+
+  for (const f of FIXTURES) {
+    describe(f.name, () => {
+      it('coerces each legend like fullLayout[legendId]', () => {
+        const { traces, lg } = plotFixture(f, structuredClone(f.data));
+        expect([lg.showlegend, lg.ids]).toEqual([f.plotly.showlegend, f.plotly.legends]);
+        expect(traces.map((t) => t.legend ?? null)).toEqual(f.plotly.fullData.map((t) => t.legend ?? null));
+        for (const id of f.plotly.legends) {
+          const pl = f.plotly.full[id];
+          const ours = lg.byId[id];
+          if (!pl) expect([ours, lg.hidden[id]]).toEqual([null, undefined]);
+          // a hidden legend: null, and what Plotly keeps of it ({ visible: false, font, bgcolor, bordercolor }) in `hidden`
+          else if (pl.visible === false) expect([ours, pickLegend(lg.hidden[id])]).toEqual([null, pickLegend(pl)]);
+          else expect(pickLegend(ours!)).toEqual(pickLegend(pl));
+        }
+      });
+
+      it('sizes the margins and each legend like _size and fullLayout[legendId]._width/_height', () => {
+        const { res } = plotFixture(f, structuredClone(f.data));
+        expect(res.size).toEqual(f.plotly.size);
+        for (const id of f.plotly.legends) {
+          const pl = f.plotly.full[id];
+          const l = layoutOf(res.layouts, id);
+          if (!pl || pl.visible === false || !f.plotly.dom.order.includes(id)) {
+            expect(l).toBeNull();
+            continue;
+          }
+          expect([l!.width, l!.height, l!.effHeight, l!.maxHeight, l!.maxWidth, l!.titleWidth, l!.titleHeight]).toEqual([
+            pl._width, pl._height, pl._effHeight, pl._maxHeight, pl._maxWidth, pl._titleWidth, pl._titleHeight,
+          ]);
+        }
+      });
+
+      it("places every legend, item and group title like Plotly's DOM", () => {
+        const { res } = plotFixture(f, structuredClone(f.data));
+        expect(res.layouts.filter((l) => l).map((l) => l!.legend._id)).toEqual(f.plotly.dom.order);
+        for (const id of f.plotly.dom.order) expectDom(layoutOf(res.layouts, id)!, f.plotly.dom.legends[id]);
+      });
+
+      if (f.clicks.length) {
+        it('replays the recorded clicks: events, restyles, visibility and the redrawn legends', () => {
+          let data = structuredClone(f.data);
+          let layout = f.layout;
+          let scrollY: Record<string, number> = {};
+          let plotted = plotFixture(f, data, { scrollY });
+          const drawnIds = () => plotted.res.layouts.filter((l): l is LegendLayout => !!l).map((l) => l.legend._id);
+          // drawLegends: what each drawn legend keeps (draw-time scrollHandler) and how they stack
+          const afterDraw = () => {
+            scrollY = { ...scrollY, ...legendScrollOffsets(plotted.res.layouts) };
+            order = legendStackOrder(order, drawnIds());
+          };
+          let order: string[] = [];
+          afterDraw();
+          for (const step of f.clicks) {
+            const a = step.action;
+            const tag = `${f.name} ${JSON.stringify(a)}`;
+            if (a.react) {
+              // Plotly.react: new data (and layout), one plot call from the previous final size
+              data = structuredClone(a.react.data);
+              layout = a.react.layout ?? layout;
+              plotted = plotFixture(f, data, { scrollY, initialSize: plotted.res.size, layout });
+              afterDraw();
+              expect([data.map(visOf), order, afterOf(plotted.res.layouts)], tag).toEqual([step.visible, step.order, step.after]);
+              expect(step.events, tag).toEqual([]);
+              continue;
+            }
+            // overlapping legends: the click lands on the legend stacked on top (its events name it)
+            const hit = (step.events.find((e) => e.name === 'plotly_legendclick')?.legend as string | undefined) ?? a.legend;
+            if (hit !== a.legend) expect(order.indexOf(hit), tag).toBeGreaterThan(order.indexOf(a.legend));
+            const l = layoutOf(plotted.res.layouts, hit);
+            expect(l, tag).not.toBeNull();
+            if (a.wheel !== undefined) {
+              // the wheel moves only that legend's scroll box (no restyle)
+              if (l!.scroll) {
+                const y = legendWheelScroll(l!.scroll, a.wheel);
+                const s = legendScrollTo({ width: l!.width, legend: l!.legend, scroll: l!.scroll }, y);
+                const want = step.after[a.legend];
+                expect([s.scrollboxTransform, s.scrollbar.y, s.scrollbar.height, s.clipY], tag).toEqual([want.scrollbox, want.scrollbar.y, want.scrollbar.height, want.clipY]);
+                scrollY = { ...scrollY, [a.legend]: y };
+                // drawLegends' scrollHandler moves the drawn legend in place
+                Object.assign(l!, { scrollboxTransform: s.scrollboxTransform, scrollbar: s.scrollbar, clip: { ...l!.clip, y: s.clipY } });
+                l!.scroll!.y = y;
+              }
+              expect(step.events, tag).toEqual([]);
+              // no replot (Plotly only scrolls)
+              expect([data.map(visOf), order, afterOf(plotted.res.layouts)], tag).toEqual([step.visible, step.order, step.after]);
+              continue;
+            } else {
+              let res: { indices: number[]; visible: unknown[] } | null;
+              if (a.title) {
+                const mode = a.kind === 'dblclick' ? l!.legend.titledoubleclick : l!.legend.titleclick;
+                expect(step.events.filter((e) => e.name.startsWith('plotly_legendtitle')).map((e) => e.legendId), tag).toEqual(
+                  a.kind === 'dblclick' ? (l!.legend.titleclick ? [a.legend, a.legend] : [a.legend]) : l!.legend.titleclick ? [a.legend] : [],
+                );
+                res = mode ? handleTitleClick(plotted.traces, mode, a.legend) : null;
+              } else {
+                const item = l!.items[a.item];
+                if (step.missing) {
+                  // nothing to click: a group title row without a toggle rect
+                  expect([step.missing, item.noToggle], tag).toEqual(['toggle', true]);
+                  continue;
+                }
+                const target = item.trace.groupTitle ? (item.trace as LegendGroupTitleTarget) : item.trace.index;
+                // Plotly's events name the item: its trace index (undefined on a group title row), inside g.<legendId>
+                for (const e of step.events.filter((e) => e.name === 'plotly_legendclick' || e.name === 'plotly_legenddoubleclick')) {
+                  expect([e.curveNumber, e.expandedIndex, e.legend], tag).toEqual(item.trace.groupTitle ? ['undefined', 'undefined', hit] : [item.trace.index, item.trace.index, hit]);
+                }
+                res = legendItemClick(plotted.traces, target, a.kind === 'dblclick' ? 2 : 1, l!.legend);
+              }
+              const restyles = step.events.filter((e) => e.name === 'plotly_restyle');
+              if (!res) expect(restyles, tag).toEqual([]);
+              else {
+                // chart.ts guiVisibility; an empty update is Plotly's _guiRestyle(gd, {}, []), i.e. every trace
+                const empty = !res.indices.length && !res.visible.length;
+                const args = empty ? [{}, data.map((_, i) => i)] : [{ visible: res.visible.map(argVis) }, res.indices];
+                expect(restyles.map((e) => e.args), tag).toEqual([args]);
+                res.indices.forEach((i, k) => (data[i].visible = res!.visible[k]));
+              }
+              // a restyle of no trace (or no restyle) does not replot: the legends stay as drawn
+              if (!res || visibilityChangesNothing(res)) {
+                expect(data.map(visOf), tag).toEqual(step.visible);
+                expect([order, afterOf(plotted.res.layouts)], tag).toEqual([step.order, step.after]);
+                continue;
+              }
+            }
+            expect(data.map(visOf), tag).toEqual(step.visible);
+            // the replot after the restyle starts from the previous final size
+            plotted = plotFixture(f, data, { scrollY, initialSize: plotted.res.size, layout });
+            afterDraw();
+            expect([order, afterOf(plotted.res.layouts)], tag).toEqual([step.order, step.after]);
+          }
+        });
+      }
+    });
+  }
+});
+
+describe('stacked bars default traceorder (legend/defaults.js 121-124)', () => {
+  const bars = () => [scatter(0, { type: 'bar' }), scatter(1, { type: 'bar' })];
+  it('is reversed with barmode stack, reversed+grouped with a legendgroup', () => {
+    expect(defaults(bars(), { barmode: 'stack' }).legend!.traceorder).toBe('reversed');
+    expect(defaults(bars(), { barmode: 'group' }).legend!.traceorder).toBe('normal');
+    expect(defaults(bars(), { barmode: 'relative' }).legend!.traceorder).toBe('normal');
+    const g = bars().map((t) => ({ ...t, legendgroup: 'g' }));
+    expect(defaults(g, { barmode: 'stack' }).legend!.traceorder).toBe('reversed+grouped');
+  });
+  it('applies to histograms (traceIs bar) as well', () => {
+    const h = [scatter(0, { type: 'histogram' }), scatter(1, { type: 'histogram' })];
+    expect(defaults(h, { barmode: 'stack' }).legend!.traceorder).toBe('reversed');
+    expect(defaults(h, { barmode: 'group' }).legend!.traceorder).toBe('normal');
+  });
+  it('does not apply to scatter traces', () => {
+    expect(defaults([scatter(0), scatter(1)], { barmode: 'stack' }).legend!.traceorder).toBe('normal');
+  });
+});
+
+describe('legend input mutation (cleanLayout + Lib.noneOrAll)', () => {
+  it('fills the missing coordinate of layout.legend in place', () => {
+    const l: Obj = { legend: { x: 0.5 } };
+    const { legend } = defaults([scatter(0), scatter(1)], l);
+    expect(l.legend).toEqual({ x: 0.5, y: 1 });
+    expect(legend!.y).toBe(1);
+    const m: Obj = { legend: { y: 0.3 } };
+    defaults([scatter(0), scatter(1)], m);
+    expect(m.legend).toEqual({ x: 1.02, y: 0.3 });
+  });
+  it('rewrites old-style x beyond 3 (Plotly gives {x:1.02, xanchor:left, y:1})', () => {
+    const l: Obj = { legend: { x: 5 } };
+    defaults([scatter(0), scatter(1)], l);
+    expect(l.legend).toEqual({ x: 1.02, xanchor: 'left', y: 1 });
+    const m: Obj = { legend: { y: -9, x: 0.2 } };
+    defaults([scatter(0), scatter(1)], m);
+    expect(m.legend).toEqual({ x: 0.2, y: -0.02, yanchor: 'top' });
+  });
+  it('leaves a legend with both or neither coordinate alone', () => {
+    const l: Obj = { legend: { x: 0.1, y: 0.2 } };
+    defaults([scatter(0), scatter(1)], l);
+    expect(l.legend).toEqual({ x: 0.1, y: 0.2 });
+    const n: Obj = { legend: { bgcolor: 'red' } };
+    defaults([scatter(0), scatter(1)], n);
+    expect(n.legend).toEqual({ bgcolor: 'red' });
   });
 });

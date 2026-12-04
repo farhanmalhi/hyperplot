@@ -3,6 +3,7 @@
  * (layout_attributes, cartesian axis defaults, scatter/scattergl defaults).
  */
 import type { RGBA, TraceStyle } from '../engine/protocol';
+import { layerRank } from '../engine/order';
 import { parseColor } from '../util/color';
 import { toLog, toLogClipped, type TickAxis } from './ticks';
 import type { ThemeTokens } from './theme';
@@ -129,8 +130,9 @@ export interface FullTrace {
   mode: string;
   opacity: number;
   hoverinfo: string;
-  xaxis: 'x';
-  yaxis: 'y';
+  /** axis ids ('x', 'x2'): cleaned by subplots.ts traceAxisId */
+  xaxis: string;
+  yaxis: string;
   marker: { color: string; size: number; opacity: number; symbol: 'circle' };
   line: { color: string; width: number; dash: 'solid'; shape: 'linear' };
   _rgba: { marker: RGBA; line: RGBA };
@@ -182,7 +184,14 @@ export function heatmapShape(z: unknown): { rows: number; cols: number } {
  * plots.supplyTraceDefaults. `colorIndex` counts only earlier traces whose
  * input isn't `visible: false` (plots.supplyDataDefaults colorCnt).
  */
-export function supplyTraceDefaults(input: Obj, index: number, layout: FullLayout, dataLength: number, colorIndex = index): FullTrace {
+export function supplyTraceDefaults(
+  input: Obj,
+  index: number,
+  layout: Pick<FullLayout, 'colorway'>,
+  dataLength: number,
+  colorIndex = index,
+  axes: { xaxis: string; yaxis: string } = { xaxis: 'x', yaxis: 'y' },
+): FullTrace {
   if (input.type === 'heatmap') {
     const { rows, cols } = heatmapShape(input.z);
     const dflt = layout.colorway[colorIndex % layout.colorway.length];
@@ -199,8 +208,8 @@ export function supplyTraceDefaults(input: Obj, index: number, layout: FullLayou
       opacity: pick(input.opacity, 1, num),
       // plots.supplyTraceDefaults: hoverinfo isn't coerced on hovertemplate traces
       hoverinfo: input.hovertemplate ? 'all' : pick(input.hoverinfo, dataLength === 1 ? 'x+y+z+text' : 'all', str),
-      xaxis: 'x',
-      yaxis: 'y',
+      xaxis: axes.xaxis,
+      yaxis: axes.yaxis,
       marker: { color: dflt, size: 6, opacity: 1, symbol: 'circle' },
       line: { color: dflt, width: 0, dash: 'solid', shape: 'linear' },
       _rgba: { marker: rgba, line: rgba },
@@ -234,8 +243,8 @@ export function supplyTraceDefaults(input: Obj, index: number, layout: FullLayou
     // plots.supplyTraceDefaults: single-trace figures hide the name; hoverinfo
     // isn't coerced on hovertemplate traces
     hoverinfo: input.hovertemplate ? 'all' : pick(input.hoverinfo, dataLength === 1 ? 'x+y+z+text' : 'all', str),
-    xaxis: 'x',
-    yaxis: 'y',
+    xaxis: axes.xaxis,
+    yaxis: axes.yaxis,
     marker: {
       color: markerColor,
       size: pick(m.size, 6, nonNeg),
@@ -279,6 +288,9 @@ export function traceStyle(t: FullTrace, cs: FullColorscale | null = null): Trac
       marker: { size: 0, color: t._rgba.marker, opacity: 1, scale: null },
       line: { width: 0, color: t._rgba.line },
       opacity: t.opacity,
+      xaxis: t.xaxis,
+      yaxis: t.yaxis,
+      rank: layerRank(t.type),
       heatmap: cs ? { scale: { lut: colorscaleLUT(cs.scale, 256, 'heatmap'), min: cs.min, max: cs.max }, smooth: t.zsmooth !== false } : null,
     };
   }
@@ -294,6 +306,9 @@ export function traceStyle(t: FullTrace, cs: FullColorscale | null = null): Trac
     line: { width: t.line.width, color: t._rgba.line },
     opacity: t.opacity,
     heatmap: null,
+    xaxis: t.xaxis,
+    yaxis: t.yaxis,
+    rank: layerRank(t.type),
   };
 }
 
@@ -485,7 +500,7 @@ function attachCategoryConverters(ax: FullAxis) {
 
 /** Recompute pixel transforms after range or size changes (setScale). */
 export function setScale(ax: FullAxis, size: FullLayout['_size']) {
-  if (ax._id === 'x') {
+  if (ax._id.charAt(0) === 'x') {
     ax._offset = size.l + ax.domain[0] * size.w;
     ax._length = size.w * (ax.domain[1] - ax.domain[0]);
     ax._m = ax._length / (ax.range[1] - ax.range[0]);

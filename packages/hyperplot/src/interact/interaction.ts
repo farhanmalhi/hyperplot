@@ -71,9 +71,11 @@ export class Interaction {
   /** Pointer position relative to the plot area, CSS px. */
   private local(e: PointerEvent | WheelEvent) {
     const r = this.chart.overlay.svgContainer.getBoundingClientRect();
-    const s = this.fl._size;
+    // relative to the plot area of the (first) subplot whose axes these gestures drive
+    const xa = this.fl.xaxis;
+    const ya = this.fl.yaxis;
     // Plotly reads MouseEvent coordinates, which browsers report in whole pixels
-    return { x: Math.floor(e.clientX) - r.left - s.l, y: Math.floor(e.clientY) - r.top - s.t };
+    return { x: Math.floor(e.clientX) - r.left - xa._offset, y: Math.floor(e.clientY) - r.top - ya._offset };
   }
 
   private down(e: PointerEvent) {
@@ -153,10 +155,10 @@ export class Interaction {
   // ------------------------------------------------------------- zoom/pan
 
   private zoomMove(x: number, y: number) {
-    const s = this.fl._size;
     const st = this.start!;
     const xa = this.fl.xaxis;
     const ya = this.fl.yaxis;
+    const s = { w: xa._length, h: ya._length };
     const x1 = Math.max(0, Math.min(s.w, x));
     const y1 = Math.max(0, Math.min(s.h, y));
     const adx = Math.abs(x1 - st.x);
@@ -182,10 +184,10 @@ export class Interaction {
       y1: axes === 'x' ? s.h : Math.max(st.y, y1),
     };
     this.chart.overlay.zoombox(this.fl, {
-      x0: s.l + this.box.x0,
-      x1: s.l + this.box.x1,
-      y0: s.t + this.box.y0,
-      y1: s.t + this.box.y1,
+      x0: xa._offset + this.box.x0,
+      x1: xa._offset + this.box.x1,
+      y0: ya._offset + this.box.y0,
+      y1: ya._offset + this.box.y1,
     });
   }
 
@@ -238,9 +240,9 @@ export class Interaction {
 
   private pan(base: { xr: [number, number]; yr: [number, number] }, dx: number, dy: number, phase: 'relayouting' | 'relayout') {
     this.mode = 'pan';
-    const s = this.fl._size;
     const xa = this.fl.xaxis;
     const ya = this.fl.yaxis;
+    const s = { w: xa._length, h: ya._length };
     const xs = (base.xr[1] - base.xr[0]) / s.w;
     const ys = (base.yr[1] - base.yr[0]) / s.h;
     const xr: [number, number] | null = xa.fixedrange ? null : [base.xr[0] - dx * xs, base.xr[1] - dx * xs];
@@ -260,11 +262,11 @@ export class Interaction {
     if (!(sz === true || (typeof sz === 'string' && sz.includes('cartesian')))) return;
     e.preventDefault();
     const p = this.local(e);
-    const s = this.fl._size;
     const delta = e.deltaMode === 1 ? e.deltaY * 20 : e.deltaY;
     const zoom = Math.exp(-Math.min(Math.max(-delta, -20), 20) / 200);
     const xa = this.fl.xaxis;
     const ya = this.fl.yaxis;
+    const s = { w: xa._length, h: ya._length };
     const zoomAxis = (r: [number, number], frac: number): [number, number] => {
       const v0 = r[0] + (r[1] - r[0]) * frac;
       return [v0 + (r[0] - v0) * zoom, v0 + (r[1] - v0) * zoom];
@@ -282,7 +284,8 @@ export class Interaction {
   // ------------------------------------------------------------- hover
 
   private queueHover(e: PointerEvent) {
-    if (this.fl.hovermode === false) return;
+    // hover across several subplots lands with the hover step; until then only one subplot hovers
+    if (this.fl.hovermode === false || this.chart.multi) return;
     const p = this.local(e);
     this.hoverPending = { px: p.x, py: p.y, evt: e };
     if (this.hoverRaf) return;
@@ -347,7 +350,7 @@ export class Interaction {
 
   private click(evt: PointerEvent) {
     const p = this.local(evt);
-    if (this.fl.hovermode === false) return;
+    if (this.fl.hovermode === false || this.chart.multi) return;
     // fx/click.js: re-run hover at the click position, then emit with its coordinates
     void this.chart.host.hover(p.x, p.y, this.fl.hoverdistance).then((hit) => {
       if (this.chart.destroyed) return;

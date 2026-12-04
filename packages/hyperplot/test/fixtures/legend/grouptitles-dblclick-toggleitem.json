@@ -1,0 +1,731 @@
+{
+ "name": "grouptitles-dblclick-toggleitem",
+ "note": "groupclick 'togglegroup' but groupdoubleclick 'toggleitem': a title click toggles its group, a title double click does nothing",
+ "data": [
+  {
+   "type": "scatter",
+   "mode": "lines+markers",
+   "x": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "y": [
+    5,
+    8,
+    2,
+    5
+   ],
+   "name": "d1",
+   "legendgroup": "d",
+   "legendgrouptitle": {
+    "text": "Group D"
+   }
+  },
+  {
+   "type": "scatter",
+   "mode": "lines+markers",
+   "x": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "y": [
+    5,
+    8,
+    2,
+    5
+   ],
+   "name": "d2",
+   "legendgroup": "d"
+  },
+  {
+   "type": "scatter",
+   "mode": "lines+markers",
+   "x": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "y": [
+    5,
+    8,
+    2,
+    5
+   ],
+   "name": "e1"
+  }
+ ],
+ "layout": {
+  "width": 700,
+  "height": 450,
+  "legend": {
+   "groupdoubleclick": "toggleitem"
+  }
+ },
+ "widths": [
+  [
+   "Group D",
+   "font-family: \"Open Sans\", verdana, arial, sans-serif; font-size: 13px; fill: rgb(68, 68, 68); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;",
+   54.4375
+  ],
+  [
+   "d1",
+   "font-family: \"Open Sans\", verdana, arial, sans-serif; font-size: 12px; fill: rgb(68, 68, 68); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;",
+   15.109375
+  ],
+  [
+   "d2",
+   "font-family: \"Open Sans\", verdana, arial, sans-serif; font-size: 12px; fill: rgb(68, 68, 68); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;",
+   15.109375
+  ],
+  [
+   "e1",
+   "font-family: \"Open Sans\", verdana, arial, sans-serif; font-size: 12px; fill: rgb(68, 68, 68); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;",
+   14.78125
+  ]
+ ],
+ "plotly": {
+  "showlegend": true,
+  "legends": [
+   "legend"
+  ],
+  "size": {
+   "l": 80,
+   "r": 93,
+   "t": 100,
+   "b": 80,
+   "p": 0,
+   "w": 527,
+   "h": 270
+  },
+  "full": {
+   "legend": {
+    "_id": "legend",
+    "visible": true,
+    "bgcolor": "#fff",
+    "bordercolor": "#444",
+    "borderwidth": 0,
+    "font": {
+     "family": "\"Open Sans\", verdana, arial, sans-serif",
+     "size": 12,
+     "color": "#444",
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "grouptitlefont": {
+     "family": "\"Open Sans\", verdana, arial, sans-serif",
+     "size": 13,
+     "color": "#444",
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "orientation": "v",
+    "xref": "paper",
+    "yref": "paper",
+    "x": 1.02,
+    "y": 1,
+    "xanchor": "left",
+    "yanchor": "auto",
+    "traceorder": "grouped",
+    "tracegroupgap": 10,
+    "entrywidthmode": "pixels",
+    "indentation": 0,
+    "itemsizing": "trace",
+    "itemwidth": 30,
+    "itemheight": 6,
+    "itemclick": "toggle",
+    "itemdoubleclick": "toggleothers",
+    "groupclick": "togglegroup",
+    "groupdoubleclick": "toggleitem",
+    "valign": "middle",
+    "title": {
+     "text": ""
+    },
+    "_width": 70,
+    "_height": 97,
+    "_effHeight": 97,
+    "_maxHeight": 270,
+    "_titleWidth": 0,
+    "_titleHeight": 0
+   }
+  },
+  "fullData": [
+   {
+    "index": 0,
+    "name": "d1",
+    "visible": true,
+    "showlegend": true,
+    "legend": "legend",
+    "legendgroup": "d",
+    "legendgrouptitle": {
+     "text": "Group D",
+     "font": {
+      "family": "\"Open Sans\", verdana, arial, sans-serif",
+      "size": 13,
+      "color": "#444",
+      "weight": "normal",
+      "style": "normal",
+      "variant": "normal",
+      "lineposition": "none",
+      "textcase": "normal",
+      "shadow": "none"
+     }
+    },
+    "legendrank": 1000
+   },
+   {
+    "index": 1,
+    "name": "d2",
+    "visible": true,
+    "showlegend": true,
+    "legend": "legend",
+    "legendgroup": "d",
+    "legendgrouptitle": {
+     "text": "",
+     "font": {
+      "family": "\"Open Sans\", verdana, arial, sans-serif",
+      "size": 13,
+      "color": "#444",
+      "weight": "normal",
+      "style": "normal",
+      "variant": "normal",
+      "lineposition": "none",
+      "textcase": "normal",
+      "shadow": "none"
+     }
+    },
+    "legendrank": 1000
+   },
+   {
+    "index": 2,
+    "name": "e1",
+    "visible": true,
+    "showlegend": true,
+    "legend": "legend",
+    "legendgroup": "",
+    "legendgrouptitle": {
+     "text": "",
+     "font": {
+      "family": "\"Open Sans\", verdana, arial, sans-serif",
+      "size": 13,
+      "color": "#444",
+      "weight": "normal",
+      "style": "normal",
+      "variant": "normal",
+      "lineposition": "none",
+      "textcase": "normal",
+      "shadow": "none"
+     }
+    },
+    "legendrank": 1000
+   }
+  ],
+  "dom": {
+   "order": [
+    "legend"
+   ],
+   "legends": {
+    "legend": {
+     "attrs": {
+      "pointerEvents": "all"
+     },
+     "transform": "translate(617.54,100)",
+     "bg": {
+      "cls": "bg",
+      "x": 0,
+      "y": 0,
+      "width": 70,
+      "height": 97
+     },
+     "bgStyle": "stroke: rgb(68, 68, 68); stroke-opacity: 1; fill: rgb(255, 255, 255); fill-opacity: 1; stroke-width: 0px;",
+     "clip": {
+      "cls": null,
+      "x": 0,
+      "y": 0,
+      "width": 70,
+      "height": 97
+     },
+     "scrollbox": "",
+     "scrollbar": {
+      "cls": "scrollbar",
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0
+     },
+     "title": null,
+     "titleToggle": null,
+     "groups": [
+      {
+       "transform": "",
+       "items": [
+        {
+         "transform": "translate(0,14.950000000000001)",
+         "opacity": "1",
+         "text": {
+          "cls": "legendtext",
+          "x": "5",
+          "y": "5.07",
+          "text": "Group D",
+          "style": "font-family: \"Open Sans\", verdana, arial, sans-serif; font-size: 13px; fill: rgb(68, 68, 68); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;"
+         },
+         "layers": {
+          "transform": null,
+          "opacity": "",
+          "paths": []
+         },
+         "toggle": {
+          "cls": "legendtoggle",
+          "x": 0,
+          "y": -9.950000000000001,
+          "width": 64.4375,
+          "height": 19.900000000000002
+         }
+        },
+        {
+         "transform": "translate(0,34.400000000000006)",
+         "opacity": "1",
+         "text": {
+          "cls": "legendtext",
+          "x": "40",
+          "y": "4.680000000000001",
+          "text": "d1",
+          "style": "font-family: \"Open Sans\", verdana, arial, sans-serif; font-size: 12px; fill: rgb(68, 68, 68); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;"
+         },
+         "layers": {
+          "transform": null,
+          "opacity": "1",
+          "paths": [
+           "js-line",
+           "scatterpts"
+          ]
+         },
+         "toggle": {
+          "cls": "legendtoggle",
+          "x": 0,
+          "y": -9.5,
+          "width": 64.4375,
+          "height": 19
+         }
+        },
+        {
+         "transform": "translate(0,53.400000000000006)",
+         "opacity": "1",
+         "text": {
+          "cls": "legendtext",
+          "x": "40",
+          "y": "4.680000000000001",
+          "text": "d2",
+          "style": "font-family: \"Open Sans\", verdana, arial, sans-serif; font-size: 12px; fill: rgb(68, 68, 68); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;"
+         },
+         "layers": {
+          "transform": null,
+          "opacity": "1",
+          "paths": [
+           "js-line",
+           "scatterpts"
+          ]
+         },
+         "toggle": {
+          "cls": "legendtoggle",
+          "x": 0,
+          "y": -9.5,
+          "width": 64.4375,
+          "height": 19
+         }
+        }
+       ]
+      },
+      {
+       "transform": "translate(0,10)",
+       "items": [
+        {
+         "transform": "translate(0,72.4)",
+         "opacity": "1",
+         "text": {
+          "cls": "legendtext",
+          "x": "40",
+          "y": "4.680000000000001",
+          "text": "e1",
+          "style": "font-family: \"Open Sans\", verdana, arial, sans-serif; font-size: 12px; fill: rgb(68, 68, 68); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;"
+         },
+         "layers": {
+          "transform": null,
+          "opacity": "1",
+          "paths": [
+           "js-line",
+           "scatterpts"
+          ]
+         },
+         "toggle": {
+          "cls": "legendtoggle",
+          "x": 0,
+          "y": -9.5,
+          "width": 64.4375,
+          "height": 19
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ "clicks": [
+  {
+   "action": {
+    "legend": "legend",
+    "item": 0,
+    "kind": "click"
+   },
+   "visible": [
+    "legendonly",
+    "legendonly",
+    "unset"
+   ],
+   "events": [
+    {
+     "name": "plotly_legendclick",
+     "keys": [
+      "config",
+      "curveNumber",
+      "data",
+      "event",
+      "expandedIndex",
+      "frames",
+      "fullData",
+      "fullLayout",
+      "layout",
+      "node"
+     ],
+     "curveNumber": "undefined",
+     "expandedIndex": "undefined",
+     "legend": "legend"
+    },
+    {
+     "name": "plotly_restyle",
+     "args": [
+      {
+       "visible": [
+        "legendonly",
+        "legendonly"
+       ]
+      },
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "order": [
+    "legend"
+   ],
+   "after": {
+    "legend": {
+     "transform": "translate(617.54,100)",
+     "scrollbox": "",
+     "scrollbar": {
+      "y": 0,
+      "height": 0
+     },
+     "clipY": 0,
+     "title": null,
+     "items": [
+      "0.5",
+      "0.5",
+      "0.5",
+      "1"
+     ]
+    }
+   }
+  },
+  {
+   "action": {
+    "legend": "legend",
+    "item": 0,
+    "kind": "click"
+   },
+   "visible": [
+    true,
+    true,
+    "unset"
+   ],
+   "events": [
+    {
+     "name": "plotly_legendclick",
+     "keys": [
+      "config",
+      "curveNumber",
+      "data",
+      "event",
+      "expandedIndex",
+      "frames",
+      "fullData",
+      "fullLayout",
+      "layout",
+      "node"
+     ],
+     "curveNumber": "undefined",
+     "expandedIndex": "undefined",
+     "legend": "legend"
+    },
+    {
+     "name": "plotly_restyle",
+     "args": [
+      {
+       "visible": [
+        true,
+        true
+       ]
+      },
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   ],
+   "order": [
+    "legend"
+   ],
+   "after": {
+    "legend": {
+     "transform": "translate(617.54,100)",
+     "scrollbox": "",
+     "scrollbar": {
+      "y": 0,
+      "height": 0
+     },
+     "clipY": 0,
+     "title": null,
+     "items": [
+      "1",
+      "1",
+      "1",
+      "1"
+     ]
+    }
+   }
+  },
+  {
+   "action": {
+    "legend": "legend",
+    "item": 0,
+    "kind": "dblclick"
+   },
+   "visible": [
+    true,
+    true,
+    "unset"
+   ],
+   "events": [
+    {
+     "name": "plotly_legendclick",
+     "keys": [
+      "config",
+      "curveNumber",
+      "data",
+      "event",
+      "expandedIndex",
+      "frames",
+      "fullData",
+      "fullLayout",
+      "layout",
+      "node"
+     ],
+     "curveNumber": "undefined",
+     "expandedIndex": "undefined",
+     "legend": "legend"
+    },
+    {
+     "name": "plotly_legendclick",
+     "keys": [
+      "config",
+      "curveNumber",
+      "data",
+      "event",
+      "expandedIndex",
+      "frames",
+      "fullData",
+      "fullLayout",
+      "layout",
+      "node"
+     ],
+     "curveNumber": "undefined",
+     "expandedIndex": "undefined",
+     "legend": "legend"
+    },
+    {
+     "name": "plotly_legenddoubleclick",
+     "keys": [
+      "config",
+      "curveNumber",
+      "data",
+      "event",
+      "expandedIndex",
+      "frames",
+      "fullData",
+      "fullLayout",
+      "layout",
+      "node"
+     ],
+     "curveNumber": "undefined",
+     "expandedIndex": "undefined",
+     "legend": "legend"
+    },
+    {
+     "name": "plotly_restyle",
+     "args": [
+      {},
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    }
+   ],
+   "order": [
+    "legend"
+   ],
+   "after": {
+    "legend": {
+     "transform": "translate(617.54,100)",
+     "scrollbox": "",
+     "scrollbar": {
+      "y": 0,
+      "height": 0
+     },
+     "clipY": 0,
+     "title": null,
+     "items": [
+      "1",
+      "1",
+      "1",
+      "1"
+     ]
+    }
+   }
+  },
+  {
+   "action": {
+    "legend": "legend",
+    "item": 1,
+    "kind": "dblclick"
+   },
+   "visible": [
+    true,
+    "legendonly",
+    "legendonly"
+   ],
+   "events": [
+    {
+     "name": "plotly_legendclick",
+     "keys": [
+      "config",
+      "curveNumber",
+      "data",
+      "event",
+      "expandedIndex",
+      "frames",
+      "fullData",
+      "fullLayout",
+      "layout",
+      "node"
+     ],
+     "curveNumber": 0,
+     "expandedIndex": 0,
+     "legend": "legend"
+    },
+    {
+     "name": "plotly_legendclick",
+     "keys": [
+      "config",
+      "curveNumber",
+      "data",
+      "event",
+      "expandedIndex",
+      "frames",
+      "fullData",
+      "fullLayout",
+      "layout",
+      "node"
+     ],
+     "curveNumber": 0,
+     "expandedIndex": 0,
+     "legend": "legend"
+    },
+    {
+     "name": "plotly_legenddoubleclick",
+     "keys": [
+      "config",
+      "curveNumber",
+      "data",
+      "event",
+      "expandedIndex",
+      "frames",
+      "fullData",
+      "fullLayout",
+      "layout",
+      "node"
+     ],
+     "curveNumber": 0,
+     "expandedIndex": 0,
+     "legend": "legend"
+    },
+    {
+     "name": "plotly_restyle",
+     "args": [
+      {
+       "visible": [
+        true,
+        "legendonly",
+        "legendonly"
+       ]
+      },
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    }
+   ],
+   "order": [
+    "legend"
+   ],
+   "after": {
+    "legend": {
+     "transform": "translate(617.54,100)",
+     "scrollbox": "",
+     "scrollbar": {
+      "y": 0,
+      "height": 0
+     },
+     "clipY": 0,
+     "title": null,
+     "items": [
+      "1",
+      "1",
+      "0.5",
+      "0.5"
+     ]
+    }
+   }
+  }
+ ]
+}

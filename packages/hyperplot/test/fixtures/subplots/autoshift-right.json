@@ -1,0 +1,936 @@
+{
+ "name": "autoshift-right",
+ "description": "free y axes with autoshift / shift on the right (shift depends on measured axis depth)",
+ "plotlyVersion": "4.3.1",
+ "timezone": "Europe/Berlin",
+ "measured": {
+  "width": 700,
+  "height": 450
+ },
+ "input": {
+  "data": [
+   {
+    "x": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "y": [
+     1,
+     2,
+     3,
+     2,
+     1
+    ]
+   },
+   {
+    "x": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "y": [
+     10,
+     30,
+     20,
+     40,
+     50
+    ],
+    "yaxis": "y2"
+   },
+   {
+    "x": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "y": [
+     400,
+     300,
+     200,
+     300,
+     100
+    ],
+    "yaxis": "y3"
+   },
+   {
+    "x": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "y": [
+     7000,
+     7500,
+     8000,
+     7200,
+     7900
+    ],
+    "yaxis": "y4"
+   }
+  ],
+  "layout": {
+   "showlegend": false,
+   "xaxis": {
+    "domain": [
+     0,
+     0.7
+    ]
+   },
+   "yaxis2": {
+    "overlaying": "y",
+    "side": "right",
+    "anchor": "x"
+   },
+   "yaxis3": {
+    "overlaying": "y",
+    "side": "right",
+    "anchor": "free",
+    "autoshift": true,
+    "showline": true
+   },
+   "yaxis4": {
+    "overlaying": "y",
+    "side": "right",
+    "anchor": "free",
+    "autoshift": true,
+    "shift": 10,
+    "showline": true,
+    "ticks": "inside"
+   }
+  },
+  "config": {}
+ },
+ "plotly": {
+  "width": 700,
+  "height": 450,
+  "_size": {
+   "l": 80,
+   "r": 80,
+   "t": 100,
+   "b": 80,
+   "p": 0,
+   "w": 540,
+   "h": 270
+  },
+  "margin": {
+   "l": 80,
+   "r": 80,
+   "t": 100,
+   "b": 80,
+   "pad": 0,
+   "autoexpand": true
+  },
+  "_subplots": {
+   "cartesian": [
+    "xy",
+    "xy2",
+    "xy3",
+    "xy4"
+   ],
+   "xaxis": [
+    "x"
+   ],
+   "yaxis": [
+    "y",
+    "y2",
+    "y3",
+    "y4"
+   ]
+  },
+  "_plots": {
+   "xy": {
+    "xaxis": "x",
+    "yaxis": "y",
+    "mainplot": null,
+    "_hasClipOnAxisFalse": false,
+    "overlays": [
+     "xy2",
+     "xy3",
+     "xy4"
+    ],
+    "xlines": "M0,0",
+    "ylines": "M0,0",
+    "xlinesWidth": "",
+    "ylinesWidth": "",
+    "clip": {
+     "width": 378,
+     "height": 270
+    },
+    "translate": "translate(80,100)"
+   },
+   "xy2": {
+    "xaxis": "x",
+    "yaxis": "y2",
+    "mainplot": "xy",
+    "_hasClipOnAxisFalse": false,
+    "overlays": [],
+    "xlines": "M0,0",
+    "ylines": "M0,0",
+    "xlinesWidth": "",
+    "ylinesWidth": "",
+    "clip": {
+     "width": 378,
+     "height": 270
+    },
+    "translate": "translate(80,100)"
+   },
+   "xy3": {
+    "xaxis": "x",
+    "yaxis": "y3",
+    "mainplot": "xy",
+    "_hasClipOnAxisFalse": false,
+    "overlays": [],
+    "xlines": "M0,0",
+    "ylines": "M478.265625,100v270",
+    "xlinesWidth": "",
+    "ylinesWidth": "1px",
+    "clip": {
+     "width": 378,
+     "height": 270
+    },
+    "translate": "translate(80,100)"
+   },
+   "xy4": {
+    "xaxis": "x",
+    "yaxis": "y4",
+    "mainplot": "xy",
+    "_hasClipOnAxisFalse": false,
+    "overlays": [],
+    "xlines": "M0,0",
+    "ylines": "M520.056640625,100v270",
+    "xlinesWidth": "",
+    "ylinesWidth": "1px",
+    "clip": {
+     "width": 378,
+     "height": 270
+    },
+    "translate": "translate(80,100)"
+   }
+  },
+  "axes": {
+   "xaxis": {
+    "_id": "x",
+    "_name": "xaxis",
+    "_attr": "xaxis",
+    "type": "linear",
+    "visible": true,
+    "domain": [
+     0,
+     0.7
+    ],
+    "domainpad": {
+     "left": 0,
+     "right": 0
+    },
+    "_offset": 80,
+    "_length": 378,
+    "_m": 83.175,
+    "_b": 22.65,
+    "_padStart": 0,
+    "_padEnd": 0,
+    "range": [
+     -0.2723174030658251,
+     4.272317403065825
+    ],
+    "autorange": true,
+    "rangemode": "normal",
+    "side": "bottom",
+    "anchor": "y",
+    "automargin": false,
+    "layer": "above traces",
+    "showline": false,
+    "tickmode": "auto",
+    "ticks": "",
+    "showgrid": true,
+    "gridwidth": 1,
+    "zeroline": true,
+    "zerolinewidth": 1,
+    "_lw": 1,
+    "constrain": "range",
+    "constraintoward": "center",
+    "fixedrange": false,
+    "_categories": [],
+    "_mainLinePosition": 370.5,
+    "_mainMirrorPosition": null,
+    "_linepositions": {},
+    "_mainSubplot": "xy",
+    "_counterAxes": [
+     "y",
+     "y2",
+     "y3",
+     "y4"
+    ],
+    "_subplotsWith": [
+     "xy",
+     "xy2",
+     "xy3",
+     "xy4"
+    ],
+    "_traceIndices": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "_shift": 0,
+    "_depth": null,
+    "_shiftPusher": false,
+    "_vals": [
+     {
+      "x": 0,
+      "text": "0"
+     },
+     {
+      "x": 1,
+      "text": "1"
+     },
+     {
+      "x": 2,
+      "text": "2"
+     },
+     {
+      "x": 3,
+      "text": "3"
+     },
+     {
+      "x": 4,
+      "text": "4"
+     }
+    ],
+    "rangeL": [
+     -0.2723174030658251,
+     4.272317403065825
+    ],
+    "_mainAxis": "x",
+    "_anchorAxis": "y",
+    "_matchGroup": null,
+    "_constraintGroup": null
+   },
+   "yaxis": {
+    "_id": "y",
+    "_name": "yaxis",
+    "_attr": "yaxis",
+    "type": "linear",
+    "visible": true,
+    "domain": [
+     0,
+     1
+    ],
+    "domainpad": {
+     "top": 0,
+     "bottom": 0
+    },
+    "_offset": 100,
+    "_length": 270,
+    "_m": -117.74999999999999,
+    "_b": 370.5,
+    "_padStart": 0,
+    "_padEnd": 0,
+    "range": [
+     0.8535031847133758,
+     3.1464968152866244
+    ],
+    "autorange": true,
+    "rangemode": "normal",
+    "side": "left",
+    "anchor": "x",
+    "automargin": false,
+    "layer": "above traces",
+    "showline": false,
+    "tickmode": "auto",
+    "ticks": "",
+    "showgrid": true,
+    "gridwidth": 1,
+    "zeroline": true,
+    "zerolinewidth": 1,
+    "_lw": 1,
+    "constrain": "range",
+    "constraintoward": "middle",
+    "fixedrange": false,
+    "_categories": [],
+    "_mainLinePosition": 79.5,
+    "_mainMirrorPosition": null,
+    "_linepositions": {},
+    "_mainSubplot": "xy",
+    "_counterAxes": [
+     "x"
+    ],
+    "_subplotsWith": [
+     "xy"
+    ],
+    "_traceIndices": [
+     0
+    ],
+    "_shift": 0,
+    "_fullDepth": 20.625,
+    "_depth": null,
+    "_shiftPusher": true,
+    "_vals": [
+     {
+      "x": 1,
+      "text": "1"
+     },
+     {
+      "x": 1.5,
+      "text": "1.5"
+     },
+     {
+      "x": 2,
+      "text": "2"
+     },
+     {
+      "x": 2.5,
+      "text": "2.5"
+     },
+     {
+      "x": 3,
+      "text": "3"
+     }
+    ],
+    "rangeL": [
+     0.8535031847133758,
+     3.1464968152866244
+    ],
+    "_mainAxis": "y",
+    "_anchorAxis": "x",
+    "_matchGroup": null,
+    "_constraintGroup": null
+   },
+   "yaxis2": {
+    "_id": "y2",
+    "_name": "yaxis2",
+    "_attr": "yaxis2",
+    "type": "linear",
+    "visible": true,
+    "domain": [
+     0,
+     1
+    ],
+    "domainpad": {
+     "top": 0,
+     "bottom": 0
+    },
+    "_offset": 100,
+    "_length": 270,
+    "_m": -5.8875,
+    "_b": 311.625,
+    "_padStart": 0,
+    "_padEnd": 0,
+    "range": [
+     7.070063694267516,
+     52.92993630573248
+    ],
+    "autorange": true,
+    "rangemode": "normal",
+    "side": "right",
+    "anchor": "x",
+    "overlaying": "y",
+    "automargin": false,
+    "layer": "above traces",
+    "showline": false,
+    "tickmode": "sync",
+    "ticks": "",
+    "showgrid": true,
+    "gridwidth": 1,
+    "zeroline": true,
+    "zerolinewidth": 1,
+    "_lw": 1,
+    "constrain": "range",
+    "constraintoward": "middle",
+    "fixedrange": false,
+    "_categories": [],
+    "_mainLinePosition": 458.5,
+    "_mainMirrorPosition": null,
+    "_linepositions": {},
+    "_mainSubplot": "xy2",
+    "_counterAxes": [
+     "x"
+    ],
+    "_subplotsWith": [
+     "xy2"
+    ],
+    "_traceIndices": [
+     1
+    ],
+    "_shift": 0,
+    "_fullDepth": 16.265625,
+    "_depth": null,
+    "_shiftPusher": true,
+    "_vals": [
+     {
+      "x": 10,
+      "text": "10"
+     },
+     {
+      "x": 19.999150743099786,
+      "text": "20"
+     },
+     {
+      "x": 30,
+      "text": "30"
+     },
+     {
+      "x": 39.99915074309979,
+      "text": "40"
+     },
+     {
+      "x": 50,
+      "text": "50"
+     }
+    ],
+    "rangeL": [
+     7.070063694267516,
+     52.92993630573248
+    ],
+    "_mainAxis": "y",
+    "_anchorAxis": "x",
+    "_matchGroup": null,
+    "_constraintGroup": null
+   },
+   "yaxis3": {
+    "_id": "y3",
+    "_name": "yaxis3",
+    "_attr": "yaxis3",
+    "type": "linear",
+    "visible": true,
+    "domain": [
+     0,
+     1
+    ],
+    "domainpad": {
+     "top": 0,
+     "bottom": 0
+    },
+    "_offset": 100,
+    "_length": 270,
+    "_m": -0.7849999999999999,
+    "_b": 331.25,
+    "_padStart": 0,
+    "_padEnd": 0,
+    "range": [
+     78.02547770700637,
+     421.97452229299364
+    ],
+    "autorange": true,
+    "rangemode": "normal",
+    "side": "right",
+    "anchor": "free",
+    "overlaying": "y",
+    "position": 0.7,
+    "shift": 3,
+    "autoshift": true,
+    "automargin": true,
+    "layer": "above traces",
+    "mirror": false,
+    "showline": true,
+    "tickmode": "sync",
+    "ticks": "",
+    "showgrid": true,
+    "gridwidth": 1,
+    "zeroline": true,
+    "zerolinewidth": 1,
+    "linewidth": 1,
+    "linecolor": "#444",
+    "_lw": 1,
+    "constrain": "range",
+    "constraintoward": "middle",
+    "fixedrange": false,
+    "_categories": [],
+    "_mainLinePosition": 458.5,
+    "_mainMirrorPosition": null,
+    "_linepositions": {},
+    "_mainSubplot": "xy3",
+    "_counterAxes": [
+     "x"
+    ],
+    "_subplotsWith": [
+     "xy3"
+    ],
+    "_traceIndices": [
+     2
+    ],
+    "_shift": 19.765625,
+    "_fullDepth": 26.291015625,
+    "_depth": 26.291015625,
+    "_shiftPusher": true,
+    "_vals": [
+     {
+      "x": 100.00000000000001,
+      "text": "100"
+     },
+     {
+      "x": 174.99363057324842,
+      "text": "175"
+     },
+     {
+      "x": 250.00000000000003,
+      "text": "250"
+     },
+     {
+      "x": 324.9936305732484,
+      "text": "325"
+     },
+     {
+      "x": 400.00000000000006,
+      "text": "400"
+     }
+    ],
+    "rangeL": [
+     78.02547770700637,
+     421.97452229299364
+    ],
+    "_mainAxis": "y",
+    "_anchorAxis": null,
+    "_matchGroup": null,
+    "_constraintGroup": null
+   },
+   "yaxis4": {
+    "_id": "y4",
+    "_name": "yaxis4",
+    "_attr": "yaxis4",
+    "type": "linear",
+    "visible": true,
+    "domain": [
+     0,
+     1
+    ],
+    "domainpad": {
+     "top": 0,
+     "bottom": 0
+    },
+    "_offset": 100,
+    "_length": 270,
+    "_m": -0.23550000000000004,
+    "_b": 1901.2500000000002,
+    "_padStart": 0,
+    "_padEnd": 0,
+    "range": [
+     6926.751592356688,
+     8073.248407643312
+    ],
+    "autorange": true,
+    "rangemode": "normal",
+    "side": "right",
+    "anchor": "free",
+    "overlaying": "y",
+    "position": 0.7,
+    "shift": 10,
+    "autoshift": true,
+    "automargin": true,
+    "layer": "above traces",
+    "mirror": false,
+    "showline": true,
+    "tickmode": "sync",
+    "ticks": "inside",
+    "ticklen": 5,
+    "tickwidth": 1,
+    "showgrid": true,
+    "gridwidth": 1,
+    "zeroline": true,
+    "zerolinewidth": 1,
+    "linewidth": 1,
+    "linecolor": "#444",
+    "_lw": 1,
+    "constrain": "range",
+    "constraintoward": "middle",
+    "fixedrange": false,
+    "_categories": [],
+    "_mainLinePosition": 458.5,
+    "_mainMirrorPosition": null,
+    "_linepositions": {},
+    "_mainSubplot": "xy4",
+    "_counterAxes": [
+     "x"
+    ],
+    "_subplotsWith": [
+     "xy4"
+    ],
+    "_traceIndices": [
+     3
+    ],
+    "_shift": 61.556640625,
+    "_fullDepth": 33.916015625,
+    "_depth": 33.916015625,
+    "_shiftPusher": true,
+    "_vals": [
+     {
+      "x": 7000,
+      "text": "7000"
+     },
+     {
+      "x": 7249.9787685774945,
+      "text": "7250"
+     },
+     {
+      "x": 7500,
+      "text": "7500"
+     },
+     {
+      "x": 7749.9787685774945,
+      "text": "7750"
+     },
+     {
+      "x": 7999.999999999999,
+      "text": "8000"
+     }
+    ],
+    "rangeL": [
+     6926.751592356688,
+     8073.248407643312
+    ],
+    "_mainAxis": "y",
+    "_anchorAxis": null,
+    "_matchGroup": null,
+    "_constraintGroup": null
+   }
+  },
+  "_axisMatchGroups": [],
+  "_axisConstraintGroups": [],
+  "grid": null,
+  "traces": [
+   {
+    "type": "scatter",
+    "visible": true,
+    "xaxis": "x",
+    "yaxis": "y",
+    "_extremes": {
+     "x": {
+      "min": [
+       {
+        "val": 0,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "max": [
+       {
+        "val": 4,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "opts": {
+       "padded": true,
+       "ppad": 3.75
+      }
+     },
+     "y": {
+      "min": [
+       {
+        "val": 1,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "max": [
+       {
+        "val": 3,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "opts": {
+       "padded": true,
+       "ppad": 3.75
+      }
+     }
+    }
+   },
+   {
+    "type": "scatter",
+    "visible": true,
+    "xaxis": "x",
+    "yaxis": "y2",
+    "_extremes": {
+     "x": {
+      "min": [
+       {
+        "val": 0,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "max": [
+       {
+        "val": 4,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "opts": {
+       "padded": true,
+       "ppad": 3.75
+      }
+     },
+     "y2": {
+      "min": [
+       {
+        "val": 10,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "max": [
+       {
+        "val": 50,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "opts": {
+       "padded": true,
+       "ppad": 3.75
+      }
+     }
+    }
+   },
+   {
+    "type": "scatter",
+    "visible": true,
+    "xaxis": "x",
+    "yaxis": "y3",
+    "_extremes": {
+     "x": {
+      "min": [
+       {
+        "val": 0,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "max": [
+       {
+        "val": 4,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "opts": {
+       "padded": true,
+       "ppad": 3.75
+      }
+     },
+     "y3": {
+      "min": [
+       {
+        "val": 100,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "max": [
+       {
+        "val": 400,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "opts": {
+       "padded": true,
+       "ppad": 3.75
+      }
+     }
+    }
+   },
+   {
+    "type": "scatter",
+    "visible": true,
+    "xaxis": "x",
+    "yaxis": "y4",
+    "_extremes": {
+     "x": {
+      "min": [
+       {
+        "val": 0,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "max": [
+       {
+        "val": 4,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "opts": {
+       "padded": true,
+       "ppad": 3.75
+      }
+     },
+     "y4": {
+      "min": [
+       {
+        "val": 7000,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "max": [
+       {
+        "val": 8000,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "opts": {
+       "padded": true,
+       "ppad": 3.75
+      }
+     }
+    }
+   }
+  ],
+  "layoutAfter": {
+   "xaxis": {
+    "type": "linear",
+    "autorange": true,
+    "range": [
+     -0.2723174030658251,
+     4.272317403065825
+    ]
+   },
+   "yaxis": {
+    "type": "linear",
+    "autorange": true,
+    "range": [
+     0.8535031847133758,
+     3.1464968152866244
+    ]
+   },
+   "yaxis2": {
+    "type": "linear",
+    "autorange": true,
+    "range": [
+     7.070063694267516,
+     52.92993630573248
+    ]
+   },
+   "yaxis3": {
+    "type": "linear",
+    "autorange": true,
+    "range": [
+     78.02547770700637,
+     421.97452229299364
+    ]
+   },
+   "yaxis4": {
+    "type": "linear",
+    "autorange": true,
+    "range": [
+     6926.751592356688,
+     8073.248407643312
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,641 @@
+{
+ "name": "matches-chain-missing-type",
+ "description": "a chain of matches through missing axes records the matching axis' INPUT type: xaxis5 (matched only by the missing xaxis3) is linear, not the date type xaxis3 would inherit from xaxis2",
+ "plotlyVersion": "4.3.1",
+ "timezone": "Europe/Berlin",
+ "measured": {
+  "width": 700,
+  "height": 450
+ },
+ "input": {
+  "data": [
+   {
+    "x": [
+     "2020-03-05",
+     "2021-06-01"
+    ],
+    "y": [
+     1,
+     2
+    ],
+    "xaxis": "x2"
+   },
+   {
+    "x": [
+     10,
+     20
+    ],
+    "y": [
+     1,
+     2
+    ]
+   }
+  ],
+  "layout": {
+   "showlegend": false,
+   "xaxis2": {
+    "matches": "x3"
+   },
+   "xaxis3": {
+    "matches": "x5"
+   }
+  },
+  "config": {}
+ },
+ "plotly": {
+  "width": 700,
+  "height": 450,
+  "_size": {
+   "l": 80,
+   "r": 80,
+   "t": 100,
+   "b": 80,
+   "p": 0,
+   "w": 540,
+   "h": 270
+  },
+  "margin": {
+   "l": 80,
+   "r": 80,
+   "t": 100,
+   "b": 80,
+   "pad": 0,
+   "autoexpand": true
+  },
+  "_subplots": {
+   "cartesian": [
+    "xy",
+    "x2y"
+   ],
+   "xaxis": [
+    "x",
+    "x2"
+   ],
+   "yaxis": [
+    "y"
+   ]
+  },
+  "_plots": {
+   "xy": {
+    "xaxis": "x",
+    "yaxis": "y",
+    "mainplot": null,
+    "_hasClipOnAxisFalse": false,
+    "overlays": [],
+    "xlines": "M0,0",
+    "ylines": "M0,0",
+    "xlinesWidth": "",
+    "ylinesWidth": "",
+    "clip": {
+     "width": 540,
+     "height": 270
+    },
+    "translate": "translate(80,100)"
+   },
+   "x2y": {
+    "xaxis": "x2",
+    "yaxis": "y",
+    "mainplot": null,
+    "_hasClipOnAxisFalse": false,
+    "overlays": [],
+    "xlines": "M0,0",
+    "ylines": "M0,0",
+    "xlinesWidth": "",
+    "ylinesWidth": "",
+    "clip": {
+     "width": 540,
+     "height": 270
+    },
+    "translate": "translate(80,100)"
+   }
+  },
+  "axes": {
+   "xaxis": {
+    "_id": "x",
+    "_name": "xaxis",
+    "_attr": "xaxis",
+    "type": "linear",
+    "visible": true,
+    "domain": [
+     0,
+     1
+    ],
+    "domainpad": {
+     "left": 0,
+     "right": 0
+    },
+    "_offset": 80,
+    "_length": 540,
+    "_m": 47.85,
+    "_b": -447.75,
+    "_padStart": 0,
+    "_padEnd": 0,
+    "range": [
+     9.357366771159874,
+     20.642633228840126
+    ],
+    "autorange": true,
+    "rangemode": "normal",
+    "side": "bottom",
+    "anchor": "y",
+    "overlaying": false,
+    "automargin": false,
+    "layer": "above traces",
+    "showline": false,
+    "tickmode": "auto",
+    "ticks": "",
+    "showgrid": true,
+    "gridwidth": 1,
+    "zeroline": true,
+    "zerolinewidth": 1,
+    "_lw": 1,
+    "constrain": "range",
+    "constraintoward": "center",
+    "fixedrange": false,
+    "_categories": [],
+    "_mainLinePosition": 370.5,
+    "_mainMirrorPosition": null,
+    "_linepositions": {},
+    "_mainSubplot": "xy",
+    "_counterAxes": [
+     "y"
+    ],
+    "_subplotsWith": [
+     "xy"
+    ],
+    "_traceIndices": [
+     1
+    ],
+    "_shift": 0,
+    "_depth": null,
+    "_shiftPusher": false,
+    "_vals": [
+     {
+      "x": 10,
+      "text": "10"
+     },
+     {
+      "x": 12,
+      "text": "12"
+     },
+     {
+      "x": 14,
+      "text": "14"
+     },
+     {
+      "x": 16,
+      "text": "16"
+     },
+     {
+      "x": 18,
+      "text": "18"
+     },
+     {
+      "x": 20,
+      "text": "20"
+     }
+    ],
+    "rangeL": [
+     9.357366771159874,
+     20.642633228840126
+    ],
+    "_mainAxis": "x",
+    "_anchorAxis": "y",
+    "_matchGroup": null,
+    "_constraintGroup": null
+   },
+   "xaxis2": {
+    "_id": "x2",
+    "_name": "xaxis2",
+    "_attr": "xaxis2",
+    "type": "date",
+    "visible": true,
+    "domain": [
+     0,
+     1
+    ],
+    "domainpad": {
+     "left": 0,
+     "right": 0
+    },
+    "_offset": 80,
+    "_length": 540,
+    "_m": 1.222559480011026e-8,
+    "_b": -19326.84602650954,
+    "_padStart": 0,
+    "_padEnd": 0,
+    "range": [
+     "2020-02-04 21:19:44.953",
+     "2021-06-30 02:40:15.047"
+    ],
+    "autorange": true,
+    "side": "bottom",
+    "anchor": "y",
+    "overlaying": false,
+    "automargin": false,
+    "layer": "above traces",
+    "showline": false,
+    "tickmode": "auto",
+    "ticks": "",
+    "showgrid": true,
+    "gridwidth": 1,
+    "zeroline": true,
+    "zerolinewidth": 1,
+    "_lw": 1,
+    "matches": "x3",
+    "constrain": "range",
+    "constraintoward": "center",
+    "fixedrange": false,
+    "_categories": [],
+    "_mainLinePosition": 370.5,
+    "_mainMirrorPosition": null,
+    "_linepositions": {},
+    "_mainSubplot": "x2y",
+    "_counterAxes": [
+     "y"
+    ],
+    "_subplotsWith": [
+     "x2y"
+    ],
+    "_traceIndices": [
+     0
+    ],
+    "_shift": 0,
+    "_depth": null,
+    "_shiftPusher": false,
+    "_vals": [
+     {
+      "x": 1585699200000,
+      "text": "Apr 2020"
+     },
+     {
+      "x": 1593561600000,
+      "text": "Jul 2020"
+     },
+     {
+      "x": 1601510400000,
+      "text": "Oct 2020"
+     },
+     {
+      "x": 1609459200000,
+      "text": "Jan 2021"
+     },
+     {
+      "x": 1617235200000,
+      "text": "Apr 2021"
+     }
+    ],
+    "rangeL": [
+     1580851184953,
+     1625020815047
+    ],
+    "_mainAxis": "x2",
+    "_anchorAxis": "y",
+    "_matchGroup": {
+     "x2": 1,
+     "x3": 1
+    },
+    "_constraintGroup": null
+   },
+   "yaxis": {
+    "_id": "y",
+    "_name": "yaxis",
+    "_attr": "yaxis",
+    "type": "linear",
+    "visible": true,
+    "domain": [
+     0,
+     1
+    ],
+    "domainpad": {
+     "top": 0,
+     "bottom": 0
+    },
+    "_offset": 100,
+    "_length": 270,
+    "_m": -235.50000000000006,
+    "_b": 488.2500000000001,
+    "_padStart": 0,
+    "_padEnd": 0,
+    "range": [
+     0.9267515923566879,
+     2.073248407643312
+    ],
+    "autorange": true,
+    "rangemode": "normal",
+    "side": "left",
+    "anchor": "x",
+    "automargin": false,
+    "layer": "above traces",
+    "showline": false,
+    "tickmode": "auto",
+    "ticks": "",
+    "showgrid": true,
+    "gridwidth": 1,
+    "zeroline": true,
+    "zerolinewidth": 1,
+    "_lw": 1,
+    "constrain": "range",
+    "constraintoward": "middle",
+    "fixedrange": false,
+    "_categories": [],
+    "_mainLinePosition": 79.5,
+    "_mainMirrorPosition": null,
+    "_linepositions": {},
+    "_mainSubplot": "xy",
+    "_counterAxes": [
+     "x",
+     "x2"
+    ],
+    "_subplotsWith": [
+     "xy",
+     "x2y"
+    ],
+    "_traceIndices": [
+     0,
+     1
+    ],
+    "_shift": 0,
+    "_depth": null,
+    "_shiftPusher": false,
+    "_vals": [
+     {
+      "x": 1,
+      "text": "1"
+     },
+     {
+      "x": 1.2000000000000002,
+      "text": "1.2"
+     },
+     {
+      "x": 1.4000000000000001,
+      "text": "1.4"
+     },
+     {
+      "x": 1.6,
+      "text": "1.6"
+     },
+     {
+      "x": 1.8,
+      "text": "1.8"
+     },
+     {
+      "x": 2,
+      "text": "2"
+     }
+    ],
+    "rangeL": [
+     0.9267515923566879,
+     2.073248407643312
+    ],
+    "_mainAxis": "y",
+    "_anchorAxis": "x",
+    "_matchGroup": null,
+    "_constraintGroup": null
+   },
+   "xaxis3": {
+    "_id": "x3",
+    "_name": "xaxis3",
+    "_attr": "xaxis3",
+    "type": "date",
+    "visible": true,
+    "domain": [
+     0,
+     1
+    ],
+    "domainpad": {
+     "left": 0,
+     "right": 0
+    },
+    "_offset": 80,
+    "_length": 540,
+    "_m": 1.7076502732240436e-8,
+    "_b": -16166.065573770491,
+    "_padStart": 0,
+    "_padEnd": 0,
+    "range": [
+     "2020-02-04 21:19:44.953",
+     "2021-06-30 02:40:15.047"
+    ],
+    "autorange": true,
+    "side": "bottom",
+    "anchor": "y",
+    "overlaying": false,
+    "automargin": false,
+    "layer": "above traces",
+    "showline": false,
+    "tickmode": "auto",
+    "ticks": "",
+    "showgrid": true,
+    "gridwidth": 1,
+    "zeroline": true,
+    "zerolinewidth": 1,
+    "constrain": "range",
+    "constraintoward": "center",
+    "fixedrange": false,
+    "_categories": [],
+    "_counterAxes": [],
+    "_subplotsWith": [],
+    "_traceIndices": [],
+    "rangeL": [
+     1580851184953,
+     1625020815047
+    ],
+    "_mainAxis": null,
+    "_anchorAxis": null,
+    "_matchGroup": {
+     "x2": 1,
+     "x3": 1
+    },
+    "_constraintGroup": null
+   },
+   "xaxis5": {
+    "_id": "x5",
+    "_name": "xaxis5",
+    "_attr": "xaxis5",
+    "type": "linear",
+    "visible": true,
+    "domain": [
+     0,
+     1
+    ],
+    "domainpad": {
+     "left": 0,
+     "right": 0
+    },
+    "range": [
+     -1,
+     6
+    ],
+    "autorange": true,
+    "rangemode": "normal",
+    "side": "bottom",
+    "anchor": "y",
+    "overlaying": false,
+    "automargin": false,
+    "layer": "above traces",
+    "showline": false,
+    "tickmode": "auto",
+    "ticks": "",
+    "showgrid": true,
+    "gridwidth": 1,
+    "zeroline": true,
+    "zerolinewidth": 1,
+    "constrain": "range",
+    "constraintoward": "center",
+    "fixedrange": false,
+    "_counterAxes": [],
+    "_subplotsWith": [],
+    "_traceIndices": [],
+    "rangeL": [
+     -1,
+     6
+    ],
+    "_mainAxis": null,
+    "_anchorAxis": null,
+    "_matchGroup": null,
+    "_constraintGroup": null
+   }
+  },
+  "_axisMatchGroups": [
+   {
+    "x2": 1,
+    "x3": 1
+   }
+  ],
+  "_axisConstraintGroups": [],
+  "grid": null,
+  "traces": [
+   {
+    "type": "scatter",
+    "visible": true,
+    "xaxis": "x2",
+    "yaxis": "y",
+    "_extremes": {
+     "x2": {
+      "min": [
+       {
+        "val": 1583366400000,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "max": [
+       {
+        "val": 1622505600000,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "opts": {
+       "padded": true,
+       "ppad": 3.75
+      }
+     },
+     "y": {
+      "min": [
+       {
+        "val": 1,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "max": [
+       {
+        "val": 2,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "opts": {
+       "padded": true,
+       "ppad": 3.75
+      }
+     }
+    }
+   },
+   {
+    "type": "scatter",
+    "visible": true,
+    "xaxis": "x",
+    "yaxis": "y",
+    "_extremes": {
+     "x": {
+      "min": [
+       {
+        "val": 10,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "max": [
+       {
+        "val": 20,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "opts": {
+       "padded": true,
+       "ppad": 3.75
+      }
+     },
+     "y": {
+      "min": [
+       {
+        "val": 1,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "max": [
+       {
+        "val": 2,
+        "pad": 3.75,
+        "extrapad": true
+       }
+      ],
+      "opts": {
+       "padded": true,
+       "ppad": 3.75
+      }
+     }
+    }
+   }
+  ],
+  "layoutAfter": {
+   "xaxis": {
+    "type": "linear",
+    "autorange": true,
+    "range": [
+     9.357366771159874,
+     20.642633228840126
+    ]
+   },
+   "xaxis2": {
+    "type": "date",
+    "autorange": true,
+    "range": [
+     "2020-02-04 21:19:44.953",
+     "2021-06-30 02:40:15.047"
+    ]
+   },
+   "yaxis": {
+    "type": "linear",
+    "autorange": true,
+    "range": [
+     0.9267515923566879,
+     2.073248407643312
+    ]
+   },
+   "xaxis3": {
+    "autorange": true,
+    "range": [
+     "2020-02-04 21:19:44.953",
+     "2021-06-30 02:40:15.047"
+    ]
+   },
+   "xaxis5": {}
+  }
+ }
+}

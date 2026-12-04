@@ -275,13 +275,13 @@ export class EngineHost {
   }
 
   /** Send a heatmap matrix (already flattened) and its cell edges. */
-  sendGrid(trace: number, gen: number, rows: number, cols: number, z: Float32Array, xEdges: Float64Array, yEdges: Float64Array) {
-    this.post({ t: 'grid', chart: this.id, trace, gen, rows, cols, z, xEdges, yEdges }, [z.buffer, xEdges.buffer, yEdges.buffer]);
+  sendGrid(trace: number, gen: number, rows: number, cols: number, z: Float32Array, xEdges: Float64Array, yEdges: Float64Array, method?: 'fast' | 'default') {
+    this.post({ t: 'grid', chart: this.id, trace, gen, rows, cols, z, xEdges, yEdges, method }, [z.buffer, xEdges.buffer, yEdges.buffer]);
   }
 
-  setStyles(styles: TraceStyle[]) {
+  setStyles(styles: TraceStyle[], order?: number[]) {
     // lookup tables are copied (structured clone) so styles stay reusable on the main thread
-    this.post({ t: 'traces', chart: this.id, styles });
+    this.post({ t: 'traces', chart: this.id, styles, order });
   }
 
   setView(view: ViewState): number {

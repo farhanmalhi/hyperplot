@@ -1,0 +1,155 @@
+{
+ "name": "empty-gl-trace",
+ "description": "a scattergl trace with no points does not take a GL slot; a later one on another subplot does",
+ "plotlyVersion": "4.3.1",
+ "measured": {
+  "width": 700,
+  "height": 450
+ },
+ "input": {
+  "data": [
+   {
+    "type": "scattergl",
+    "x": [],
+    "y": [],
+    "mode": "lines+markers"
+   },
+   {
+    "type": "scattergl",
+    "x": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "y": [
+     1,
+     4,
+     2,
+     5,
+     3
+    ],
+    "mode": "lines+markers",
+    "xaxis": "x2",
+    "yaxis": "y2"
+   },
+   {
+    "type": "scattergl",
+    "x": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "y": [
+     1,
+     4,
+     2,
+     5,
+     3
+    ],
+    "mode": "lines+markers"
+   }
+  ],
+  "layout": {
+   "showlegend": false,
+   "xaxis": {
+    "domain": [
+     0,
+     0.45
+    ]
+   },
+   "xaxis2": {
+    "domain": [
+     0.55,
+     1
+    ],
+    "anchor": "y2"
+   },
+   "yaxis2": {
+    "anchor": "x2"
+   }
+  }
+ },
+ "plotly": {
+  "_subplots": {
+   "cartesian": [
+    "xy",
+    "x2y2"
+   ]
+  },
+  "_size": {
+   "l": 80,
+   "t": 100,
+   "w": 540,
+   "h": 270
+  },
+  "plots": {
+   "xy": {
+    "xaxis": "x",
+    "yaxis": "y",
+    "mainplot": null,
+    "overlays": [],
+    "rect": {
+     "x": 80,
+     "y": 100,
+     "w": 243,
+     "h": 270
+    }
+   },
+   "x2y2": {
+    "xaxis": "x2",
+    "yaxis": "y2",
+    "mainplot": null,
+    "overlays": [],
+    "rect": {
+     "x": 377,
+     "y": 100,
+     "w": 242.99999999999997,
+     "h": 270
+    }
+   }
+  },
+  "fd": [
+   {
+    "index": 0,
+    "type": "scattergl",
+    "visible": false,
+    "xaxis": "x",
+    "yaxis": "y",
+    "_length": 0
+   },
+   {
+    "index": 1,
+    "type": "scattergl",
+    "visible": true,
+    "xaxis": "x2",
+    "yaxis": "y2",
+    "_length": 5
+   },
+   {
+    "index": 2,
+    "type": "scattergl",
+    "visible": true,
+    "xaxis": "x",
+    "yaxis": "y",
+    "_length": 5
+   }
+  ],
+  "svgOrder": [],
+  "glCalls": [
+   "x2y2",
+   "xy"
+  ],
+  "glOrder": [
+   1,
+   2
+  ],
+  "order": [
+   1,
+   2
+  ]
+ }
+}

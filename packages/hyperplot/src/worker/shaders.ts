@@ -366,7 +366,8 @@ void main() {
 
 /**
  * Heatmap: per fragment, find the cell by binary search over the edge
- * textures (uneven cells work too), look up z and map it through the colour
+ * textures (uneven cells work too), or for a regular grid read it from the
+ * per-device-column/row tables, look up z and map it through the colour
  * scale. NaN z is a gap (transparent), as in Plotly.
  */
 export const HEATMAP_FS = /* glsl */ `#version 300 es
@@ -385,6 +386,9 @@ uniform int u_rows;
 uniform vec2 u_zrange;
 uniform int u_smooth;
 uniform float u_alpha;
+uniform int u_fast;
+uniform highp sampler2D u_xc;
+uniform highp sampler2D u_yc;
 out vec4 o;
 float edgeAt(highp sampler2D t, int i) {
   int w = textureSize(t, 0).x;
@@ -412,8 +416,17 @@ float frac(highp sampler2D t, int i, float v) {
 void main() {
   vec2 clip = (gl_FragCoord.xy - u_vpOrigin) / u_vpSize * 2.0 - 1.0;
   vec2 d = clip / u_scale + u_center.xy + u_center.zw;
-  int col = findCell(u_xe, u_cols, d.x);
-  int row = findCell(u_ye, u_rows, d.y);
+  int col, row;
+  if (u_fast == 1) {
+    // regular grid: the cell of every device column / row (from the top) was worked out on the CPU
+    // (engine/heatmapcells.ts), the way the browser shows Plotly's n x m image; -1 = no cell
+    ivec2 q = ivec2(gl_FragCoord.xy - u_vpOrigin);
+    col = int(edgeAt(u_xc, q.x));
+    row = int(edgeAt(u_yc, int(u_vpSize.y) - 1 - q.y));
+  } else {
+    col = findCell(u_xe, u_cols, d.x);
+    row = findCell(u_ye, u_rows, d.y);
+  }
   if (col < 0 || row < 0) discard;
   float z = zAt(col, row);
   if (u_smooth == 1 && u_cols > 1 && u_rows > 1) {

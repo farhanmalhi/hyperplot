@@ -1,0 +1,462 @@
+{
+ "name": "log-nonpositive-h",
+ "input": {
+  "data": [
+   {
+    "type": "box",
+    "orientation": "h",
+    "x": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "y": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2
+    ],
+    "name": "h"
+   },
+   {
+    "type": "box",
+    "y": [
+     4,
+     5,
+     6,
+     8
+    ],
+    "name": "v"
+   }
+  ],
+  "layout": {
+   "yaxis": {
+    "type": "log"
+   }
+  }
+ },
+ "fullLayout": {
+  "boxmode": "overlay",
+  "boxgap": 0.3,
+  "boxgroupgap": 0.3,
+  "_numBoxes": 2,
+  "hovermode": "closest",
+  "hoverdistance": 20,
+  "separators": ".,",
+  "plot_bgcolor": "#fff",
+  "paper_bgcolor": "#fff",
+  "xaxis": {
+   "type": "linear",
+   "range": [
+    0.5,
+    6.2894736842105265
+   ],
+   "autorange": true,
+   "_m": 93.27272727272727,
+   "_b": -46.63636363636363,
+   "_offset": 80,
+   "_length": 540,
+   "_categories": [],
+   "_minDtick": 1,
+   "_forceTick0": 1,
+   "dtick": 1,
+   "tick0": 1,
+   "_tickround": 2,
+   "hoverformat": ""
+  },
+  "yaxis": {
+   "type": "log",
+   "range": [
+    -0.15051499783199057,
+    0.9585428809300452
+   ],
+   "autorange": true,
+   "_m": -243.44987323960245,
+   "_b": 233.35714285714286,
+   "_offset": 100,
+   "_length": 270,
+   "_categories": [],
+   "_minDtick": 0,
+   "_forceTick0": "__undefined__",
+   "dtick": "D1",
+   "tick0": 0,
+   "_tickround": null,
+   "hoverformat": ""
+  },
+  "gdOffset": {
+   "left": 8,
+   "top": 8
+  }
+ },
+ "traces": [
+  {
+   "index": 0,
+   "full": {
+    "type": "box",
+    "visible": true,
+    "name": "h",
+    "orientation": "h",
+    "boxpoints": "outliers",
+    "jitter": 0,
+    "pointpos": 0,
+    "boxmean": false,
+    "notched": false,
+    "whiskerwidth": 0.5,
+    "showwhiskers": true,
+    "width": 0,
+    "quartilemethod": "linear",
+    "sizemode": "quartiles",
+    "fillcolor": "rgba(31, 119, 180, 0.5)",
+    "hoveron": "boxes+points",
+    "hoverinfo": "all",
+    "_length": 6,
+    "_hasPreCompStats": "__undefined__",
+    "xhoverformat": "",
+    "yhoverformat": "",
+    "opacity": 1,
+    "hovertemplate": "",
+    "zorder": 0,
+    "xaxis": "x",
+    "yaxis": "y",
+    "index": 0,
+    "uid": "5ad648",
+    "line": {
+     "color": "#1f77b4",
+     "width": 2
+    },
+    "marker": {
+     "outliercolor": "rgba(0, 0, 0, 0)",
+     "symbol": "circle",
+     "opacity": 1,
+     "size": 6,
+     "angle": 0,
+     "color": "#1f77b4",
+     "line": {
+      "color": "#444",
+      "width": 0
+     }
+    },
+    "hasMarker": true
+   },
+   "t": {
+    "num": 0,
+    "dPos": 0.15051499783199057,
+    "bPos": 0,
+    "bdPos": 0.07375234893767538,
+    "wHover": 0.15051499783199057,
+    "wdPos": 0.03687617446883769,
+    "posLetter": "y",
+    "valLetter": "x",
+    "labels": {
+     "med": "median:",
+     "min": "min:",
+     "q1": "q1:",
+     "q3": "q3:",
+     "max": "max:",
+     "mean": "mean:",
+     "lf": "lower fence:",
+     "uf": "upper fence:"
+    }
+   },
+   "items": [
+    {
+     "pos": 1,
+     "x": 3,
+     "y": 1,
+     "q1": 1.25,
+     "med": 2,
+     "q3": 2.75,
+     "min": 1,
+     "max": 3,
+     "mean": 2,
+     "sd": "__NaN__",
+     "lf": 1,
+     "uf": 3,
+     "lo": -3.25,
+     "uo": 7.25,
+     "ln": 0.6403401160584312,
+     "un": 3.3596598839415686,
+     "N": 3,
+     "pts": [
+      [
+       1,
+       0
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "pts2": []
+    },
+    {
+     "pos": 2,
+     "x": 3,
+     "y": 2,
+     "q1": 4.25,
+     "med": 5,
+     "q3": 5.75,
+     "min": 4,
+     "max": 6,
+     "mean": 5,
+     "sd": "__NaN__",
+     "lf": 4,
+     "uf": 6,
+     "lo": -0.25,
+     "uo": 10.25,
+     "ln": 3.6403401160584314,
+     "un": 6.359659883941569,
+     "N": 3,
+     "pts": [
+      [
+       4,
+       3
+      ],
+      [
+       5,
+       4
+      ],
+      [
+       6,
+       5
+      ]
+     ],
+     "pts2": []
+    }
+   ],
+   "extremes": {
+    "x": {
+     "min": [
+      {
+       "val": 1,
+       "pad": 0,
+       "extrapad": true
+      }
+     ],
+     "max": [
+      {
+       "val": 6,
+       "pad": 0,
+       "extrapad": true
+      }
+     ]
+    },
+    "y": {
+     "min": [
+      {
+       "val": -0.15051499783199057,
+       "pad": 0,
+       "extrapad": false
+      }
+     ],
+     "max": [
+      {
+       "val": 0.4515449934959717,
+       "pad": 0,
+       "extrapad": false
+      }
+     ]
+    }
+   },
+   "arrayAttrs": [
+    "y",
+    "x"
+   ],
+   "dom": {
+    "box": [
+     "M139.91,251.31V215.4M69.95,251.31V215.4H209.86V251.31ZM69.95,233.36H46.64M209.86,233.36H233.18M46.64,242.33V224.38M233.18,242.33V224.38",
+     "M419.73,178.03V142.12M349.77,178.03V142.12H489.68V178.03ZM349.77,160.07H326.45M489.68,160.07H513M326.45,169.05V151.09M513,169.05V151.09"
+    ],
+    "mean": [],
+    "points": [
+     [],
+     []
+    ],
+    "pointStyle": null,
+    "soPointStyle": null,
+    "boxStyle": {
+     "fill": "rgb(31, 119, 180)",
+     "stroke": "rgb(31, 119, 180)",
+     "strokeWidth": "2px"
+    },
+    "meanStyle": null,
+    "opacity": "1"
+   }
+  },
+  {
+   "index": 1,
+   "full": {
+    "type": "box",
+    "visible": true,
+    "name": "v",
+    "orientation": "v",
+    "boxpoints": "outliers",
+    "jitter": 0,
+    "pointpos": 0,
+    "boxmean": false,
+    "notched": false,
+    "whiskerwidth": 0.5,
+    "showwhiskers": true,
+    "width": 0,
+    "quartilemethod": "linear",
+    "sizemode": "quartiles",
+    "fillcolor": "rgba(255, 127, 14, 0.5)",
+    "hoveron": "boxes+points",
+    "hoverinfo": "all",
+    "_length": 4,
+    "_hasPreCompStats": "__undefined__",
+    "xhoverformat": "",
+    "yhoverformat": "",
+    "opacity": 1,
+    "hovertemplate": "",
+    "zorder": 0,
+    "xaxis": "x",
+    "yaxis": "y",
+    "index": 1,
+    "uid": "52c04d",
+    "line": {
+     "color": "#ff7f0e",
+     "width": 2
+    },
+    "marker": {
+     "outliercolor": "rgba(0, 0, 0, 0)",
+     "symbol": "circle",
+     "opacity": 1,
+     "size": 6,
+     "angle": 0,
+     "color": "#ff7f0e",
+     "line": {
+      "color": "#444",
+      "width": 0
+     }
+    },
+    "hasMarker": true
+   },
+   "t": {
+    "num": 1,
+    "dPos": 0.5,
+    "bPos": 0,
+    "bdPos": 0.24499999999999997,
+    "wHover": 0.5,
+    "wdPos": 0.12249999999999998,
+    "posLetter": "x",
+    "valLetter": "y",
+    "labels": {
+     "med": "median:",
+     "min": "min:",
+     "q1": "q1:",
+     "q3": "q3:",
+     "max": "max:",
+     "mean": "mean:",
+     "lf": "lower fence:",
+     "uf": "upper fence:"
+    }
+   },
+   "items": [
+    {
+     "pos": 1,
+     "x": 1,
+     "y": 4,
+     "q1": 4.5,
+     "med": 5.5,
+     "q3": 7,
+     "min": 4,
+     "max": 8,
+     "mean": 5.75,
+     "sd": "__NaN__",
+     "lf": 4,
+     "uf": 8,
+     "lo": -3,
+     "uo": 14.5,
+     "ln": 3.5374999999999996,
+     "un": 7.4625,
+     "N": 4,
+     "pts": [
+      [
+       4,
+       0
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       6,
+       2
+      ],
+      [
+       8,
+       3
+      ]
+     ],
+     "pts2": []
+    }
+   ],
+   "extremes": {
+    "y": {
+     "min": [
+      {
+       "val": 0.6020599913279623,
+       "pad": 0,
+       "extrapad": true
+      }
+     ],
+     "max": [
+      {
+       "val": 0.9030899869919434,
+       "pad": 0,
+       "extrapad": true
+      }
+     ]
+    },
+    "x": {
+     "min": [
+      {
+       "val": 0.5,
+       "pad": 0,
+       "extrapad": false
+      }
+     ],
+     "max": [
+      {
+       "val": 1.5,
+       "pad": 0,
+       "extrapad": false
+      }
+     ]
+    }
+   },
+   "arrayAttrs": [
+    "y"
+   ],
+   "dom": {
+    "box": [
+     "M23.78,53.12H69.49M23.78,74.33H69.49V27.62H23.78ZM46.64,74.33V86.79M46.64,27.62V13.5M35.21,86.79H58.06M35.21,13.5H58.06"
+    ],
+    "mean": [],
+    "points": [
+     []
+    ],
+    "pointStyle": null,
+    "soPointStyle": null,
+    "boxStyle": {
+     "fill": "rgb(255, 127, 14)",
+     "stroke": "rgb(255, 127, 14)",
+     "strokeWidth": "2px"
+    },
+    "meanStyle": null,
+    "opacity": "1"
+   }
+  }
+ ],
+ "hovers": []
+}

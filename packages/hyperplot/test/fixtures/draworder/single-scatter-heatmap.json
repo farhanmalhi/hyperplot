@@ -1,0 +1,108 @@
+{
+ "name": "single-scatter-heatmap",
+ "description": "heatmap with a higher index than a scatter trace paints below it",
+ "plotlyVersion": "4.3.1",
+ "measured": {
+  "width": 700,
+  "height": 450
+ },
+ "input": {
+  "data": [
+   {
+    "type": "scatter",
+    "x": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "y": [
+     1,
+     3,
+     5,
+     2,
+     4
+    ]
+   },
+   {
+    "type": "heatmap",
+    "z": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      3,
+      1,
+      2
+     ],
+     [
+      2,
+      3,
+      1
+     ]
+    ]
+   }
+  ],
+  "layout": {
+   "showlegend": false
+  }
+ },
+ "plotly": {
+  "_subplots": {
+   "cartesian": [
+    "xy"
+   ]
+  },
+  "_size": {
+   "l": 80,
+   "t": 100,
+   "w": 527,
+   "h": 270
+  },
+  "plots": {
+   "xy": {
+    "xaxis": "x",
+    "yaxis": "y",
+    "mainplot": null,
+    "overlays": [],
+    "rect": {
+     "x": 80,
+     "y": 100,
+     "w": 527,
+     "h": 270
+    }
+   }
+  },
+  "fd": [
+   {
+    "index": 0,
+    "type": "scatter",
+    "visible": true,
+    "xaxis": "x",
+    "yaxis": "y",
+    "_length": 5
+   },
+   {
+    "index": 1,
+    "type": "heatmap",
+    "visible": true,
+    "xaxis": "x",
+    "yaxis": "y",
+    "_length": null
+   }
+  ],
+  "svgOrder": [
+   1,
+   0
+  ],
+  "glCalls": [],
+  "glOrder": [],
+  "order": [
+   1,
+   0
+  ]
+ }
+}

@@ -1,0 +1,1203 @@
+{
+ "name": "outliers-jitter",
+ "input": {
+  "data": [
+   {
+    "type": "box",
+    "y": [
+     1.022,
+     0.131,
+     -1.422,
+     -0.865,
+     0.076,
+     0.802,
+     1.391,
+     1.887,
+     -0.744,
+     -1.2,
+     -0.535,
+     2.031,
+     0.928,
+     1.031,
+     -0.864,
+     0.283,
+     -0.506,
+     0.939,
+     -1.412,
+     -0.935,
+     -0.207,
+     -0.234,
+     1.907,
+     -1.151,
+     -1.615,
+     -0.058,
+     0.333,
+     0.857,
+     0.412,
+     0.256,
+     -0.899,
+     0.018,
+     2.58,
+     0.325,
+     0.052,
+     -0.139,
+     1.326,
+     -1.529,
+     0.708,
+     -0.183,
+     4.5,
+     4.6,
+     4.7,
+     -5,
+     -5.1,
+     9
+    ],
+    "boxpoints": "outliers",
+    "jitter": 0.5,
+    "pointpos": -1,
+    "name": "out-j"
+   },
+   {
+    "type": "box",
+    "y": [
+     0.236,
+     -1.24,
+     -1.102,
+     -0.035,
+     0.036,
+     1.294,
+     0.718,
+     1.236,
+     0.543,
+     0.645,
+     0.587,
+     1.022,
+     -0.232,
+     1.963,
+     0.551,
+     0.491,
+     0.916,
+     -0.135,
+     0.278,
+     0.474,
+     0.236,
+     -0.685,
+     -1.795,
+     1.786,
+     -1.321,
+     0.265,
+     1.302,
+     -0.074,
+     -0.9,
+     1.013,
+     0.083,
+     -0.363,
+     -0.908,
+     -1.883,
+     -0.806,
+     -0.709,
+     -0.499,
+     0.704,
+     -1.019,
+     -0.671,
+     3.2,
+     3.3,
+     -3.4,
+     7,
+     7.2,
+     -8
+    ],
+    "boxpoints": "suspectedoutliers",
+    "jitter": 0.8,
+    "quartilemethod": "exclusive",
+    "notched": true,
+    "name": "susp-j"
+   }
+  ],
+  "layout": {}
+ },
+ "fullLayout": {
+  "boxmode": "overlay",
+  "boxgap": 0.3,
+  "boxgroupgap": 0.3,
+  "_numBoxes": 2,
+  "hovermode": "closest",
+  "hoverdistance": 20,
+  "separators": ".,",
+  "plot_bgcolor": "#fff",
+  "paper_bgcolor": "#fff",
+  "xaxis": {
+   "type": "category",
+   "range": [
+    -0.51171875,
+    1.5
+   ],
+   "autorange": true,
+   "_m": 256,
+   "_b": 131,
+   "_offset": 80,
+   "_length": 515,
+   "_categories": [
+    "out-j",
+    "susp-j"
+   ],
+   "_minDtick": 0,
+   "_forceTick0": "__undefined__",
+   "dtick": 1,
+   "tick0": 0,
+   "_tickround": 2
+  },
+  "yaxis": {
+   "type": "linear",
+   "range": [
+    -8.944444444444445,
+    9.944444444444445
+   ],
+   "autorange": true,
+   "_m": -14.294117647058822,
+   "_b": 142.1470588235294,
+   "_offset": 100,
+   "_length": 270,
+   "_categories": [],
+   "_minDtick": "__undefined__",
+   "_forceTick0": "__undefined__",
+   "dtick": 5,
+   "tick0": 0,
+   "_tickround": 2,
+   "hoverformat": ""
+  },
+  "gdOffset": {
+   "left": 8,
+   "top": 8
+  }
+ },
+ "traces": [
+  {
+   "index": 0,
+   "full": {
+    "type": "box",
+    "visible": true,
+    "name": "out-j",
+    "orientation": "v",
+    "boxpoints": "outliers",
+    "jitter": 0.5,
+    "pointpos": -1,
+    "boxmean": false,
+    "notched": false,
+    "whiskerwidth": 0.5,
+    "showwhiskers": true,
+    "width": 0,
+    "quartilemethod": "linear",
+    "sizemode": "quartiles",
+    "fillcolor": "rgba(31, 119, 180, 0.5)",
+    "hoveron": "boxes+points",
+    "hoverinfo": "all",
+    "_length": 46,
+    "_hasPreCompStats": "__undefined__",
+    "xhoverformat": "",
+    "yhoverformat": "",
+    "opacity": 1,
+    "hovertemplate": "",
+    "zorder": 0,
+    "xaxis": "x",
+    "yaxis": "y",
+    "index": 0,
+    "uid": "ec3d36",
+    "line": {
+     "color": "#1f77b4",
+     "width": 2
+    },
+    "marker": {
+     "outliercolor": "rgba(0, 0, 0, 0)",
+     "symbol": "circle",
+     "opacity": 1,
+     "size": 6,
+     "angle": 0,
+     "color": "#1f77b4",
+     "line": {
+      "color": "#444",
+      "width": 0
+     }
+    },
+    "hasMarker": true
+   },
+   "t": {
+    "num": 0,
+    "dPos": 0.5,
+    "bPos": 0,
+    "bdPos": 0.24499999999999997,
+    "wHover": 0.5,
+    "wdPos": 0.12249999999999998,
+    "posLetter": "x",
+    "valLetter": "y",
+    "labels": {
+     "med": "median:",
+     "min": "min:",
+     "q1": "q1:",
+     "q3": "q3:",
+     "max": "max:",
+     "mean": "mean:",
+     "lf": "lower fence:",
+     "uf": "upper fence:"
+    }
+   },
+   "items": [
+    {
+     "pos": 0,
+     "x": 0,
+     "y": 46,
+     "q1": -0.864,
+     "med": 0.10350000000000001,
+     "q3": 1.022,
+     "min": -5.1,
+     "max": 9,
+     "mean": 0.38036956521739124,
+     "sd": "__NaN__",
+     "lf": -1.615,
+     "uf": 2.58,
+     "lo": -6.522,
+     "uo": 6.68,
+     "ln": -0.3330785810137735,
+     "un": 0.5400785810137736,
+     "N": 46,
+     "pts": [
+      [
+       -5.1,
+       44
+      ],
+      [
+       -5,
+       43
+      ],
+      [
+       -1.615,
+       24
+      ],
+      [
+       -1.529,
+       37
+      ],
+      [
+       -1.422,
+       2
+      ],
+      [
+       -1.412,
+       18
+      ],
+      [
+       -1.2,
+       9
+      ],
+      [
+       -1.151,
+       23
+      ],
+      [
+       -0.935,
+       19
+      ],
+      [
+       -0.899,
+       30
+      ],
+      [
+       -0.865,
+       3
+      ],
+      [
+       -0.864,
+       14
+      ],
+      [
+       -0.744,
+       8
+      ],
+      [
+       -0.535,
+       10
+      ],
+      [
+       -0.506,
+       16
+      ],
+      [
+       -0.234,
+       21
+      ],
+      [
+       -0.207,
+       20
+      ],
+      [
+       -0.183,
+       39
+      ],
+      [
+       -0.139,
+       35
+      ],
+      [
+       -0.058,
+       25
+      ],
+      [
+       0.018,
+       31
+      ],
+      [
+       0.052,
+       34
+      ],
+      [
+       0.076,
+       4
+      ],
+      [
+       0.131,
+       1
+      ],
+      [
+       0.256,
+       29
+      ],
+      [
+       0.283,
+       15
+      ],
+      [
+       0.325,
+       33
+      ],
+      [
+       0.333,
+       26
+      ],
+      [
+       0.412,
+       28
+      ],
+      [
+       0.708,
+       38
+      ],
+      [
+       0.802,
+       5
+      ],
+      [
+       0.857,
+       27
+      ],
+      [
+       0.928,
+       12
+      ],
+      [
+       0.939,
+       17
+      ],
+      [
+       1.022,
+       0
+      ],
+      [
+       1.031,
+       13
+      ],
+      [
+       1.326,
+       36
+      ],
+      [
+       1.391,
+       6
+      ],
+      [
+       1.887,
+       7
+      ],
+      [
+       1.907,
+       22
+      ],
+      [
+       2.031,
+       11
+      ],
+      [
+       2.58,
+       32
+      ],
+      [
+       4.5,
+       40
+      ],
+      [
+       4.6,
+       41
+      ],
+      [
+       4.7,
+       42
+      ],
+      [
+       9,
+       45
+      ]
+     ],
+     "pts2": [
+      {
+       "v": -5.1,
+       "i": 44,
+       "x": -0.18143400067347099,
+       "y": -5.1,
+       "so": false,
+       "mrc": 3
+      },
+      {
+       "v": -5,
+       "i": 43,
+       "x": -0.32308157733757975,
+       "y": -5,
+       "so": false,
+       "mrc": 3
+      },
+      {
+       "v": 4.5,
+       "i": 40,
+       "x": -0.17501510906299725,
+       "y": 4.5,
+       "so": false,
+       "mrc": 3
+      },
+      {
+       "v": 4.6,
+       "i": 41,
+       "x": -0.3213370395110821,
+       "y": 4.6,
+       "so": false,
+       "mrc": 3
+      },
+      {
+       "v": 4.7,
+       "i": 42,
+       "x": -0.26723048372520875,
+       "y": 4.7,
+       "so": false,
+       "mrc": 3
+      },
+      {
+       "v": 9,
+       "i": 45,
+       "x": -0.19761791674233375,
+       "y": 9,
+       "so": false,
+       "mrc": 3
+      }
+     ]
+    }
+   ],
+   "extremes": {
+    "y": {
+     "min": [
+      {
+       "val": -5.1,
+       "pad": 0,
+       "extrapad": true
+      }
+     ],
+     "max": [
+      {
+       "val": 9,
+       "pad": 0,
+       "extrapad": true
+      }
+     ]
+    },
+    "x": {
+     "min": [
+      {
+       "val": -0.5,
+       "pad": 3,
+       "extrapad": false
+      }
+     ],
+     "max": [
+      {
+       "val": 0.5,
+       "pad": 0,
+       "extrapad": false
+      }
+     ]
+    }
+   },
+   "arrayAttrs": [
+    "y"
+   ],
+   "dom": {
+    "box": [
+     "M68.28,140.67H193.72M68.28,154.5H193.72V127.54H68.28ZM131,154.5V165.23M131,127.54V105.27M99.64,165.23H162.36M99.64,105.27H162.36"
+    ],
+    "mean": [],
+    "points": [
+     [
+      "translate(84.55,215.05)",
+      "translate(48.29,213.62)",
+      "translate(86.2,77.82)",
+      "translate(48.74,76.39)",
+      "translate(62.59,74.96)",
+      "translate(80.41,13.5)"
+     ]
+    ],
+    "pointStyle": {
+     "d": "M3,0A3,3 0 1,1 0,-3A3,3 0 0,1 3,0Z",
+     "fill": "rgb(31, 119, 180)",
+     "stroke": "",
+     "strokeWidth": "0px",
+     "opacity": "1"
+    },
+    "soPointStyle": null,
+    "boxStyle": {
+     "fill": "rgb(31, 119, 180)",
+     "stroke": "rgb(31, 119, 180)",
+     "strokeWidth": "2px"
+    },
+    "meanStyle": null,
+    "opacity": "1"
+   }
+  },
+  {
+   "index": 1,
+   "full": {
+    "type": "box",
+    "visible": true,
+    "name": "susp-j",
+    "orientation": "v",
+    "boxpoints": "suspectedoutliers",
+    "jitter": 0.8,
+    "pointpos": 0,
+    "boxmean": false,
+    "notched": true,
+    "notchwidth": 0.25,
+    "whiskerwidth": 0.5,
+    "showwhiskers": true,
+    "width": 0,
+    "quartilemethod": "exclusive",
+    "sizemode": "quartiles",
+    "fillcolor": "rgba(255, 127, 14, 0.5)",
+    "hoveron": "boxes+points",
+    "hoverinfo": "all",
+    "_length": 46,
+    "_hasPreCompStats": "__undefined__",
+    "xhoverformat": "",
+    "yhoverformat": "",
+    "opacity": 1,
+    "hovertemplate": "",
+    "zorder": 0,
+    "xaxis": "x",
+    "yaxis": "y",
+    "index": 1,
+    "uid": "bed4c8",
+    "line": {
+     "color": "#ff7f0e",
+     "width": 2
+    },
+    "marker": {
+     "outliercolor": "rgba(0, 0, 0, 0)",
+     "symbol": "circle",
+     "opacity": 1,
+     "size": 6,
+     "angle": 0,
+     "color": "#ff7f0e",
+     "line": {
+      "color": "#444",
+      "width": 0,
+      "outliercolor": "#ff7f0e",
+      "outlierwidth": 1
+     }
+    },
+    "hasMarker": true
+   },
+   "t": {
+    "num": 1,
+    "dPos": 0.5,
+    "bPos": 0,
+    "bdPos": 0.24499999999999997,
+    "wHover": 0.5,
+    "wdPos": 0.12249999999999998,
+    "posLetter": "x",
+    "valLetter": "y",
+    "labels": {
+     "med": "median:",
+     "min": "min:",
+     "q1": "q1:",
+     "q3": "q3:",
+     "max": "max:",
+     "mean": "mean:",
+     "lf": "lower fence:",
+     "uf": "upper fence:"
+    }
+   },
+   "items": [
+    {
+     "pos": 1,
+     "x": 1,
+     "y": 46,
+     "q1": -0.709,
+     "med": 0.236,
+     "q3": 0.916,
+     "min": -8,
+     "max": 7.2,
+     "mean": 0.24569565217391304,
+     "sd": "__NaN__",
+     "lf": -1.883,
+     "uf": 3.3,
+     "lo": -5.584,
+     "uo": 5.791,
+     "ln": -0.14016129064018135,
+     "un": 0.6121612906401813,
+     "N": 46,
+     "pts": [
+      [
+       -8,
+       45
+      ],
+      [
+       -3.4,
+       42
+      ],
+      [
+       -1.883,
+       33
+      ],
+      [
+       -1.795,
+       22
+      ],
+      [
+       -1.321,
+       24
+      ],
+      [
+       -1.24,
+       1
+      ],
+      [
+       -1.102,
+       2
+      ],
+      [
+       -1.019,
+       38
+      ],
+      [
+       -0.908,
+       32
+      ],
+      [
+       -0.9,
+       28
+      ],
+      [
+       -0.806,
+       34
+      ],
+      [
+       -0.709,
+       35
+      ],
+      [
+       -0.685,
+       21
+      ],
+      [
+       -0.671,
+       39
+      ],
+      [
+       -0.499,
+       36
+      ],
+      [
+       -0.363,
+       31
+      ],
+      [
+       -0.232,
+       12
+      ],
+      [
+       -0.135,
+       17
+      ],
+      [
+       -0.074,
+       27
+      ],
+      [
+       -0.035,
+       3
+      ],
+      [
+       0.036,
+       4
+      ],
+      [
+       0.083,
+       30
+      ],
+      [
+       0.236,
+       0
+      ],
+      [
+       0.236,
+       20
+      ],
+      [
+       0.265,
+       25
+      ],
+      [
+       0.278,
+       18
+      ],
+      [
+       0.474,
+       19
+      ],
+      [
+       0.491,
+       15
+      ],
+      [
+       0.543,
+       8
+      ],
+      [
+       0.551,
+       14
+      ],
+      [
+       0.587,
+       10
+      ],
+      [
+       0.645,
+       9
+      ],
+      [
+       0.704,
+       37
+      ],
+      [
+       0.718,
+       6
+      ],
+      [
+       0.916,
+       16
+      ],
+      [
+       1.013,
+       29
+      ],
+      [
+       1.022,
+       11
+      ],
+      [
+       1.236,
+       7
+      ],
+      [
+       1.294,
+       5
+      ],
+      [
+       1.302,
+       26
+      ],
+      [
+       1.786,
+       23
+      ],
+      [
+       1.963,
+       13
+      ],
+      [
+       3.2,
+       40
+      ],
+      [
+       3.3,
+       41
+      ],
+      [
+       7,
+       43
+      ],
+      [
+       7.2,
+       44
+      ]
+     ],
+     "pts2": [
+      {
+       "v": -8,
+       "i": 45,
+       "x": 1.0812097035090005,
+       "y": -8,
+       "so": false,
+       "mrc": 3
+      },
+      {
+       "v": -3.4,
+       "i": 42,
+       "x": 0.9002457003385209,
+       "y": -3.4,
+       "so": true,
+       "mrc": 3
+      },
+      {
+       "v": 7,
+       "i": 43,
+       "x": 1.1519813841823487,
+       "y": 7,
+       "so": false,
+       "mrc": 3
+      },
+      {
+       "v": 7.2,
+       "i": 44,
+       "x": 0.83422409074381,
+       "y": 7.2,
+       "so": false,
+       "mrc": 3
+      }
+     ]
+    }
+   ],
+   "extremes": {
+    "y": {
+     "min": [
+      {
+       "val": -8,
+       "pad": 0,
+       "extrapad": true
+      }
+     ],
+     "max": [
+      {
+       "val": 7.2,
+       "pad": 0,
+       "extrapad": true
+      }
+     ]
+    },
+    "x": {
+     "min": [
+      {
+       "val": 0.5,
+       "pad": 3,
+       "extrapad": false
+      }
+     ],
+     "max": [
+      {
+       "val": 1.5,
+       "pad": 0,
+       "extrapad": false
+      }
+     ]
+    }
+   },
+   "arrayAttrs": [
+    "y"
+   ],
+   "dom": {
+    "box": [
+     "M355.64,138.77H418.36M324.28,152.28H449.72V144.15L418.36,138.77L449.72,133.4V129.05H324.28V133.4L355.64,138.77L324.28,144.15ZM387,152.28V169.06M387,129.05V94.98M355.64,169.06H418.36M355.64,94.98H418.36"
+    ],
+    "mean": [],
+    "points": [
+     [
+      "translate(407.79,256.5)",
+      "translate(361.46,190.75)",
+      "translate(425.91,42.09)",
+      "translate(344.56,39.23)"
+     ]
+    ],
+    "pointStyle": {
+     "d": "M3,0A3,3 0 1,1 0,-3A3,3 0 0,1 3,0Z",
+     "fill": "rgb(255, 127, 14)",
+     "stroke": "",
+     "strokeWidth": "0px",
+     "opacity": "1"
+    },
+    "soPointStyle": {
+     "d": "M3,0A3,3 0 1,1 0,-3A3,3 0 0,1 3,0Z",
+     "fill": "rgb(0, 0, 0)",
+     "stroke": "rgb(255, 127, 14)",
+     "strokeWidth": "1px",
+     "opacity": "1"
+    },
+    "boxStyle": {
+     "fill": "rgb(255, 127, 14)",
+     "stroke": "rgb(255, 127, 14)",
+     "strokeWidth": "2px"
+    },
+    "meanStyle": null,
+    "opacity": "1"
+   }
+  }
+ ],
+ "hovers": [
+  {
+   "target": {
+    "point": [
+     0,
+     0,
+     1
+    ]
+   },
+   "hovermode": "closest",
+   "xpx": 48.29,
+   "ypx": 213.62,
+   "hoverdata": [
+    {
+     "curveNumber": 0,
+     "pointNumber": 43,
+     "pointIndex": 43,
+     "x": "out-j",
+     "y": -5,
+     "bbox": {
+      "x0": 133.29,
+      "x1": 139.29,
+      "y0": 318.62,
+      "y1": 324.62
+     },
+     "xPixel": 128.29,
+     "yPixel": 313.62
+    }
+   ],
+   "labels": [
+    {
+     "nums": "(out-j, −5)",
+     "name": "out-j",
+     "fill": "rgb(31, 119, 180)",
+     "stroke": "rgb(255, 255, 255)"
+    }
+   ]
+  },
+  {
+   "target": {
+    "point": [
+     1,
+     0,
+     0
+    ]
+   },
+   "hovermode": "closest",
+   "xpx": 407.79,
+   "ypx": 256.5,
+   "hoverdata": [
+    {
+     "curveNumber": 1,
+     "pointNumber": 45,
+     "pointIndex": 45,
+     "x": "susp-j",
+     "y": -8,
+     "bbox": {
+      "x0": 492.79,
+      "x1": 498.79,
+      "y0": 361.5,
+      "y1": 367.5
+     },
+     "xPixel": 487.79,
+     "yPixel": 356.5
+    }
+   ],
+   "labels": [
+    {
+     "nums": "(susp-j, −8)",
+     "name": "susp-j",
+     "fill": "rgb(255, 127, 14)",
+     "stroke": "rgb(68, 68, 68)"
+    }
+   ]
+  },
+  {
+   "target": {
+    "box": [
+     1,
+     0,
+     "lf"
+    ]
+   },
+   "hovermode": "closest",
+   "xpx": 387,
+   "ypx": 169.06,
+   "hoverdata": [
+    {
+     "curveNumber": 1,
+     "pointNumber": 0,
+     "pointIndex": 0,
+     "hoverOnBox": true,
+     "x": "susp-j",
+     "y": 7.2,
+     "bbox": {
+      "x0": 412.28,
+      "x1": 537.72,
+      "y0": 147.23,
+      "y1": 147.23
+     },
+     "xPixel": 467,
+     "yPixel": 139.23
+    },
+    {
+     "curveNumber": 1,
+     "pointNumber": 0,
+     "pointIndex": 0,
+     "hoverOnBox": true,
+     "x": "susp-j",
+     "y": 3.3,
+     "bbox": {
+      "x0": 412.28,
+      "x1": 537.72,
+      "y0": 202.98000000000002,
+      "y1": 202.98000000000002
+     },
+     "xPixel": 467,
+     "yPixel": 194.98000000000002
+    },
+    {
+     "curveNumber": 1,
+     "pointNumber": 0,
+     "pointIndex": 0,
+     "hoverOnBox": true,
+     "x": "susp-j",
+     "y": 0.916,
+     "bbox": {
+      "x0": 412.28,
+      "x1": 537.72,
+      "y0": 237.05,
+      "y1": 237.05
+     },
+     "xPixel": 467,
+     "yPixel": 229.05
+    },
+    {
+     "curveNumber": 1,
+     "pointNumber": 0,
+     "pointIndex": 0,
+     "hoverOnBox": true,
+     "x": "susp-j",
+     "y": 0.236,
+     "bbox": {
+      "x0": 412.28,
+      "x1": 537.72,
+      "y0": 246.77,
+      "y1": 246.77
+     },
+     "xPixel": 467,
+     "yPixel": 238.77
+    },
+    {
+     "curveNumber": 1,
+     "pointNumber": 0,
+     "pointIndex": 0,
+     "hoverOnBox": true,
+     "x": "susp-j",
+     "y": -0.709,
+     "bbox": {
+      "x0": 412.28,
+      "x1": 537.72,
+      "y0": 260.28,
+      "y1": 260.28
+     },
+     "xPixel": 467,
+     "yPixel": 252.28
+    },
+    {
+     "curveNumber": 1,
+     "pointNumber": 0,
+     "pointIndex": 0,
+     "hoverOnBox": true,
+     "x": "susp-j",
+     "y": -1.883,
+     "bbox": {
+      "x0": 412.28,
+      "x1": 537.72,
+      "y0": 277.06,
+      "y1": 277.06
+     },
+     "xPixel": 467,
+     "yPixel": 269.06
+    },
+    {
+     "curveNumber": 1,
+     "pointNumber": 0,
+     "pointIndex": 0,
+     "hoverOnBox": true,
+     "x": "susp-j",
+     "y": -8,
+     "bbox": {
+      "x0": 412.28,
+      "x1": 537.72,
+      "y0": 364.5,
+      "y1": 364.5
+     },
+     "xPixel": 467,
+     "yPixel": 356.5
+    }
+   ],
+   "labels": [
+    {
+     "nums": "(susp-j, max: 7.2)",
+     "name": null,
+     "fill": "rgb(255, 127, 14)",
+     "stroke": "rgb(68, 68, 68)"
+    },
+    {
+     "nums": "(susp-j, upper fence: 3.3)",
+     "name": null,
+     "fill": "rgb(255, 127, 14)",
+     "stroke": "rgb(68, 68, 68)"
+    },
+    {
+     "nums": "(susp-j, q3: 0.916)",
+     "name": null,
+     "fill": "rgb(255, 127, 14)",
+     "stroke": "rgb(68, 68, 68)"
+    },
+    {
+     "nums": "(susp-j, median: 0.236)",
+     "name": "susp-j",
+     "fill": "rgb(255, 127, 14)",
+     "stroke": "rgb(68, 68, 68)"
+    },
+    {
+     "nums": "(susp-j, q1: −0.709)",
+     "name": null,
+     "fill": "rgb(255, 127, 14)",
+     "stroke": "rgb(68, 68, 68)"
+    },
+    {
+     "nums": "(susp-j, lower fence: −1.883)",
+     "name": null,
+     "fill": "rgb(255, 127, 14)",
+     "stroke": "rgb(68, 68, 68)"
+    },
+    {
+     "nums": "(susp-j, min: −8)",
+     "name": null,
+     "fill": "rgb(255, 127, 14)",
+     "stroke": "rgb(68, 68, 68)"
+    }
+   ]
+  }
+ ]
+}

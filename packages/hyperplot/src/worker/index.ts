@@ -17,6 +17,8 @@ interface ChartState {
   id: number;
   traces: (TraceData | undefined)[];
   styles: TraceStyle[];
+  /** trace indices in paint order (undefined = index order) */
+  order: number[] | undefined;
   view: ViewState | null;
   frameId: number;
   dirty: boolean;
@@ -87,7 +89,7 @@ function frame() {
     c.shown = true;
     c.serial++;
     const t0 = performance.now();
-    const { lod, pending } = renderer.render(c.view, c.traces, c.styles, c.serial);
+    const { lod, pending } = renderer.render(c.view, c.traces, c.styles, c.serial, c.order);
     const bitmap = renderer.canvas.transferToImageBitmap();
     post(
       {
@@ -178,7 +180,7 @@ ctx.onmessage = (e: MessageEvent<MainToWorker>) => {
   }
   if (m.t === 'chart') {
     if (m.op === 'create') {
-      charts.set(m.chart, { id: m.chart, traces: [], styles: [], view: null, frameId: 0, dirty: false, paused: false, serial: 0, shown: false });
+      charts.set(m.chart, { id: m.chart, traces: [], styles: [], order: undefined, view: null, frameId: 0, dirty: false, paused: false, serial: 0, shown: false });
     } else {
       const c = charts.get(m.chart);
       if (c && renderer) for (const t of c.traces) if (t) renderer.releaseGpu(t);
@@ -215,7 +217,7 @@ ctx.onmessage = (e: MessageEvent<MainToWorker>) => {
       const old = c.traces[m.trace];
       if (old && renderer) renderer.releaseGpu(old);
       const t = emptyTrace(m.gen, m.rows * m.cols, []);
-      t.grid = { rows: m.rows, cols: m.cols, z: m.z, xEdges: m.xEdges, yEdges: m.yEdges };
+      t.grid = { rows: m.rows, cols: m.cols, z: m.z, xEdges: m.xEdges, yEdges: m.yEdges, method: m.method };
       t.ready = true;
       t.ext = analyseGrid(t, m.trace);
       c.traces[m.trace] = t;
@@ -225,6 +227,7 @@ ctx.onmessage = (e: MessageEvent<MainToWorker>) => {
     }
     case 'traces': {
       c.styles = m.styles;
+      c.order = m.order;
       for (let i = c.styles.length; i < c.traces.length; i++) {
         const t = c.traces[i];
         if (t && renderer) renderer.releaseGpu(t);

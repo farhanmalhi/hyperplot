@@ -1,0 +1,4176 @@
+{
+ "figure": {
+  "name": "gl-unsorted",
+  "data": [
+   {
+    "type": "scattergl",
+    "mode": "markers",
+    "x": [
+     5,
+     1,
+     3,
+     3,
+     2,
+     6,
+     4
+    ],
+    "y": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "name": "shuffled"
+   },
+   {
+    "type": "scatter",
+    "mode": "markers",
+    "x": [
+     3,
+     1,
+     3,
+     5
+    ],
+    "y": [
+     2,
+     2,
+     5,
+     3
+    ],
+    "name": "dupes"
+   }
+  ],
+  "layout": {},
+  "cursors": [
+   {
+    "x": 3,
+    "y": 3.5,
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "x": 3,
+    "y": 5,
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "x": 5.5,
+    "y": 2,
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ },
+ "modes": {
+  "x": {
+   "info": {
+    "layout": {
+     "width": 700,
+     "height": 450,
+     "_size": {
+      "l": 80,
+      "r": 115,
+      "t": 100,
+      "b": 80,
+      "p": 0,
+      "w": 505,
+      "h": 270
+     },
+     "hovermode": "x",
+     "hoverdistance": 20,
+     "spikedistance": -1,
+     "hoverlabel": {
+      "namelength": 15,
+      "showarrow": true,
+      "font": {
+       "family": "Arial, sans-serif",
+       "size": 13,
+       "weight": "normal",
+       "style": "normal",
+       "variant": "normal",
+       "lineposition": "none",
+       "textcase": "normal",
+       "shadow": "none"
+      },
+      "align": "auto",
+      "grouptitlefont": {
+       "family": "Arial, sans-serif",
+       "size": 13,
+       "weight": "normal",
+       "style": "normal",
+       "variant": "normal",
+       "lineposition": "none",
+       "textcase": "normal",
+       "shadow": "none"
+      }
+     },
+     "paper_bgcolor": "#fff",
+     "plot_bgcolor": "#fff",
+     "font": {
+      "family": "\"Open Sans\", verdana, arial, sans-serif",
+      "size": 12,
+      "color": "#444",
+      "weight": "normal",
+      "style": "normal",
+      "variant": "normal",
+      "lineposition": "none",
+      "textcase": "normal",
+      "shadow": "none"
+     },
+     "showlegend": true,
+     "legend": {
+      "bgcolor": "#fff",
+      "bordercolor": "#444",
+      "traceorder": "normal",
+      "font": {
+       "family": "\"Open Sans\", verdana, arial, sans-serif",
+       "size": 12,
+       "color": "#444",
+       "weight": "normal",
+       "style": "normal",
+       "variant": "normal",
+       "lineposition": "none",
+       "textcase": "normal",
+       "shadow": "none"
+      }
+     },
+     "_uid": "d10c92",
+     "xaxis": {
+      "_id": "x",
+      "type": "linear",
+      "range": [
+       0.6756152125279642,
+       6.324384787472036
+      ],
+      "_rl": [
+       0.6756152125279642,
+       6.324384787472036
+      ],
+      "autorange": true,
+      "_offset": 80,
+      "_length": 505,
+      "_m": 89.39999999999999,
+      "_b": -60.39999999999999,
+      "_mainLinePosition": 370.5,
+      "side": "bottom",
+      "color": "#444",
+      "showspikes": false,
+      "hoverformat": "",
+      "unifiedhovertitle": {
+       "text": ""
+      }
+     },
+     "yaxis": {
+      "_id": "y",
+      "type": "linear",
+      "range": [
+       0.5605095541401274,
+       7.439490445859873
+      ],
+      "_rl": [
+       0.5605095541401274,
+       7.439490445859873
+      ],
+      "autorange": true,
+      "_offset": 100,
+      "_length": 270,
+      "_m": -39.25,
+      "_b": 292,
+      "_mainLinePosition": 79.5,
+      "side": "left",
+      "color": "#444",
+      "showspikes": false,
+      "hoverformat": "",
+      "unifiedhovertitle": {
+       "text": ""
+      }
+     }
+    },
+    "traces": [
+     {
+      "index": 0,
+      "type": "scattergl",
+      "mode": "markers",
+      "name": "shuffled",
+      "uid": "beddc5",
+      "visible": true,
+      "hoverinfo": "all",
+      "hovertemplate": "",
+      "opacity": 1,
+      "legendgroup": "",
+      "showlegend": true,
+      "_length": 7,
+      "marker": {
+       "color": "#1f77b4",
+       "size": 6,
+       "symbol": "circle",
+       "opacity": 1,
+       "line": {
+        "color": "#444",
+        "width": 0
+       }
+      },
+      "hoverlabel": {
+       "namelength": 15,
+       "showarrow": true,
+       "font": {
+        "family": "Arial, sans-serif",
+        "size": 13,
+        "weight": "normal",
+        "style": "normal",
+        "variant": "normal",
+        "lineposition": "none",
+        "textcase": "normal",
+        "shadow": "none"
+       },
+       "align": "auto"
+      }
+     },
+     {
+      "index": 1,
+      "type": "scatter",
+      "mode": "markers",
+      "name": "dupes",
+      "uid": "ff653c",
+      "visible": true,
+      "hoverinfo": "all",
+      "hovertemplate": "",
+      "opacity": 1,
+      "legendgroup": "",
+      "showlegend": true,
+      "_length": 4,
+      "marker": {
+       "color": "#ff7f0e",
+       "size": 6,
+       "symbol": "circle",
+       "opacity": 1,
+       "line": {
+        "color": "#444",
+        "width": 0
+       }
+      },
+      "hoverlabel": {
+       "namelength": 15,
+       "showarrow": true,
+       "font": {
+        "family": "Arial, sans-serif",
+        "size": 13,
+        "weight": "normal",
+        "style": "normal",
+        "variant": "normal",
+        "lineposition": "none",
+        "textcase": "normal",
+        "shadow": "none"
+       },
+       "align": "auto"
+      }
+     }
+    ]
+   },
+   "snaps": [
+    {
+     "cursor": {
+      "x": 3,
+      "y": 3.5,
+      "dx": 0,
+      "dy": 0
+     },
+     "client": {
+      "x": 288,
+      "y": 255
+     },
+     "events": 1,
+     "event": {
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": 3,
+        "pointIndex": 3,
+        "x": 3,
+        "y": 4,
+        "xPixel": 287.8,
+        "yPixel": 235,
+        "bbox": {
+         "x0": 286.8,
+         "x1": 288.8,
+         "y0": 234,
+         "y1": 236
+        }
+       },
+       {
+        "curveNumber": 1,
+        "pointNumber": 2,
+        "pointIndex": 2,
+        "x": 3,
+        "y": 5,
+        "xPixel": 287.8,
+        "yPixel": 195.75,
+        "bbox": {
+         "x0": 284.8,
+         "x1": 290.8,
+         "y0": 192.75,
+         "y1": 198.75
+        }
+       }
+      ],
+      "xvals": [
+       3.0022371364653244
+      ],
+      "yvals": [
+       3.4904458598726116
+      ],
+      "xPixel": 288,
+      "yPixel": 255,
+      "xaxes": [
+       "x"
+      ],
+      "yaxes": [
+       "y"
+      ]
+     },
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": 3,
+       "pointIndex": 3,
+       "x": 3,
+       "y": 4,
+       "xPixel": 287.8,
+       "yPixel": 235,
+       "bbox": {
+        "x0": 286.8,
+        "x1": 288.8,
+        "y0": 234,
+        "y1": 236
+       }
+      },
+      {
+       "curveNumber": 1,
+       "pointNumber": 2,
+       "pointIndex": 2,
+       "x": 3,
+       "y": 5,
+       "xPixel": 287.8,
+       "yPixel": 195.75,
+       "bbox": {
+        "x0": 284.8,
+        "x1": 290.8,
+        "y0": 192.75,
+        "y1": 198.75
+       }
+      }
+     ],
+     "allLabels": [
+      {
+       "anchor": "start",
+       "bx": 13.234375,
+       "by": 21,
+       "ty0": 12,
+       "txwidth": 7.234375,
+       "tx2width": 51.296875,
+       "offset": 0,
+       "pos": 235,
+       "posref": 235,
+       "crossPos": 288.8,
+       "del": {
+        "undefined": true
+       },
+       "x0": 206.8,
+       "x1": 208.8,
+       "y0": 134,
+       "y1": 136,
+       "xLabel": "3",
+       "yLabel": "4",
+       "name": "shuffled",
+       "color": "#1f77b4",
+       "fontFamily": "Arial, sans-serif",
+       "fontSize": 13,
+       "textAlign": "auto",
+       "nameLength": 15,
+       "hoverinfo": "all",
+       "hovertemplate": false,
+       "distance": 0,
+       "spikeDistance": 39.25,
+       "index": 3,
+       "xLabelVal": 3,
+       "yLabelVal": 4,
+       "xVal": 3,
+       "yVal": 4,
+       "trace": {
+        "index": 0,
+        "type": "scattergl"
+       },
+       "xa": "x",
+       "ya": "y",
+       "attached": true
+      },
+      {
+       "anchor": "start",
+       "bx": 13.234375,
+       "by": 21,
+       "ty0": 12,
+       "txwidth": 7.234375,
+       "tx2width": 41.421875,
+       "offset": 0,
+       "pos": 195.75,
+       "posref": 195.75,
+       "crossPos": 290.8,
+       "del": {
+        "undefined": true
+       },
+       "x0": 204.8,
+       "x1": 210.8,
+       "y0": 92.75,
+       "y1": 98.75,
+       "xLabel": "3",
+       "yLabel": "5",
+       "text": {
+        "undefined": true
+       },
+       "name": "dupes",
+       "color": "#ff7f0e",
+       "fontFamily": "Arial, sans-serif",
+       "fontSize": 13,
+       "textAlign": "auto",
+       "nameLength": 15,
+       "hoverinfo": "all",
+       "hovertemplate": false,
+       "distance": 0.04444444444444193,
+       "spikeDistance": 56.25033755178109,
+       "index": 2,
+       "xLabelVal": 3,
+       "yLabelVal": 5,
+       "zLabelVal": {
+        "undefined": true
+       },
+       "xVal": 3,
+       "yVal": 5,
+       "trace": {
+        "index": 1,
+        "type": "scatter"
+       },
+       "xa": "x",
+       "ya": "y",
+       "attached": true
+      }
+     ],
+     "order": [
+      "axistext",
+      "hovertext",
+      "hovertext"
+     ],
+     "labels": [
+      {
+       "data": {
+        "anchor": "start",
+        "bx": 13.234375,
+        "by": 21,
+        "ty0": 12,
+        "txwidth": 7.234375,
+        "tx2width": 51.296875,
+        "offset": 0,
+        "pos": 235,
+        "posref": 235,
+        "crossPos": 288.8,
+        "del": {
+         "undefined": true
+        },
+        "x0": 206.8,
+        "x1": 208.8,
+        "y0": 134,
+        "y1": 136,
+        "xLabel": "3",
+        "yLabel": "4",
+        "name": "shuffled",
+        "color": "#1f77b4",
+        "fontFamily": "Arial, sans-serif",
+        "fontSize": 13,
+        "textAlign": "auto",
+        "nameLength": 15,
+        "hoverinfo": "all",
+        "hovertemplate": false,
+        "distance": 0,
+        "spikeDistance": 39.25,
+        "index": 3,
+        "xLabelVal": 3,
+        "yLabelVal": 4,
+        "xVal": 3,
+        "yVal": 4,
+        "trace": {
+         "index": 0,
+         "type": "scattergl"
+        },
+        "xa": "x",
+        "ya": "y"
+       },
+       "transform": "translate(288.8,235)",
+       "path": {
+        "d": "M0,0L6,6v4.5h13.234375v-21H6V-6Z",
+        "style": "stroke-width: 1px; fill: rgb(31, 119, 180); stroke: rgb(255, 255, 255);"
+       },
+       "nums": {
+        "class": "nums",
+        "x": "9",
+        "y": "4.5",
+        "text-anchor": "start",
+        "style": "font-family: Arial, sans-serif; font-size: 13px; font-weight: normal; font-style: normal; font-variant: normal; fill: rgb(255, 255, 255); fill-opacity: 1; white-space: pre;",
+        "data-unformatted": "4",
+        "data-notex": "1",
+        "textContent": "4",
+        "lines": 0,
+        "tspans": []
+       },
+       "name": {
+        "class": "name",
+        "x": "22.234375",
+        "y": "4.5",
+        "text-anchor": "start",
+        "style": "font-family: Arial, sans-serif; font-size: 13px; fill: rgb(31, 119, 180); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;",
+        "data-unformatted": "shuffled",
+        "data-notex": "1",
+        "textContent": "shuffled",
+        "lines": 0,
+        "tspans": []
+       },
+       "rect": {
+        "x": "19.234375",
+        "y": "-11.5",
+        "width": "51.296875",
+        "height": "23",
+        "style": "fill: rgb(255, 255, 255); fill-opacity: 0.8;"
+       },
+       "measure": {
+        "nums": {
+         "width": 7.234375,
+         "height": 15,
+         "top": -12,
+         "left": 0
+        },
+        "name": {
+         "width": 45.296875,
+         "height": 15,
+         "top": -12,
+         "left": 0
+        }
+       }
+      },
+      {
+       "data": {
+        "anchor": "start",
+        "bx": 13.234375,
+        "by": 21,
+        "ty0": 12,
+        "txwidth": 7.234375,
+        "tx2width": 41.421875,
+        "offset": 0,
+        "pos": 195.75,
+        "posref": 195.75,
+        "crossPos": 290.8,
+        "del": {
+         "undefined": true
+        },
+        "x0": 204.8,
+        "x1": 210.8,
+        "y0": 92.75,
+        "y1": 98.75,
+        "xLabel": "3",
+        "yLabel": "5",
+        "text": {
+         "undefined": true
+        },
+        "name": "dupes",
+        "color": "#ff7f0e",
+        "fontFamily": "Arial, sans-serif",
+        "fontSize": 13,
+        "textAlign": "auto",
+        "nameLength": 15,
+        "hoverinfo": "all",
+        "hovertemplate": false,
+        "distance": 0.04444444444444193,
+        "spikeDistance": 56.25033755178109,
+        "index": 2,
+        "xLabelVal": 3,
+        "yLabelVal": 5,
+        "zLabelVal": {
+         "undefined": true
+        },
+        "xVal": 3,
+        "yVal": 5,
+        "trace": {
+         "index": 1,
+         "type": "scatter"
+        },
+        "xa": "x",
+        "ya": "y"
+       },
+       "transform": "translate(290.8,195.75)",
+       "path": {
+        "d": "M0,0L6,6v4.5h13.234375v-21H6V-6Z",
+        "style": "stroke-width: 1px; fill: rgb(255, 127, 14); stroke: rgb(68, 68, 68);"
+       },
+       "nums": {
+        "class": "nums",
+        "x": "9",
+        "y": "4.5",
+        "text-anchor": "start",
+        "style": "font-family: Arial, sans-serif; font-size: 13px; font-weight: normal; font-style: normal; font-variant: normal; fill: rgb(68, 68, 68); fill-opacity: 1; white-space: pre;",
+        "data-unformatted": "5",
+        "data-notex": "1",
+        "textContent": "5",
+        "lines": 0,
+        "tspans": []
+       },
+       "name": {
+        "class": "name",
+        "x": "22.234375",
+        "y": "4.5",
+        "text-anchor": "start",
+        "style": "font-family: Arial, sans-serif; font-size: 13px; fill: rgb(255, 127, 14); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;",
+        "data-unformatted": "dupes",
+        "data-notex": "1",
+        "textContent": "dupes",
+        "lines": 0,
+        "tspans": []
+       },
+       "rect": {
+        "x": "19.234375",
+        "y": "-11.5",
+        "width": "41.421875",
+        "height": "23",
+        "style": "fill: rgb(255, 255, 255); fill-opacity: 0.8;"
+       },
+       "measure": {
+        "nums": {
+         "width": 7.234375,
+         "height": 15,
+         "top": -12,
+         "left": 0
+        },
+        "name": {
+         "width": 35.421875,
+         "height": 15,
+         "top": -12,
+         "left": 0
+        }
+       }
+      }
+     ],
+     "common": {
+      "transform": "translate(287.8,370)",
+      "path": {
+       "d": "M0,0L6,6H6.6171875v21H-6.6171875V6H-6Z",
+       "style": "stroke-width: 1px; fill: rgb(68, 68, 68); stroke: rgb(255, 255, 255);"
+      },
+      "text": {
+       "x": "0",
+       "y": "21",
+       "text-anchor": "middle",
+       "style": "font-family: Arial, sans-serif; font-size: 13px; fill: rgb(255, 255, 255); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;",
+       "data-unformatted": "3",
+       "data-notex": "1",
+       "textContent": "3",
+       "lines": 0,
+       "tspans": []
+      },
+      "measure": {
+       "width": 7.234375,
+       "height": 15,
+       "top": -12,
+       "left": -3.6171875
+      },
+      "tspanWidths": []
+     },
+     "unified": null,
+     "spikes": []
+    },
+    {
+     "cursor": {
+      "x": 3,
+      "y": 5,
+      "dx": 0,
+      "dy": 0
+     },
+     "client": {
+      "x": 288,
+      "y": 196
+     },
+     "events": 1,
+     "event": {
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": 3,
+        "pointIndex": 3,
+        "x": 3,
+        "y": 4,
+        "xPixel": 287.8,
+        "yPixel": 235,
+        "bbox": {
+         "x0": 286.8,
+         "x1": 288.8,
+         "y0": 234,
+         "y1": 236
+        }
+       },
+       {
+        "curveNumber": 1,
+        "pointNumber": 2,
+        "pointIndex": 2,
+        "x": 3,
+        "y": 5,
+        "xPixel": 287.8,
+        "yPixel": 195.75,
+        "bbox": {
+         "x0": 284.8,
+         "x1": 290.8,
+         "y0": 192.75,
+         "y1": 198.75
+        }
+       }
+      ],
+      "xvals": [
+       3.0022371364653244
+      ],
+      "yvals": [
+       4.993630573248407
+      ],
+      "xPixel": 288,
+      "yPixel": 196,
+      "xaxes": [
+       "x"
+      ],
+      "yaxes": [
+       "y"
+      ]
+     },
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": 3,
+       "pointIndex": 3,
+       "x": 3,
+       "y": 4,
+       "xPixel": 287.8,
+       "yPixel": 235,
+       "bbox": {
+        "x0": 286.8,
+        "x1": 288.8,
+        "y0": 234,
+        "y1": 236
+       }
+      },
+      {
+       "curveNumber": 1,
+       "pointNumber": 2,
+       "pointIndex": 2,
+       "x": 3,
+       "y": 5,
+       "xPixel": 287.8,
+       "yPixel": 195.75,
+       "bbox": {
+        "x0": 284.8,
+        "x1": 290.8,
+        "y0": 192.75,
+        "y1": 198.75
+       }
+      }
+     ],
+     "allLabels": [
+      {
+       "anchor": "start",
+       "bx": 13.234375,
+       "by": 21,
+       "ty0": 12,
+       "txwidth": 7.234375,
+       "tx2width": 51.296875,
+       "offset": 0,
+       "pos": 235,
+       "posref": 235,
+       "crossPos": 288.8,
+       "del": {
+        "undefined": true
+       },
+       "x0": 206.8,
+       "x1": 208.8,
+       "y0": 134,
+       "y1": 136,
+       "xLabel": "3",
+       "yLabel": "4",
+       "name": "shuffled",
+       "color": "#1f77b4",
+       "fontFamily": "Arial, sans-serif",
+       "fontSize": 13,
+       "textAlign": "auto",
+       "nameLength": 15,
+       "hoverinfo": "all",
+       "hovertemplate": false,
+       "distance": 0,
+       "spikeDistance": 39.25,
+       "index": 3,
+       "xLabelVal": 3,
+       "yLabelVal": 4,
+       "xVal": 3,
+       "yVal": 4,
+       "trace": {
+        "index": 0,
+        "type": "scattergl"
+       },
+       "xa": "x",
+       "ya": "y",
+       "attached": true
+      },
+      {
+       "anchor": "start",
+       "bx": 13.234375,
+       "by": 21,
+       "ty0": 12,
+       "txwidth": 7.234375,
+       "tx2width": 41.421875,
+       "offset": 0,
+       "pos": 195.75,
+       "posref": 195.75,
+       "crossPos": 290.8,
+       "del": {
+        "undefined": true
+       },
+       "x0": 204.8,
+       "x1": 210.8,
+       "y0": 92.75,
+       "y1": 98.75,
+       "xLabel": "3",
+       "yLabel": "5",
+       "text": {
+        "undefined": true
+       },
+       "name": "dupes",
+       "color": "#ff7f0e",
+       "fontFamily": "Arial, sans-serif",
+       "fontSize": 13,
+       "textAlign": "auto",
+       "nameLength": 15,
+       "hoverinfo": "all",
+       "hovertemplate": false,
+       "distance": 0.04444444444444193,
+       "spikeDistance": 0,
+       "index": 2,
+       "xLabelVal": 3,
+       "yLabelVal": 5,
+       "zLabelVal": {
+        "undefined": true
+       },
+       "xVal": 3,
+       "yVal": 5,
+       "trace": {
+        "index": 1,
+        "type": "scatter"
+       },
+       "xa": "x",
+       "ya": "y",
+       "attached": true
+      }
+     ],
+     "order": [
+      "axistext",
+      "hovertext",
+      "hovertext"
+     ],
+     "labels": [
+      {
+       "data": {
+        "anchor": "start",
+        "bx": 13.234375,
+        "by": 21,
+        "ty0": 12,
+        "txwidth": 7.234375,
+        "tx2width": 51.296875,
+        "offset": 0,
+        "pos": 235,
+        "posref": 235,
+        "crossPos": 288.8,
+        "del": {
+         "undefined": true
+        },
+        "x0": 206.8,
+        "x1": 208.8,
+        "y0": 134,
+        "y1": 136,
+        "xLabel": "3",
+        "yLabel": "4",
+        "name": "shuffled",
+        "color": "#1f77b4",
+        "fontFamily": "Arial, sans-serif",
+        "fontSize": 13,
+        "textAlign": "auto",
+        "nameLength": 15,
+        "hoverinfo": "all",
+        "hovertemplate": false,
+        "distance": 0,
+        "spikeDistance": 39.25,
+        "index": 3,
+        "xLabelVal": 3,
+        "yLabelVal": 4,
+        "xVal": 3,
+        "yVal": 4,
+        "trace": {
+         "index": 0,
+         "type": "scattergl"
+        },
+        "xa": "x",
+        "ya": "y"
+       },
+       "transform": "translate(288.8,235)",
+       "path": {
+        "d": "M0,0L6,6v4.5h13.234375v-21H6V-6Z",
+        "style": "stroke-width: 1px; fill: rgb(31, 119, 180); stroke: rgb(255, 255, 255);"
+       },
+       "nums": {
+        "class": "nums",
+        "x": "9",
+        "y": "4.5",
+        "text-anchor": "start",
+        "style": "font-family: Arial, sans-serif; font-size: 13px; font-weight: normal; font-style: normal; font-variant: normal; fill: rgb(255, 255, 255); fill-opacity: 1; white-space: pre;",
+        "data-unformatted": "4",
+        "data-notex": "1",
+        "textContent": "4",
+        "lines": 0,
+        "tspans": []
+       },
+       "name": {
+        "class": "name",
+        "x": "22.234375",
+        "y": "4.5",
+        "text-anchor": "start",
+        "style": "font-family: Arial, sans-serif; font-size: 13px; fill: rgb(31, 119, 180); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;",
+        "data-unformatted": "shuffled",
+        "data-notex": "1",
+        "textContent": "shuffled",
+        "lines": 0,
+        "tspans": []
+       },
+       "rect": {
+        "x": "19.234375",
+        "y": "-11.5",
+        "width": "51.296875",
+        "height": "23",
+        "style": "fill: rgb(255, 255, 255); fill-opacity: 0.8;"
+       },
+       "measure": {
+        "nums": {
+         "width": 7.234375,
+         "height": 15,
+         "top": -12,
+         "left": 0
+        },
+        "name": {
+         "width": 45.296875,
+         "height": 15,
+         "top": -12,
+         "left": 0
+        }
+       }
+      },
+      {
+       "data": {
+        "anchor": "start",
+        "bx": 13.234375,
+        "by": 21,
+        "ty0": 12,
+        "txwidth": 7.234375,
+        "tx2width": 41.421875,
+        "offset": 0,
+        "pos": 195.75,
+        "posref": 195.75,
+        "crossPos": 290.8,
+        "del": {
+         "undefined": true
+        },
+        "x0": 204.8,
+        "x1": 210.8,
+        "y0": 92.75,
+        "y1": 98.75,
+        "xLabel": "3",
+        "yLabel": "5",
+        "text": {
+         "undefined": true
+        },
+        "name": "dupes",
+        "color": "#ff7f0e",
+        "fontFamily": "Arial, sans-serif",
+        "fontSize": 13,
+        "textAlign": "auto",
+        "nameLength": 15,
+        "hoverinfo": "all",
+        "hovertemplate": false,
+        "distance": 0.04444444444444193,
+        "spikeDistance": 0,
+        "index": 2,
+        "xLabelVal": 3,
+        "yLabelVal": 5,
+        "zLabelVal": {
+         "undefined": true
+        },
+        "xVal": 3,
+        "yVal": 5,
+        "trace": {
+         "index": 1,
+         "type": "scatter"
+        },
+        "xa": "x",
+        "ya": "y"
+       },
+       "transform": "translate(290.8,195.75)",
+       "path": {
+        "d": "M0,0L6,6v4.5h13.234375v-21H6V-6Z",
+        "style": "stroke-width: 1px; fill: rgb(255, 127, 14); stroke: rgb(68, 68, 68);"
+       },
+       "nums": {
+        "class": "nums",
+        "x": "9",
+        "y": "4.5",
+        "text-anchor": "start",
+        "style": "font-family: Arial, sans-serif; font-size: 13px; font-weight: normal; font-style: normal; font-variant: normal; fill: rgb(68, 68, 68); fill-opacity: 1; white-space: pre;",
+        "data-unformatted": "5",
+        "data-notex": "1",
+        "textContent": "5",
+        "lines": 0,
+        "tspans": []
+       },
+       "name": {
+        "class": "name",
+        "x": "22.234375",
+        "y": "4.5",
+        "text-anchor": "start",
+        "style": "font-family: Arial, sans-serif; font-size: 13px; fill: rgb(255, 127, 14); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;",
+        "data-unformatted": "dupes",
+        "data-notex": "1",
+        "textContent": "dupes",
+        "lines": 0,
+        "tspans": []
+       },
+       "rect": {
+        "x": "19.234375",
+        "y": "-11.5",
+        "width": "41.421875",
+        "height": "23",
+        "style": "fill: rgb(255, 255, 255); fill-opacity: 0.8;"
+       },
+       "measure": {
+        "nums": {
+         "width": 7.234375,
+         "height": 15,
+         "top": -12,
+         "left": 0
+        },
+        "name": {
+         "width": 35.421875,
+         "height": 15,
+         "top": -12,
+         "left": 0
+        }
+       }
+      }
+     ],
+     "common": {
+      "transform": "translate(287.8,370)",
+      "path": {
+       "d": "M0,0L6,6H6.6171875v21H-6.6171875V6H-6Z",
+       "style": "stroke-width: 1px; fill: rgb(68, 68, 68); stroke: rgb(255, 255, 255);"
+      },
+      "text": {
+       "x": "0",
+       "y": "21",
+       "text-anchor": "middle",
+       "style": "font-family: Arial, sans-serif; font-size: 13px; fill: rgb(255, 255, 255); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;",
+       "data-unformatted": "3",
+       "data-notex": "1",
+       "textContent": "3",
+       "lines": 0,
+       "tspans": []
+      },
+      "measure": {
+       "width": 7.234375,
+       "height": 15,
+       "top": -12,
+       "left": -3.6171875
+      },
+      "tspanWidths": []
+     },
+     "unified": null,
+     "spikes": []
+    },
+    {
+     "cursor": {
+      "x": 5.5,
+      "y": 2,
+      "dx": 0,
+      "dy": 0
+     },
+     "client": {
+      "x": 511,
+      "y": 314
+     },
+     "events": 0,
+     "event": null,
+     "hoverdata": null,
+     "allLabels": [],
+     "order": [],
+     "labels": [],
+     "common": null,
+     "unified": null,
+     "spikes": []
+    }
+   ]
+  },
+  "y": {
+   "info": {
+    "layout": {
+     "width": 700,
+     "height": 450,
+     "_size": {
+      "l": 80,
+      "r": 115,
+      "t": 100,
+      "b": 80,
+      "p": 0,
+      "w": 505,
+      "h": 270
+     },
+     "hovermode": "y",
+     "hoverdistance": 20,
+     "spikedistance": -1,
+     "hoverlabel": {
+      "namelength": 15,
+      "showarrow": true,
+      "font": {
+       "family": "Arial, sans-serif",
+       "size": 13,
+       "weight": "normal",
+       "style": "normal",
+       "variant": "normal",
+       "lineposition": "none",
+       "textcase": "normal",
+       "shadow": "none"
+      },
+      "align": "auto",
+      "grouptitlefont": {
+       "family": "Arial, sans-serif",
+       "size": 13,
+       "weight": "normal",
+       "style": "normal",
+       "variant": "normal",
+       "lineposition": "none",
+       "textcase": "normal",
+       "shadow": "none"
+      }
+     },
+     "paper_bgcolor": "#fff",
+     "plot_bgcolor": "#fff",
+     "font": {
+      "family": "\"Open Sans\", verdana, arial, sans-serif",
+      "size": 12,
+      "color": "#444",
+      "weight": "normal",
+      "style": "normal",
+      "variant": "normal",
+      "lineposition": "none",
+      "textcase": "normal",
+      "shadow": "none"
+     },
+     "showlegend": true,
+     "legend": {
+      "bgcolor": "#fff",
+      "bordercolor": "#444",
+      "traceorder": "normal",
+      "font": {
+       "family": "\"Open Sans\", verdana, arial, sans-serif",
+       "size": 12,
+       "color": "#444",
+       "weight": "normal",
+       "style": "normal",
+       "variant": "normal",
+       "lineposition": "none",
+       "textcase": "normal",
+       "shadow": "none"
+      }
+     },
+     "_uid": "c827f7",
+     "xaxis": {
+      "_id": "x",
+      "type": "linear",
+      "range": [
+       0.6756152125279642,
+       6.324384787472036
+      ],
+      "_rl": [
+       0.6756152125279642,
+       6.324384787472036
+      ],
+      "autorange": true,
+      "_offset": 80,
+      "_length": 505,
+      "_m": 89.39999999999999,
+      "_b": -60.39999999999999,
+      "_mainLinePosition": 370.5,
+      "side": "bottom",
+      "color": "#444",
+      "showspikes": false,
+      "hoverformat": "",
+      "unifiedhovertitle": {
+       "text": ""
+      }
+     },
+     "yaxis": {
+      "_id": "y",
+      "type": "linear",
+      "range": [
+       0.5605095541401274,
+       7.439490445859873
+      ],
+      "_rl": [
+       0.5605095541401274,
+       7.439490445859873
+      ],
+      "autorange": true,
+      "_offset": 100,
+      "_length": 270,
+      "_m": -39.25,
+      "_b": 292,
+      "_mainLinePosition": 79.5,
+      "side": "left",
+      "color": "#444",
+      "showspikes": false,
+      "hoverformat": "",
+      "unifiedhovertitle": {
+       "text": ""
+      }
+     }
+    },
+    "traces": [
+     {
+      "index": 0,
+      "type": "scattergl",
+      "mode": "markers",
+      "name": "shuffled",
+      "uid": "8acabf",
+      "visible": true,
+      "hoverinfo": "all",
+      "hovertemplate": "",
+      "opacity": 1,
+      "legendgroup": "",
+      "showlegend": true,
+      "_length": 7,
+      "marker": {
+       "color": "#1f77b4",
+       "size": 6,
+       "symbol": "circle",
+       "opacity": 1,
+       "line": {
+        "color": "#444",
+        "width": 0
+       }
+      },
+      "hoverlabel": {
+       "namelength": 15,
+       "showarrow": true,
+       "font": {
+        "family": "Arial, sans-serif",
+        "size": 13,
+        "weight": "normal",
+        "style": "normal",
+        "variant": "normal",
+        "lineposition": "none",
+        "textcase": "normal",
+        "shadow": "none"
+       },
+       "align": "auto"
+      }
+     },
+     {
+      "index": 1,
+      "type": "scatter",
+      "mode": "markers",
+      "name": "dupes",
+      "uid": "af1985",
+      "visible": true,
+      "hoverinfo": "all",
+      "hovertemplate": "",
+      "opacity": 1,
+      "legendgroup": "",
+      "showlegend": true,
+      "_length": 4,
+      "marker": {
+       "color": "#ff7f0e",
+       "size": 6,
+       "symbol": "circle",
+       "opacity": 1,
+       "line": {
+        "color": "#444",
+        "width": 0
+       }
+      },
+      "hoverlabel": {
+       "namelength": 15,
+       "showarrow": true,
+       "font": {
+        "family": "Arial, sans-serif",
+        "size": 13,
+        "weight": "normal",
+        "style": "normal",
+        "variant": "normal",
+        "lineposition": "none",
+        "textcase": "normal",
+        "shadow": "none"
+       },
+       "align": "auto"
+      }
+     }
+    ]
+   },
+   "snaps": [
+    {
+     "cursor": {
+      "x": 3,
+      "y": 3.5,
+      "dx": 0,
+      "dy": 0
+     },
+     "client": {
+      "x": 288,
+      "y": 255
+     },
+     "events": 1,
+     "event": {
+      "points": [
+       {
+        "curveNumber": 1,
+        "pointNumber": 3,
+        "pointIndex": 3,
+        "x": 5,
+        "y": 3,
+        "xPixel": 466.6,
+        "yPixel": 274.25,
+        "bbox": {
+         "x0": 463.6,
+         "x1": 469.6,
+         "y0": 271.25,
+         "y1": 277.25
+        }
+       }
+      ],
+      "xvals": [
+       3.0022371364653244
+      ],
+      "yvals": [
+       3.4904458598726116
+      ],
+      "xPixel": 288,
+      "yPixel": 255,
+      "xaxes": [
+       "x"
+      ],
+      "yaxes": [
+       "y"
+      ]
+     },
+     "hoverdata": [
+      {
+       "curveNumber": 1,
+       "pointNumber": 3,
+       "pointIndex": 3,
+       "x": 5,
+       "y": 3,
+       "xPixel": 466.6,
+       "yPixel": 274.25,
+       "bbox": {
+        "x0": 463.6,
+        "x1": 469.6,
+        "y0": 271.25,
+        "y1": 277.25
+       }
+      }
+     ],
+     "allLabels": [
+      {
+       "anchor": "start",
+       "bx": 13.234375,
+       "by": 21,
+       "ty0": 12,
+       "txwidth": 7.234375,
+       "tx2width": 41.421875,
+       "offset": 0,
+       "pos": 466.6,
+       "posref": 466.6,
+       "crossPos": 277.25,
+       "del": {
+        "undefined": true
+       },
+       "x0": 383.6,
+       "x1": 389.6,
+       "y0": 171.25,
+       "y1": 177.25,
+       "xLabel": "5",
+       "yLabel": "3",
+       "text": {
+        "undefined": true
+       },
+       "name": "dupes",
+       "color": "#ff7f0e",
+       "fontFamily": "Arial, sans-serif",
+       "fontSize": 13,
+       "textAlign": "auto",
+       "nameLength": 15,
+       "hoverinfo": "all",
+       "hovertemplate": false,
+       "distance": 16.916666666666668,
+       "spikeDistance": 176.63441346245438,
+       "index": 3,
+       "xLabelVal": 5,
+       "yLabelVal": 3,
+       "zLabelVal": {
+        "undefined": true
+       },
+       "xVal": 5,
+       "yVal": 3,
+       "trace": {
+        "index": 1,
+        "type": "scatter"
+       },
+       "xa": "x",
+       "ya": "y",
+       "attached": true
+      }
+     ],
+     "order": [
+      "axistext",
+      "hovertext"
+     ],
+     "labels": [
+      {
+       "data": {
+        "anchor": "start",
+        "bx": 13.234375,
+        "by": 21,
+        "ty0": 12,
+        "txwidth": 7.234375,
+        "tx2width": 41.421875,
+        "offset": 0,
+        "pos": 466.6,
+        "posref": 466.6,
+        "crossPos": 277.25,
+        "del": {
+         "undefined": true
+        },
+        "x0": 383.6,
+        "x1": 389.6,
+        "y0": 171.25,
+        "y1": 177.25,
+        "xLabel": "5",
+        "yLabel": "3",
+        "text": {
+         "undefined": true
+        },
+        "name": "dupes",
+        "color": "#ff7f0e",
+        "fontFamily": "Arial, sans-serif",
+        "fontSize": 13,
+        "textAlign": "auto",
+        "nameLength": 15,
+        "hoverinfo": "all",
+        "hovertemplate": false,
+        "distance": 16.916666666666668,
+        "spikeDistance": 176.63441346245438,
+        "index": 3,
+        "xLabelVal": 5,
+        "yLabelVal": 3,
+        "zLabelVal": {
+         "undefined": true
+        },
+        "xVal": 5,
+        "yVal": 3,
+        "trace": {
+         "index": 1,
+         "type": "scatter"
+        },
+        "xa": "x",
+        "ya": "y"
+       },
+       "transform": "translate(466.6,277.25)rotate(60)",
+       "path": {
+        "d": "M0,0L6,6v4.5h13.234375v-21H6V-6Z",
+        "style": "stroke-width: 1px; fill: rgb(255, 127, 14); stroke: rgb(68, 68, 68);"
+       },
+       "nums": {
+        "class": "nums",
+        "x": "9",
+        "y": "4.5",
+        "text-anchor": "start",
+        "style": "font-family: Arial, sans-serif; font-size: 13px; font-weight: normal; font-style: normal; font-variant: normal; fill: rgb(68, 68, 68); fill-opacity: 1; white-space: pre;",
+        "data-unformatted": "5",
+        "data-notex": "1",
+        "textContent": "5",
+        "lines": 0,
+        "tspans": []
+       },
+       "name": {
+        "class": "name",
+        "x": "22.234375",
+        "y": "4.5",
+        "text-anchor": "start",
+        "style": "font-family: Arial, sans-serif; font-size: 13px; fill: rgb(255, 127, 14); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;",
+        "data-unformatted": "dupes",
+        "data-notex": "1",
+        "textContent": "dupes",
+        "lines": 0,
+        "tspans": []
+       },
+       "rect": {
+        "x": "19.234375",
+        "y": "-11.5",
+        "width": "41.421875",
+        "height": "23",
+        "style": "fill: rgb(255, 255, 255); fill-opacity: 0.8;"
+       },
+       "measure": {
+        "nums": {
+         "width": 7.234375,
+         "height": 15,
+         "top": -12,
+         "left": 0
+        },
+        "name": {
+         "width": 35.421875,
+         "height": 15,
+         "top": -12,
+         "left": 0
+        }
+       }
+      }
+     ],
+     "common": {
+      "transform": "translate(80,274.25)",
+      "path": {
+       "d": "M0,0L-6,6V10.5h-13.234375V-10.5H-6V-6Z",
+       "style": "stroke-width: 1px; fill: rgb(68, 68, 68); stroke: rgb(255, 255, 255);"
+      },
+      "text": {
+       "x": "-9",
+       "y": "4.5",
+       "text-anchor": "end",
+       "style": "font-family: Arial, sans-serif; font-size: 13px; fill: rgb(255, 255, 255); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;",
+       "data-unformatted": "3",
+       "data-notex": "1",
+       "textContent": "3",
+       "lines": 0,
+       "tspans": []
+      },
+      "measure": {
+       "width": 7.234375,
+       "height": 15,
+       "top": -12,
+       "left": -7.234375
+      },
+      "tspanWidths": []
+     },
+     "unified": null,
+     "spikes": []
+    },
+    {
+     "cursor": {
+      "x": 3,
+      "y": 5,
+      "dx": 0,
+      "dy": 0
+     },
+     "client": {
+      "x": 288,
+      "y": 196
+     },
+     "events": 1,
+     "event": {
+      "points": [
+       {
+        "curveNumber": 1,
+        "pointNumber": 2,
+        "pointIndex": 2,
+        "x": 3,
+        "y": 5,
+        "xPixel": 287.8,
+        "yPixel": 195.75,
+        "bbox": {
+         "x0": 284.8,
+         "x1": 290.8,
+         "y0": 192.75,
+         "y1": 198.75
+        }
+       }
+      ],
+      "xvals": [
+       3.0022371364653244
+      ],
+      "yvals": [
+       4.993630573248407
+      ],
+      "xPixel": 288,
+      "yPixel": 196,
+      "xaxes": [
+       "x"
+      ],
+      "yaxes": [
+       "y"
+      ]
+     },
+     "hoverdata": [
+      {
+       "curveNumber": 1,
+       "pointNumber": 2,
+       "pointIndex": 2,
+       "x": 3,
+       "y": 5,
+       "xPixel": 287.8,
+       "yPixel": 195.75,
+       "bbox": {
+        "x0": 284.8,
+        "x1": 290.8,
+        "y0": 192.75,
+        "y1": 198.75
+       }
+      }
+     ],
+     "allLabels": [
+      {
+       "anchor": "start",
+       "bx": 13.234375,
+       "by": 21,
+       "ty0": 12,
+       "txwidth": 7.234375,
+       "tx2width": 41.421875,
+       "offset": 0,
+       "pos": 287.8,
+       "posref": 287.8,
+       "crossPos": 198.75,
+       "del": {
+        "undefined": true
+       },
+       "x0": 204.8,
+       "x1": 210.8,
+       "y0": 92.75,
+       "y1": 98.75,
+       "xLabel": "3",
+       "yLabel": "5",
+       "text": {
+        "undefined": true
+       },
+       "name": "dupes",
+       "color": "#ff7f0e",
+       "fontFamily": "Arial, sans-serif",
+       "fontSize": 13,
+       "textAlign": "auto",
+       "nameLength": 15,
+       "hoverinfo": "all",
+       "hovertemplate": false,
+       "distance": 0.05555555555555556,
+       "spikeDistance": 0,
+       "index": 2,
+       "xLabelVal": 3,
+       "yLabelVal": 5,
+       "zLabelVal": {
+        "undefined": true
+       },
+       "xVal": 3,
+       "yVal": 5,
+       "trace": {
+        "index": 1,
+        "type": "scatter"
+       },
+       "xa": "x",
+       "ya": "y",
+       "attached": true
+      }
+     ],
+     "order": [
+      "axistext",
+      "hovertext"
+     ],
+     "labels": [
+      {
+       "data": {
+        "anchor": "start",
+        "bx": 13.234375,
+        "by": 21,
+        "ty0": 12,
+        "txwidth": 7.234375,
+        "tx2width": 41.421875,
+        "offset": 0,
+        "pos": 287.8,
+        "posref": 287.8,
+        "crossPos": 198.75,
+        "del": {
+         "undefined": true
+        },
+        "x0": 204.8,
+        "x1": 210.8,
+        "y0": 92.75,
+        "y1": 98.75,
+        "xLabel": "3",
+        "yLabel": "5",
+        "text": {
+         "undefined": true
+        },
+        "name": "dupes",
+        "color": "#ff7f0e",
+        "fontFamily": "Arial, sans-serif",
+        "fontSize": 13,
+        "textAlign": "auto",
+        "nameLength": 15,
+        "hoverinfo": "all",
+        "hovertemplate": false,
+        "distance": 0.05555555555555556,
+        "spikeDistance": 0,
+        "index": 2,
+        "xLabelVal": 3,
+        "yLabelVal": 5,
+        "zLabelVal": {
+         "undefined": true
+        },
+        "xVal": 3,
+        "yVal": 5,
+        "trace": {
+         "index": 1,
+         "type": "scatter"
+        },
+        "xa": "x",
+        "ya": "y"
+       },
+       "transform": "translate(287.8,198.75)rotate(60)",
+       "path": {
+        "d": "M0,0L6,6v4.5h13.234375v-21H6V-6Z",
+        "style": "stroke-width: 1px; fill: rgb(255, 127, 14); stroke: rgb(68, 68, 68);"
+       },
+       "nums": {
+        "class": "nums",
+        "x": "9",
+        "y": "4.5",
+        "text-anchor": "start",
+        "style": "font-family: Arial, sans-serif; font-size: 13px; font-weight: normal; font-style: normal; font-variant: normal; fill: rgb(68, 68, 68); fill-opacity: 1; white-space: pre;",
+        "data-unformatted": "3",
+        "data-notex": "1",
+        "textContent": "3",
+        "lines": 0,
+        "tspans": []
+       },
+       "name": {
+        "class": "name",
+        "x": "22.234375",
+        "y": "4.5",
+        "text-anchor": "start",
+        "style": "font-family: Arial, sans-serif; font-size: 13px; fill: rgb(255, 127, 14); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;",
+        "data-unformatted": "dupes",
+        "data-notex": "1",
+        "textContent": "dupes",
+        "lines": 0,
+        "tspans": []
+       },
+       "rect": {
+        "x": "19.234375",
+        "y": "-11.5",
+        "width": "41.421875",
+        "height": "23",
+        "style": "fill: rgb(255, 255, 255); fill-opacity: 0.8;"
+       },
+       "measure": {
+        "nums": {
+         "width": 7.234375,
+         "height": 15,
+         "top": -12,
+         "left": 0
+        },
+        "name": {
+         "width": 35.421875,
+         "height": 15,
+         "top": -12,
+         "left": 0
+        }
+       }
+      }
+     ],
+     "common": {
+      "transform": "translate(80,195.75)",
+      "path": {
+       "d": "M0,0L-6,6V10.5h-13.234375V-10.5H-6V-6Z",
+       "style": "stroke-width: 1px; fill: rgb(68, 68, 68); stroke: rgb(255, 255, 255);"
+      },
+      "text": {
+       "x": "-9",
+       "y": "4.5",
+       "text-anchor": "end",
+       "style": "font-family: Arial, sans-serif; font-size: 13px; fill: rgb(255, 255, 255); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;",
+       "data-unformatted": "5",
+       "data-notex": "1",
+       "textContent": "5",
+       "lines": 0,
+       "tspans": []
+      },
+      "measure": {
+       "width": 7.234375,
+       "height": 15,
+       "top": -12,
+       "left": -7.234375
+      },
+      "tspanWidths": []
+     },
+     "unified": null,
+     "spikes": []
+    },
+    {
+     "cursor": {
+      "x": 5.5,
+      "y": 2,
+      "dx": 0,
+      "dy": 0
+     },
+     "client": {
+      "x": 511,
+      "y": 314
+     },
+     "events": 1,
+     "event": {
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": 1,
+        "pointIndex": 1,
+        "x": 1,
+        "y": 2,
+        "xPixel": 109,
+        "yPixel": 313.5,
+        "bbox": {
+         "x0": 108,
+         "x1": 110,
+         "y0": 312.5,
+         "y1": 314.5
+        }
+       },
+       {
+        "curveNumber": 1,
+        "pointNumber": 1,
+        "pointIndex": 1,
+        "x": 1,
+        "y": 2,
+        "xPixel": 109,
+        "yPixel": 313.5,
+        "bbox": {
+         "x0": 106,
+         "x1": 112,
+         "y0": 310.5,
+         "y1": 316.5
+        }
+       }
+      ],
+      "xvals": [
+       5.496644295302014
+      ],
+      "yvals": [
+       1.9872611464968153
+      ],
+      "xPixel": 511,
+      "yPixel": 314,
+      "xaxes": [
+       "x"
+      ],
+      "yaxes": [
+       "y"
+      ]
+     },
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": 1,
+       "pointIndex": 1,
+       "x": 1,
+       "y": 2,
+       "xPixel": 109,
+       "yPixel": 313.5,
+       "bbox": {
+        "x0": 108,
+        "x1": 110,
+        "y0": 312.5,
+        "y1": 314.5
+       }
+      },
+      {
+       "curveNumber": 1,
+       "pointNumber": 1,
+       "pointIndex": 1,
+       "x": 1,
+       "y": 2,
+       "xPixel": 109,
+       "yPixel": 313.5,
+       "bbox": {
+        "x0": 106,
+        "x1": 112,
+        "y0": 310.5,
+        "y1": 316.5
+       }
+      }
+     ],
+     "allLabels": [
+      {
+       "anchor": "start",
+       "bx": 13.234375,
+       "by": 21,
+       "ty0": 12,
+       "txwidth": 7.234375,
+       "tx2width": 51.296875,
+       "offset": -12.124355652982144,
+       "pos": 109,
+       "posref": 109,
+       "crossPos": 314.5,
+       "del": {
+        "undefined": true
+       },
+       "x0": 28,
+       "x1": 30,
+       "y0": 212.5,
+       "y1": 214.5,
+       "xLabel": "1",
+       "yLabel": "2",
+       "name": "shuffled",
+       "color": "#1f77b4",
+       "fontFamily": "Arial, sans-serif",
+       "fontSize": 13,
+       "textAlign": "auto",
+       "nameLength": 15,
+       "hoverinfo": "all",
+       "hovertemplate": false,
+       "distance": 0,
+       "spikeDistance": 0,
+       "index": 1,
+       "xLabelVal": 1,
+       "yLabelVal": 2,
+       "xVal": 1,
+       "yVal": 2,
+       "trace": {
+        "index": 0,
+        "type": "scattergl"
+       },
+       "xa": "x",
+       "ya": "y",
+       "attached": true
+      },
+      {
+       "anchor": "start",
+       "bx": 13.234375,
+       "by": 21,
+       "ty0": 12,
+       "txwidth": 7.234375,
+       "tx2width": 41.421875,
+       "offset": 12.124355652982144,
+       "pos": 109,
+       "posref": 109,
+       "crossPos": 316.5,
+       "del": {
+        "undefined": true
+       },
+       "x0": 26,
+       "x1": 32,
+       "y0": 210.5,
+       "y1": 216.5,
+       "xLabel": "1",
+       "yLabel": "2",
+       "text": {
+        "undefined": true
+       },
+       "name": "dupes",
+       "color": "#ff7f0e",
+       "fontFamily": "Arial, sans-serif",
+       "fontSize": 13,
+       "textAlign": "auto",
+       "nameLength": 15,
+       "hoverinfo": "all",
+       "hovertemplate": false,
+       "distance": 0.11111111111111112,
+       "spikeDistance": 399.0003109451534,
+       "index": 1,
+       "xLabelVal": 1,
+       "yLabelVal": 2,
+       "zLabelVal": {
+        "undefined": true
+       },
+       "xVal": 1,
+       "yVal": 2,
+       "trace": {
+        "index": 1,
+        "type": "scatter"
+       },
+       "xa": "x",
+       "ya": "y",
+       "attached": true
+      }
+     ],
+     "order": [
+      "axistext",
+      "hovertext",
+      "hovertext"
+     ],
+     "labels": [
+      {
+       "data": {
+        "anchor": "start",
+        "bx": 13.234375,
+        "by": 21,
+        "ty0": 12,
+        "txwidth": 7.234375,
+        "tx2width": 51.296875,
+        "offset": -12.124355652982144,
+        "pos": 109,
+        "posref": 109,
+        "crossPos": 314.5,
+        "del": {
+         "undefined": true
+        },
+        "x0": 28,
+        "x1": 30,
+        "y0": 212.5,
+        "y1": 214.5,
+        "xLabel": "1",
+        "yLabel": "2",
+        "name": "shuffled",
+        "color": "#1f77b4",
+        "fontFamily": "Arial, sans-serif",
+        "fontSize": 13,
+        "textAlign": "auto",
+        "nameLength": 15,
+        "hoverinfo": "all",
+        "hovertemplate": false,
+        "distance": 0,
+        "spikeDistance": 0,
+        "index": 1,
+        "xLabelVal": 1,
+        "yLabelVal": 2,
+        "xVal": 1,
+        "yVal": 2,
+        "trace": {
+         "index": 0,
+         "type": "scattergl"
+        },
+        "xa": "x",
+        "ya": "y"
+       },
+       "transform": "translate(109,314.5)rotate(60)",
+       "path": {
+        "d": "M0,0L-0.06217782649107395,16.5v4.5h13.234375v-21H-0.06217782649107395V4.500000000000002Z",
+        "style": "stroke-width: 1px; fill: rgb(31, 119, 180); stroke: rgb(255, 255, 255);"
+       },
+       "nums": {
+        "class": "nums",
+        "x": "2.937822173508926",
+        "y": "15",
+        "text-anchor": "start",
+        "style": "font-family: Arial, sans-serif; font-size: 13px; font-weight: normal; font-style: normal; font-variant: normal; fill: rgb(255, 255, 255); fill-opacity: 1; white-space: pre;",
+        "data-unformatted": "1",
+        "data-notex": "1",
+        "textContent": "1",
+        "lines": 0,
+        "tspans": []
+       },
+       "name": {
+        "class": "name",
+        "x": "16.172197173508927",
+        "y": "15",
+        "text-anchor": "start",
+        "style": "font-family: Arial, sans-serif; font-size: 13px; fill: rgb(31, 119, 180); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;",
+        "data-unformatted": "shuffled",
+        "data-notex": "1",
+        "textContent": "shuffled",
+        "lines": 0,
+        "tspans": []
+       },
+       "rect": {
+        "x": "13.172197173508927",
+        "y": "-0.9999999999999982",
+        "width": "51.296875",
+        "height": "23",
+        "style": "fill: rgb(255, 255, 255); fill-opacity: 0.8;"
+       },
+       "measure": {
+        "nums": {
+         "width": 7.234375,
+         "height": 15,
+         "top": -12,
+         "left": 0
+        },
+        "name": {
+         "width": 45.296875,
+         "height": 15,
+         "top": -12,
+         "left": 0
+        }
+       }
+      },
+      {
+       "data": {
+        "anchor": "start",
+        "bx": 13.234375,
+        "by": 21,
+        "ty0": 12,
+        "txwidth": 7.234375,
+        "tx2width": 41.421875,
+        "offset": 12.124355652982144,
+        "pos": 109,
+        "posref": 109,
+        "crossPos": 316.5,
+        "del": {
+         "undefined": true
+        },
+        "x0": 26,
+        "x1": 32,
+        "y0": 210.5,
+        "y1": 216.5,
+        "xLabel": "1",
+        "yLabel": "2",
+        "text": {
+         "undefined": true
+        },
+        "name": "dupes",
+        "color": "#ff7f0e",
+        "fontFamily": "Arial, sans-serif",
+        "fontSize": 13,
+        "textAlign": "auto",
+        "nameLength": 15,
+        "hoverinfo": "all",
+        "hovertemplate": false,
+        "distance": 0.11111111111111112,
+        "spikeDistance": 399.0003109451534,
+        "index": 1,
+        "xLabelVal": 1,
+        "yLabelVal": 2,
+        "zLabelVal": {
+         "undefined": true
+        },
+        "xVal": 1,
+        "yVal": 2,
+        "trace": {
+         "index": 1,
+         "type": "scatter"
+        },
+        "xa": "x",
+        "ya": "y"
+       },
+       "transform": "translate(109,316.5)rotate(60)",
+       "path": {
+        "d": "M0,0L12.062177826491073,-4.500000000000002v4.5h13.234375v-21H12.062177826491073V-16.5Z",
+        "style": "stroke-width: 1px; fill: rgb(255, 127, 14); stroke: rgb(68, 68, 68);"
+       },
+       "nums": {
+        "class": "nums",
+        "x": "15.062177826491073",
+        "y": "-6.000000000000002",
+        "text-anchor": "start",
+        "style": "font-family: Arial, sans-serif; font-size: 13px; font-weight: normal; font-style: normal; font-variant: normal; fill: rgb(68, 68, 68); fill-opacity: 1; white-space: pre;",
+        "data-unformatted": "1",
+        "data-notex": "1",
+        "textContent": "1",
+        "lines": 0,
+        "tspans": []
+       },
+       "name": {
+        "class": "name",
+        "x": "28.296552826491073",
+        "y": "-6.000000000000002",
+        "text-anchor": "start",
+        "style": "font-family: Arial, sans-serif; font-size: 13px; fill: rgb(255, 127, 14); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;",
+        "data-unformatted": "dupes",
+        "data-notex": "1",
+        "textContent": "dupes",
+        "lines": 0,
+        "tspans": []
+       },
+       "rect": {
+        "x": "25.296552826491073",
+        "y": "-22",
+        "width": "41.421875",
+        "height": "23",
+        "style": "fill: rgb(255, 255, 255); fill-opacity: 0.8;"
+       },
+       "measure": {
+        "nums": {
+         "width": 7.234375,
+         "height": 15,
+         "top": -12,
+         "left": 0
+        },
+        "name": {
+         "width": 35.421875,
+         "height": 15,
+         "top": -12,
+         "left": 0
+        }
+       }
+      }
+     ],
+     "common": {
+      "transform": "translate(80,313.5)",
+      "path": {
+       "d": "M0,0L-6,6V10.5h-13.234375V-10.5H-6V-6Z",
+       "style": "stroke-width: 1px; fill: rgb(68, 68, 68); stroke: rgb(255, 255, 255);"
+      },
+      "text": {
+       "x": "-9",
+       "y": "4.5",
+       "text-anchor": "end",
+       "style": "font-family: Arial, sans-serif; font-size: 13px; fill: rgb(255, 255, 255); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;",
+       "data-unformatted": "2",
+       "data-notex": "1",
+       "textContent": "2",
+       "lines": 0,
+       "tspans": []
+      },
+      "measure": {
+       "width": 7.234375,
+       "height": 15,
+       "top": -12,
+       "left": -7.234375
+      },
+      "tspanWidths": []
+     },
+     "unified": null,
+     "spikes": []
+    }
+   ]
+  },
+  "x unified": {
+   "info": {
+    "layout": {
+     "width": 700,
+     "height": 450,
+     "_size": {
+      "l": 80,
+      "r": 115,
+      "t": 100,
+      "b": 80,
+      "p": 0,
+      "w": 505,
+      "h": 270
+     },
+     "hovermode": "x unified",
+     "hoverdistance": 20,
+     "spikedistance": -1,
+     "hoversort": "trace",
+     "hoverlabel": {
+      "namelength": 15,
+      "showarrow": true,
+      "font": {
+       "family": "\"Open Sans\", verdana, arial, sans-serif",
+       "size": 12,
+       "weight": "normal",
+       "style": "normal",
+       "variant": "normal",
+       "lineposition": "none",
+       "textcase": "normal",
+       "shadow": "none",
+       "color": "#444"
+      },
+      "align": "auto",
+      "bgcolor": "rgb(255, 255, 255)",
+      "bordercolor": "#444",
+      "grouptitlefont": {
+       "family": "\"Open Sans\", verdana, arial, sans-serif",
+       "size": 12,
+       "color": "#444",
+       "weight": "normal",
+       "style": "normal",
+       "variant": "normal",
+       "lineposition": "none",
+       "textcase": "normal",
+       "shadow": "none"
+      }
+     },
+     "paper_bgcolor": "#fff",
+     "plot_bgcolor": "#fff",
+     "font": {
+      "family": "\"Open Sans\", verdana, arial, sans-serif",
+      "size": 12,
+      "color": "#444",
+      "weight": "normal",
+      "style": "normal",
+      "variant": "normal",
+      "lineposition": "none",
+      "textcase": "normal",
+      "shadow": "none"
+     },
+     "showlegend": true,
+     "legend": {
+      "bgcolor": "#fff",
+      "bordercolor": "#444",
+      "traceorder": "normal",
+      "font": {
+       "family": "\"Open Sans\", verdana, arial, sans-serif",
+       "size": 12,
+       "color": "#444",
+       "weight": "normal",
+       "style": "normal",
+       "variant": "normal",
+       "lineposition": "none",
+       "textcase": "normal",
+       "shadow": "none"
+      }
+     },
+     "_uid": "3449ae",
+     "xaxis": {
+      "_id": "x",
+      "type": "linear",
+      "range": [
+       0.6756152125279642,
+       6.324384787472036
+      ],
+      "_rl": [
+       0.6756152125279642,
+       6.324384787472036
+      ],
+      "autorange": true,
+      "_offset": 80,
+      "_length": 505,
+      "_m": 89.39999999999999,
+      "_b": -60.39999999999999,
+      "_mainLinePosition": 370.5,
+      "side": "bottom",
+      "color": "#444",
+      "showspikes": true,
+      "spikemode": "across",
+      "spikesnap": "hovered data",
+      "spikecolor": "#444",
+      "spikethickness": 1.5,
+      "spikedash": "dot",
+      "hoverformat": "",
+      "unifiedhovertitle": {
+       "text": ""
+      }
+     },
+     "yaxis": {
+      "_id": "y",
+      "type": "linear",
+      "range": [
+       0.5605095541401274,
+       7.439490445859873
+      ],
+      "_rl": [
+       0.5605095541401274,
+       7.439490445859873
+      ],
+      "autorange": true,
+      "_offset": 100,
+      "_length": 270,
+      "_m": -39.25,
+      "_b": 292,
+      "_mainLinePosition": 79.5,
+      "side": "left",
+      "color": "#444",
+      "showspikes": false,
+      "hoverformat": "",
+      "unifiedhovertitle": {
+       "text": ""
+      }
+     }
+    },
+    "traces": [
+     {
+      "index": 0,
+      "type": "scattergl",
+      "mode": "markers",
+      "name": "shuffled",
+      "uid": "f54814",
+      "visible": true,
+      "hoverinfo": "all",
+      "hovertemplate": "",
+      "opacity": 1,
+      "legendgroup": "",
+      "showlegend": true,
+      "_length": 7,
+      "marker": {
+       "color": "#1f77b4",
+       "size": 6,
+       "symbol": "circle",
+       "opacity": 1,
+       "line": {
+        "color": "#444",
+        "width": 0
+       }
+      },
+      "hoverlabel": {
+       "namelength": 15,
+       "showarrow": true,
+       "font": {
+        "family": "Arial, sans-serif",
+        "size": 13,
+        "weight": "normal",
+        "style": "normal",
+        "variant": "normal",
+        "lineposition": "none",
+        "textcase": "normal",
+        "shadow": "none"
+       },
+       "align": "auto"
+      }
+     },
+     {
+      "index": 1,
+      "type": "scatter",
+      "mode": "markers",
+      "name": "dupes",
+      "uid": "a8d777",
+      "visible": true,
+      "hoverinfo": "all",
+      "hovertemplate": "",
+      "opacity": 1,
+      "legendgroup": "",
+      "showlegend": true,
+      "_length": 4,
+      "marker": {
+       "color": "#ff7f0e",
+       "size": 6,
+       "symbol": "circle",
+       "opacity": 1,
+       "line": {
+        "color": "#444",
+        "width": 0
+       }
+      },
+      "hoverlabel": {
+       "namelength": 15,
+       "showarrow": true,
+       "font": {
+        "family": "Arial, sans-serif",
+        "size": 13,
+        "weight": "normal",
+        "style": "normal",
+        "variant": "normal",
+        "lineposition": "none",
+        "textcase": "normal",
+        "shadow": "none"
+       },
+       "align": "auto"
+      }
+     }
+    ]
+   },
+   "snaps": [
+    {
+     "cursor": {
+      "x": 3,
+      "y": 3.5,
+      "dx": 0,
+      "dy": 0
+     },
+     "client": {
+      "x": 288,
+      "y": 255
+     },
+     "events": 1,
+     "event": {
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": 3,
+        "pointIndex": 3,
+        "x": 3,
+        "y": 4,
+        "xPixel": 287.8,
+        "yPixel": 235,
+        "bbox": {
+         "x0": 286.8,
+         "x1": 288.8,
+         "y0": 234,
+         "y1": 236
+        }
+       },
+       {
+        "curveNumber": 1,
+        "pointNumber": 2,
+        "pointIndex": 2,
+        "x": 3,
+        "y": 5,
+        "xPixel": 287.8,
+        "yPixel": 195.75,
+        "bbox": {
+         "x0": 284.8,
+         "x1": 290.8,
+         "y0": 192.75,
+         "y1": 198.75
+        }
+       }
+      ],
+      "xvals": [
+       3.0022371364653244
+      ],
+      "yvals": [
+       3.4904458598726116
+      ],
+      "xPixel": 288,
+      "yPixel": 255,
+      "xaxes": [
+       "x"
+      ],
+      "yaxes": [
+       "y"
+      ]
+     },
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": 3,
+       "pointIndex": 3,
+       "x": 3,
+       "y": 4,
+       "xPixel": 287.8,
+       "yPixel": 235,
+       "bbox": {
+        "x0": 286.8,
+        "x1": 288.8,
+        "y0": 234,
+        "y1": 236
+       }
+      },
+      {
+       "curveNumber": 1,
+       "pointNumber": 2,
+       "pointIndex": 2,
+       "x": 3,
+       "y": 5,
+       "xPixel": 287.8,
+       "yPixel": 195.75,
+       "bbox": {
+        "x0": 284.8,
+        "x1": 290.8,
+        "y0": 192.75,
+        "y1": 198.75
+       }
+      }
+     ],
+     "allLabels": [],
+     "order": [
+      "spikeline crisp",
+      "spikeline crisp",
+      "legend"
+     ],
+     "labels": [],
+     "common": null,
+     "unified": {
+      "transform": "translate(292.8,181.875)",
+      "class": "legend",
+      "bbox": {
+       "width": 116,
+       "height": 65
+      },
+      "bg": {
+       "class": "bg",
+       "shape-rendering": "crispEdges",
+       "x": "0.5",
+       "y": "0.5",
+       "width": "116",
+       "height": "65",
+       "style": "stroke: rgb(68, 68, 68); stroke-opacity: 1; fill: rgb(255, 255, 255); fill-opacity: 1; stroke-width: 1px;"
+      },
+      "scrollbox": {
+       "class": "scrollbox",
+       "transform": "",
+       "clip-path": "url(#hover3449ae)"
+      },
+      "clipRect": {
+       "x": "1",
+       "y": "1",
+       "width": "115",
+       "height": "64"
+      },
+      "scrollbar": {
+       "class": "scrollbar",
+       "x": "0",
+       "y": "0",
+       "width": "0",
+       "height": "0",
+       "rx": "20",
+       "ry": "3",
+       "style": "fill: rgb(128, 139, 164); fill-opacity: 1;"
+      },
+      "title": {
+       "class": "legendtitletext",
+       "x": "3",
+       "y": "16.6",
+       "text-anchor": "start",
+       "style": "font-family: \"Open Sans\", verdana, arial, sans-serif; font-size: 12px; fill: rgb(68, 68, 68); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre; opacity: 1;",
+       "data-unformatted": "3",
+       "data-notex": "true",
+       "textContent": "3",
+       "lines": 0,
+       "tspans": []
+      },
+      "titleWidth": 7.640625,
+      "groups": [
+       {
+        "transform": null,
+        "traces": [
+         {
+          "transform": "translate(1,31.1)",
+          "style": "opacity: 1;",
+          "text": {
+           "class": "legendtext",
+           "x": "40",
+           "y": "4.680000000000001",
+           "text-anchor": "start",
+           "style": "font-family: \"Open Sans\", verdana, arial, sans-serif; font-size: 12px; fill: rgb(68, 68, 68); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;",
+           "data-unformatted": "shuffled : 4",
+           "data-notex": "true",
+           "textContent": "shuffled : 4",
+           "lines": 0,
+           "tspans": []
+          },
+          "width": 69.3125,
+          "layers": {
+           "class": "layers",
+           "style": "opacity: 1;",
+           "children": [
+            {
+             "class": "legendfill",
+             "paths": []
+            },
+            {
+             "class": "legendlines",
+             "paths": []
+            },
+            {
+             "class": "legendsymbols",
+             "paths": [
+              {
+               "class": "scatterpts",
+               "d": "M3,0A3,3 0 1,1 0,-3A3,3 0 0,1 3,0Z",
+               "style": "opacity: 1; stroke-width: 0px; fill: rgb(31, 119, 180); fill-opacity: 1;",
+               "transform": "translate(20,0)"
+              }
+             ]
+            }
+           ]
+          },
+          "data": {
+           "posref": 235,
+           "x0": 206.8,
+           "x1": 208.8,
+           "y0": 134,
+           "y1": 136,
+           "xLabel": "3",
+           "yLabel": "4",
+           "text": "shuffled : 4",
+           "name": "shuffled",
+           "color": "#1f77b4",
+           "fontFamily": "Arial, sans-serif",
+           "fontSize": 13,
+           "textAlign": "auto",
+           "nameLength": 15,
+           "hoverinfo": "all",
+           "hovertemplate": false,
+           "distance": 0,
+           "spikeDistance": 39.25,
+           "index": 3,
+           "xLabelVal": 3,
+           "yLabelVal": 4,
+           "xVal": 3,
+           "yVal": 4,
+           "mc": "#1f77b4",
+           "mlc": "#444",
+           "_distinct": true,
+           "trace": {
+            "index": 0,
+            "type": "scattergl"
+           },
+           "xa": "x",
+           "ya": "y"
+          }
+         },
+         {
+          "transform": "translate(1,50.1)",
+          "style": "opacity: 1;",
+          "text": {
+           "class": "legendtext",
+           "x": "40",
+           "y": "4.680000000000001",
+           "text-anchor": "start",
+           "style": "font-family: \"Open Sans\", verdana, arial, sans-serif; font-size: 12px; fill: rgb(68, 68, 68); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;",
+           "data-unformatted": "dupes : 5",
+           "data-notex": "true",
+           "textContent": "dupes : 5",
+           "lines": 0,
+           "tspans": []
+          },
+          "width": 57.46875,
+          "layers": {
+           "class": "layers",
+           "style": "opacity: 1;",
+           "children": [
+            {
+             "class": "legendfill",
+             "paths": []
+            },
+            {
+             "class": "legendlines",
+             "paths": []
+            },
+            {
+             "class": "legendsymbols",
+             "paths": [
+              {
+               "class": "scatterpts",
+               "d": "M3,0A3,3 0 1,1 0,-3A3,3 0 0,1 3,0Z",
+               "style": "opacity: 1; stroke-width: 0px; fill: rgb(255, 127, 14); fill-opacity: 1;",
+               "transform": "translate(20,0)"
+              }
+             ]
+            }
+           ]
+          },
+          "data": {
+           "posref": 195.75,
+           "x0": 204.8,
+           "x1": 210.8,
+           "y0": 92.75,
+           "y1": 98.75,
+           "xLabel": "3",
+           "yLabel": "5",
+           "text": "dupes : 5",
+           "name": "dupes",
+           "color": "#ff7f0e",
+           "fontFamily": "Arial, sans-serif",
+           "fontSize": 13,
+           "textAlign": "auto",
+           "nameLength": 15,
+           "hoverinfo": "all",
+           "hovertemplate": false,
+           "distance": 0.04444444444444193,
+           "spikeDistance": 56.25033755178109,
+           "index": 2,
+           "xLabelVal": 3,
+           "yLabelVal": 5,
+           "zLabelVal": {
+            "undefined": true
+           },
+           "xVal": 3,
+           "yVal": 5,
+           "mrc": 3,
+           "_distinct": true,
+           "trace": {
+            "index": 1,
+            "type": "scatter"
+           },
+           "xa": "x",
+           "ya": "y"
+          }
+         }
+        ]
+       }
+      ],
+      "gradients": []
+     },
+     "spikes": [
+      {
+       "tag": "line",
+       "class": "spikeline crisp",
+       "x1": "287.8",
+       "x2": "287.8",
+       "y1": "100",
+       "y2": "370",
+       "stroke-width": "3.5",
+       "stroke": "rgb(255, 255, 255)"
+      },
+      {
+       "tag": "line",
+       "class": "spikeline crisp",
+       "x1": "287.8",
+       "x2": "287.8",
+       "y1": "100",
+       "y2": "370",
+       "stroke-width": "1.5",
+       "stroke": "#444",
+       "stroke-dasharray": "3px,3px"
+      }
+     ]
+    },
+    {
+     "cursor": {
+      "x": 3,
+      "y": 5,
+      "dx": 0,
+      "dy": 0
+     },
+     "client": {
+      "x": 288,
+      "y": 196
+     },
+     "events": 1,
+     "event": {
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": 3,
+        "pointIndex": 3,
+        "x": 3,
+        "y": 4,
+        "xPixel": 287.8,
+        "yPixel": 235,
+        "bbox": {
+         "x0": 286.8,
+         "x1": 288.8,
+         "y0": 234,
+         "y1": 236
+        }
+       },
+       {
+        "curveNumber": 1,
+        "pointNumber": 2,
+        "pointIndex": 2,
+        "x": 3,
+        "y": 5,
+        "xPixel": 287.8,
+        "yPixel": 195.75,
+        "bbox": {
+         "x0": 284.8,
+         "x1": 290.8,
+         "y0": 192.75,
+         "y1": 198.75
+        }
+       }
+      ],
+      "xvals": [
+       3.0022371364653244
+      ],
+      "yvals": [
+       4.993630573248407
+      ],
+      "xPixel": 288,
+      "yPixel": 196,
+      "xaxes": [
+       "x"
+      ],
+      "yaxes": [
+       "y"
+      ]
+     },
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": 3,
+       "pointIndex": 3,
+       "x": 3,
+       "y": 4,
+       "xPixel": 287.8,
+       "yPixel": 235,
+       "bbox": {
+        "x0": 286.8,
+        "x1": 288.8,
+        "y0": 234,
+        "y1": 236
+       }
+      },
+      {
+       "curveNumber": 1,
+       "pointNumber": 2,
+       "pointIndex": 2,
+       "x": 3,
+       "y": 5,
+       "xPixel": 287.8,
+       "yPixel": 195.75,
+       "bbox": {
+        "x0": 284.8,
+        "x1": 290.8,
+        "y0": 192.75,
+        "y1": 198.75
+       }
+      }
+     ],
+     "allLabels": [],
+     "order": [
+      "spikeline crisp",
+      "spikeline crisp",
+      "legend"
+     ],
+     "labels": [],
+     "common": null,
+     "unified": {
+      "transform": "translate(292.8,181.875)",
+      "class": "legend",
+      "bbox": {
+       "width": 116,
+       "height": 65
+      },
+      "bg": {
+       "class": "bg",
+       "shape-rendering": "crispEdges",
+       "x": "0.5",
+       "y": "0.5",
+       "width": "116",
+       "height": "65",
+       "style": "stroke: rgb(68, 68, 68); stroke-opacity: 1; fill: rgb(255, 255, 255); fill-opacity: 1; stroke-width: 1px;"
+      },
+      "scrollbox": {
+       "class": "scrollbox",
+       "transform": "",
+       "clip-path": "url(#hover3449ae)"
+      },
+      "clipRect": {
+       "x": "1",
+       "y": "1",
+       "width": "115",
+       "height": "64"
+      },
+      "scrollbar": {
+       "class": "scrollbar",
+       "x": "0",
+       "y": "0",
+       "width": "0",
+       "height": "0",
+       "rx": "20",
+       "ry": "3",
+       "style": "fill: rgb(128, 139, 164); fill-opacity: 1;"
+      },
+      "title": {
+       "class": "legendtitletext",
+       "x": "3",
+       "y": "16.6",
+       "text-anchor": "start",
+       "style": "font-family: \"Open Sans\", verdana, arial, sans-serif; font-size: 12px; fill: rgb(68, 68, 68); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre; opacity: 1;",
+       "data-unformatted": "3",
+       "data-notex": "true",
+       "textContent": "3",
+       "lines": 0,
+       "tspans": []
+      },
+      "titleWidth": 7.640625,
+      "groups": [
+       {
+        "transform": null,
+        "traces": [
+         {
+          "transform": "translate(1,31.1)",
+          "style": "opacity: 1;",
+          "text": {
+           "class": "legendtext",
+           "x": "40",
+           "y": "4.680000000000001",
+           "text-anchor": "start",
+           "style": "font-family: \"Open Sans\", verdana, arial, sans-serif; font-size: 12px; fill: rgb(68, 68, 68); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;",
+           "data-unformatted": "shuffled : 4",
+           "data-notex": "true",
+           "textContent": "shuffled : 4",
+           "lines": 0,
+           "tspans": []
+          },
+          "width": 69.3125,
+          "layers": {
+           "class": "layers",
+           "style": "opacity: 1;",
+           "children": [
+            {
+             "class": "legendfill",
+             "paths": []
+            },
+            {
+             "class": "legendlines",
+             "paths": []
+            },
+            {
+             "class": "legendsymbols",
+             "paths": [
+              {
+               "class": "scatterpts",
+               "d": "M3,0A3,3 0 1,1 0,-3A3,3 0 0,1 3,0Z",
+               "style": "opacity: 1; stroke-width: 0px; fill: rgb(31, 119, 180); fill-opacity: 1;",
+               "transform": "translate(20,0)"
+              }
+             ]
+            }
+           ]
+          },
+          "data": {
+           "posref": 235,
+           "x0": 206.8,
+           "x1": 208.8,
+           "y0": 134,
+           "y1": 136,
+           "xLabel": "3",
+           "yLabel": "4",
+           "text": "shuffled : 4",
+           "name": "shuffled",
+           "color": "#1f77b4",
+           "fontFamily": "Arial, sans-serif",
+           "fontSize": 13,
+           "textAlign": "auto",
+           "nameLength": 15,
+           "hoverinfo": "all",
+           "hovertemplate": false,
+           "distance": 0,
+           "spikeDistance": 39.25,
+           "index": 3,
+           "xLabelVal": 3,
+           "yLabelVal": 4,
+           "xVal": 3,
+           "yVal": 4,
+           "mc": "#1f77b4",
+           "mlc": "#444",
+           "_distinct": true,
+           "trace": {
+            "index": 0,
+            "type": "scattergl"
+           },
+           "xa": "x",
+           "ya": "y"
+          }
+         },
+         {
+          "transform": "translate(1,50.1)",
+          "style": "opacity: 1;",
+          "text": {
+           "class": "legendtext",
+           "x": "40",
+           "y": "4.680000000000001",
+           "text-anchor": "start",
+           "style": "font-family: \"Open Sans\", verdana, arial, sans-serif; font-size: 12px; fill: rgb(68, 68, 68); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;",
+           "data-unformatted": "dupes : 5",
+           "data-notex": "true",
+           "textContent": "dupes : 5",
+           "lines": 0,
+           "tspans": []
+          },
+          "width": 57.46875,
+          "layers": {
+           "class": "layers",
+           "style": "opacity: 1;",
+           "children": [
+            {
+             "class": "legendfill",
+             "paths": []
+            },
+            {
+             "class": "legendlines",
+             "paths": []
+            },
+            {
+             "class": "legendsymbols",
+             "paths": [
+              {
+               "class": "scatterpts",
+               "d": "M3,0A3,3 0 1,1 0,-3A3,3 0 0,1 3,0Z",
+               "style": "opacity: 1; stroke-width: 0px; fill: rgb(255, 127, 14); fill-opacity: 1;",
+               "transform": "translate(20,0)"
+              }
+             ]
+            }
+           ]
+          },
+          "data": {
+           "posref": 195.75,
+           "x0": 204.8,
+           "x1": 210.8,
+           "y0": 92.75,
+           "y1": 98.75,
+           "xLabel": "3",
+           "yLabel": "5",
+           "text": "dupes : 5",
+           "name": "dupes",
+           "color": "#ff7f0e",
+           "fontFamily": "Arial, sans-serif",
+           "fontSize": 13,
+           "textAlign": "auto",
+           "nameLength": 15,
+           "hoverinfo": "all",
+           "hovertemplate": false,
+           "distance": 0.04444444444444193,
+           "spikeDistance": 0,
+           "index": 2,
+           "xLabelVal": 3,
+           "yLabelVal": 5,
+           "zLabelVal": {
+            "undefined": true
+           },
+           "xVal": 3,
+           "yVal": 5,
+           "mrc": 3,
+           "_distinct": true,
+           "trace": {
+            "index": 1,
+            "type": "scatter"
+           },
+           "xa": "x",
+           "ya": "y"
+          }
+         }
+        ]
+       }
+      ],
+      "gradients": []
+     },
+     "spikes": [
+      {
+       "tag": "line",
+       "class": "spikeline crisp",
+       "x1": "287.8",
+       "x2": "287.8",
+       "y1": "100",
+       "y2": "370",
+       "stroke-width": "3.5",
+       "stroke": "rgb(255, 255, 255)"
+      },
+      {
+       "tag": "line",
+       "class": "spikeline crisp",
+       "x1": "287.8",
+       "x2": "287.8",
+       "y1": "100",
+       "y2": "370",
+       "stroke-width": "1.5",
+       "stroke": "#444",
+       "stroke-dasharray": "3px,3px"
+      }
+     ]
+    },
+    {
+     "cursor": {
+      "x": 5.5,
+      "y": 2,
+      "dx": 0,
+      "dy": 0
+     },
+     "client": {
+      "x": 511,
+      "y": 314
+     },
+     "events": 0,
+     "event": null,
+     "hoverdata": null,
+     "allLabels": [],
+     "order": [],
+     "labels": [],
+     "common": null,
+     "unified": null,
+     "spikes": []
+    }
+   ]
+  },
+  "y unified": {
+   "info": {
+    "layout": {
+     "width": 700,
+     "height": 450,
+     "_size": {
+      "l": 80,
+      "r": 115,
+      "t": 100,
+      "b": 80,
+      "p": 0,
+      "w": 505,
+      "h": 270
+     },
+     "hovermode": "y unified",
+     "hoverdistance": 20,
+     "spikedistance": -1,
+     "hoversort": "trace",
+     "hoverlabel": {
+      "namelength": 15,
+      "showarrow": true,
+      "font": {
+       "family": "\"Open Sans\", verdana, arial, sans-serif",
+       "size": 12,
+       "weight": "normal",
+       "style": "normal",
+       "variant": "normal",
+       "lineposition": "none",
+       "textcase": "normal",
+       "shadow": "none",
+       "color": "#444"
+      },
+      "align": "auto",
+      "bgcolor": "rgb(255, 255, 255)",
+      "bordercolor": "#444",
+      "grouptitlefont": {
+       "family": "\"Open Sans\", verdana, arial, sans-serif",
+       "size": 12,
+       "color": "#444",
+       "weight": "normal",
+       "style": "normal",
+       "variant": "normal",
+       "lineposition": "none",
+       "textcase": "normal",
+       "shadow": "none"
+      }
+     },
+     "paper_bgcolor": "#fff",
+     "plot_bgcolor": "#fff",
+     "font": {
+      "family": "\"Open Sans\", verdana, arial, sans-serif",
+      "size": 12,
+      "color": "#444",
+      "weight": "normal",
+      "style": "normal",
+      "variant": "normal",
+      "lineposition": "none",
+      "textcase": "normal",
+      "shadow": "none"
+     },
+     "showlegend": true,
+     "legend": {
+      "bgcolor": "#fff",
+      "bordercolor": "#444",
+      "traceorder": "normal",
+      "font": {
+       "family": "\"Open Sans\", verdana, arial, sans-serif",
+       "size": 12,
+       "color": "#444",
+       "weight": "normal",
+       "style": "normal",
+       "variant": "normal",
+       "lineposition": "none",
+       "textcase": "normal",
+       "shadow": "none"
+      }
+     },
+     "_uid": "3b2311",
+     "xaxis": {
+      "_id": "x",
+      "type": "linear",
+      "range": [
+       0.6756152125279642,
+       6.324384787472036
+      ],
+      "_rl": [
+       0.6756152125279642,
+       6.324384787472036
+      ],
+      "autorange": true,
+      "_offset": 80,
+      "_length": 505,
+      "_m": 89.39999999999999,
+      "_b": -60.39999999999999,
+      "_mainLinePosition": 370.5,
+      "side": "bottom",
+      "color": "#444",
+      "showspikes": false,
+      "hoverformat": "",
+      "unifiedhovertitle": {
+       "text": ""
+      }
+     },
+     "yaxis": {
+      "_id": "y",
+      "type": "linear",
+      "range": [
+       0.5605095541401274,
+       7.439490445859873
+      ],
+      "_rl": [
+       0.5605095541401274,
+       7.439490445859873
+      ],
+      "autorange": true,
+      "_offset": 100,
+      "_length": 270,
+      "_m": -39.25,
+      "_b": 292,
+      "_mainLinePosition": 79.5,
+      "side": "left",
+      "color": "#444",
+      "showspikes": true,
+      "spikemode": "across",
+      "spikesnap": "hovered data",
+      "spikecolor": "#444",
+      "spikethickness": 1.5,
+      "spikedash": "dot",
+      "hoverformat": "",
+      "unifiedhovertitle": {
+       "text": ""
+      }
+     }
+    },
+    "traces": [
+     {
+      "index": 0,
+      "type": "scattergl",
+      "mode": "markers",
+      "name": "shuffled",
+      "uid": "7a1f56",
+      "visible": true,
+      "hoverinfo": "all",
+      "hovertemplate": "",
+      "opacity": 1,
+      "legendgroup": "",
+      "showlegend": true,
+      "_length": 7,
+      "marker": {
+       "color": "#1f77b4",
+       "size": 6,
+       "symbol": "circle",
+       "opacity": 1,
+       "line": {
+        "color": "#444",
+        "width": 0
+       }
+      },
+      "hoverlabel": {
+       "namelength": 15,
+       "showarrow": true,
+       "font": {
+        "family": "Arial, sans-serif",
+        "size": 13,
+        "weight": "normal",
+        "style": "normal",
+        "variant": "normal",
+        "lineposition": "none",
+        "textcase": "normal",
+        "shadow": "none"
+       },
+       "align": "auto"
+      }
+     },
+     {
+      "index": 1,
+      "type": "scatter",
+      "mode": "markers",
+      "name": "dupes",
+      "uid": "9ee7ac",
+      "visible": true,
+      "hoverinfo": "all",
+      "hovertemplate": "",
+      "opacity": 1,
+      "legendgroup": "",
+      "showlegend": true,
+      "_length": 4,
+      "marker": {
+       "color": "#ff7f0e",
+       "size": 6,
+       "symbol": "circle",
+       "opacity": 1,
+       "line": {
+        "color": "#444",
+        "width": 0
+       }
+      },
+      "hoverlabel": {
+       "namelength": 15,
+       "showarrow": true,
+       "font": {
+        "family": "Arial, sans-serif",
+        "size": 13,
+        "weight": "normal",
+        "style": "normal",
+        "variant": "normal",
+        "lineposition": "none",
+        "textcase": "normal",
+        "shadow": "none"
+       },
+       "align": "auto"
+      }
+     }
+    ]
+   },
+   "snaps": [
+    {
+     "cursor": {
+      "x": 3,
+      "y": 3.5,
+      "dx": 0,
+      "dy": 0
+     },
+     "client": {
+      "x": 288,
+      "y": 255
+     },
+     "events": 1,
+     "event": {
+      "points": [
+       {
+        "curveNumber": 1,
+        "pointNumber": 3,
+        "pointIndex": 3,
+        "x": 5,
+        "y": 3,
+        "xPixel": 466.6,
+        "yPixel": 274.25,
+        "bbox": {
+         "x0": 463.6,
+         "x1": 469.6,
+         "y0": 271.25,
+         "y1": 277.25
+        }
+       }
+      ],
+      "xvals": [
+       3.0022371364653244
+      ],
+      "yvals": [
+       3.4904458598726116
+      ],
+      "xPixel": 288,
+      "yPixel": 255,
+      "xaxes": [
+       "x"
+      ],
+      "yaxes": [
+       "y"
+      ]
+     },
+     "hoverdata": [
+      {
+       "curveNumber": 1,
+       "pointNumber": 3,
+       "pointIndex": 3,
+       "x": 5,
+       "y": 3,
+       "xPixel": 466.6,
+       "yPixel": 274.25,
+       "bbox": {
+        "x0": 463.6,
+        "x1": 469.6,
+        "y0": 271.25,
+        "y1": 277.25
+       }
+      }
+     ],
+     "allLabels": [],
+     "order": [
+      "spikeline crisp",
+      "spikeline crisp",
+      "legend"
+     ],
+     "labels": [],
+     "common": null,
+     "unified": {
+      "transform": "translate(413.6,279.25)",
+      "class": "legend",
+      "bbox": {
+       "width": 103.99996948242188,
+       "height": 46
+      },
+      "bg": {
+       "class": "bg",
+       "shape-rendering": "crispEdges",
+       "x": "0.5",
+       "y": "0.5",
+       "width": "104",
+       "height": "46",
+       "style": "stroke: rgb(68, 68, 68); stroke-opacity: 1; fill: rgb(255, 255, 255); fill-opacity: 1; stroke-width: 1px;"
+      },
+      "scrollbox": {
+       "class": "scrollbox",
+       "transform": "",
+       "clip-path": "url(#hover3b2311)"
+      },
+      "clipRect": {
+       "x": "1",
+       "y": "1",
+       "width": "103",
+       "height": "45"
+      },
+      "scrollbar": {
+       "class": "scrollbar",
+       "x": "0",
+       "y": "0",
+       "width": "0",
+       "height": "0",
+       "rx": "20",
+       "ry": "3",
+       "style": "fill: rgb(128, 139, 164); fill-opacity: 1;"
+      },
+      "title": {
+       "class": "legendtitletext",
+       "x": "3",
+       "y": "16.6",
+       "text-anchor": "start",
+       "style": "font-family: \"Open Sans\", verdana, arial, sans-serif; font-size: 12px; fill: rgb(68, 68, 68); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre; opacity: 1;",
+       "data-unformatted": "3",
+       "data-notex": "true",
+       "textContent": "3",
+       "lines": 0,
+       "tspans": []
+      },
+      "titleWidth": 7.640625,
+      "groups": [
+       {
+        "transform": null,
+        "traces": [
+         {
+          "transform": "translate(1,31.1)",
+          "style": "opacity: 1;",
+          "text": {
+           "class": "legendtext",
+           "x": "40",
+           "y": "4.680000000000001",
+           "text-anchor": "start",
+           "style": "font-family: \"Open Sans\", verdana, arial, sans-serif; font-size: 12px; fill: rgb(68, 68, 68); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;",
+           "data-unformatted": "dupes : 5",
+           "data-notex": "true",
+           "textContent": "dupes : 5",
+           "lines": 0,
+           "tspans": []
+          },
+          "width": 57.46875,
+          "layers": {
+           "class": "layers",
+           "style": "opacity: 1;",
+           "children": [
+            {
+             "class": "legendfill",
+             "paths": []
+            },
+            {
+             "class": "legendlines",
+             "paths": []
+            },
+            {
+             "class": "legendsymbols",
+             "paths": [
+              {
+               "class": "scatterpts",
+               "d": "M3,0A3,3 0 1,1 0,-3A3,3 0 0,1 3,0Z",
+               "style": "opacity: 1; stroke-width: 0px; fill: rgb(255, 127, 14); fill-opacity: 1;",
+               "transform": "translate(20,0)"
+              }
+             ]
+            }
+           ]
+          },
+          "data": {
+           "posref": 274.25,
+           "x0": 383.6,
+           "x1": 389.6,
+           "y0": 171.25,
+           "y1": 177.25,
+           "xLabel": "5",
+           "yLabel": "3",
+           "text": "dupes : 5",
+           "name": "dupes",
+           "color": "#ff7f0e",
+           "fontFamily": "Arial, sans-serif",
+           "fontSize": 13,
+           "textAlign": "auto",
+           "nameLength": 15,
+           "hoverinfo": "all",
+           "hovertemplate": false,
+           "distance": 16.916666666666668,
+           "spikeDistance": 176.63441346245438,
+           "index": 3,
+           "xLabelVal": 5,
+           "yLabelVal": 3,
+           "zLabelVal": {
+            "undefined": true
+           },
+           "xVal": 5,
+           "yVal": 3,
+           "mrc": 3,
+           "_distinct": true,
+           "trace": {
+            "index": 1,
+            "type": "scatter"
+           },
+           "xa": "x",
+           "ya": "y"
+          }
+         }
+        ]
+       }
+      ],
+      "gradients": []
+     },
+     "spikes": [
+      {
+       "tag": "line",
+       "class": "spikeline crisp",
+       "x1": "80",
+       "x2": "585",
+       "y1": "274.25",
+       "y2": "274.25",
+       "stroke-width": "3.5",
+       "stroke": "rgb(255, 255, 255)"
+      },
+      {
+       "tag": "line",
+       "class": "spikeline crisp",
+       "x1": "80",
+       "x2": "585",
+       "y1": "274.25",
+       "y2": "274.25",
+       "stroke-width": "1.5",
+       "stroke": "#444",
+       "stroke-dasharray": "3px,3px"
+      }
+     ]
+    },
+    {
+     "cursor": {
+      "x": 3,
+      "y": 5,
+      "dx": 0,
+      "dy": 0
+     },
+     "client": {
+      "x": 288,
+      "y": 196
+     },
+     "events": 1,
+     "event": {
+      "points": [
+       {
+        "curveNumber": 1,
+        "pointNumber": 2,
+        "pointIndex": 2,
+        "x": 3,
+        "y": 5,
+        "xPixel": 287.8,
+        "yPixel": 195.75,
+        "bbox": {
+         "x0": 284.8,
+         "x1": 290.8,
+         "y0": 192.75,
+         "y1": 198.75
+        }
+       }
+      ],
+      "xvals": [
+       3.0022371364653244
+      ],
+      "yvals": [
+       4.993630573248407
+      ],
+      "xPixel": 288,
+      "yPixel": 196,
+      "xaxes": [
+       "x"
+      ],
+      "yaxes": [
+       "y"
+      ]
+     },
+     "hoverdata": [
+      {
+       "curveNumber": 1,
+       "pointNumber": 2,
+       "pointIndex": 2,
+       "x": 3,
+       "y": 5,
+       "xPixel": 287.8,
+       "yPixel": 195.75,
+       "bbox": {
+        "x0": 284.8,
+        "x1": 290.8,
+        "y0": 192.75,
+        "y1": 198.75
+       }
+      }
+     ],
+     "allLabels": [],
+     "order": [
+      "spikeline crisp",
+      "spikeline crisp",
+      "legend"
+     ],
+     "labels": [],
+     "common": null,
+     "unified": {
+      "transform": "translate(234.8,200.75)",
+      "class": "legend",
+      "bbox": {
+       "width": 103.99998474121094,
+       "height": 46
+      },
+      "bg": {
+       "class": "bg",
+       "shape-rendering": "crispEdges",
+       "x": "0.5",
+       "y": "0.5",
+       "width": "104",
+       "height": "46",
+       "style": "stroke: rgb(68, 68, 68); stroke-opacity: 1; fill: rgb(255, 255, 255); fill-opacity: 1; stroke-width: 1px;"
+      },
+      "scrollbox": {
+       "class": "scrollbox",
+       "transform": "",
+       "clip-path": "url(#hover3b2311)"
+      },
+      "clipRect": {
+       "x": "1",
+       "y": "1",
+       "width": "103",
+       "height": "45"
+      },
+      "scrollbar": {
+       "class": "scrollbar",
+       "x": "0",
+       "y": "0",
+       "width": "0",
+       "height": "0",
+       "rx": "20",
+       "ry": "3",
+       "style": "fill: rgb(128, 139, 164); fill-opacity: 1;"
+      },
+      "title": {
+       "class": "legendtitletext",
+       "x": "3",
+       "y": "16.6",
+       "text-anchor": "start",
+       "style": "font-family: \"Open Sans\", verdana, arial, sans-serif; font-size: 12px; fill: rgb(68, 68, 68); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre; opacity: 1;",
+       "data-unformatted": "5",
+       "data-notex": "true",
+       "textContent": "5",
+       "lines": 0,
+       "tspans": []
+      },
+      "titleWidth": 7.640625,
+      "groups": [
+       {
+        "transform": null,
+        "traces": [
+         {
+          "transform": "translate(1,31.1)",
+          "style": "opacity: 1;",
+          "text": {
+           "class": "legendtext",
+           "x": "40",
+           "y": "4.680000000000001",
+           "text-anchor": "start",
+           "style": "font-family: \"Open Sans\", verdana, arial, sans-serif; font-size: 12px; fill: rgb(68, 68, 68); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;",
+           "data-unformatted": "dupes : 3",
+           "data-notex": "true",
+           "textContent": "dupes : 3",
+           "lines": 0,
+           "tspans": []
+          },
+          "width": 57.46875,
+          "layers": {
+           "class": "layers",
+           "style": "opacity: 1;",
+           "children": [
+            {
+             "class": "legendfill",
+             "paths": []
+            },
+            {
+             "class": "legendlines",
+             "paths": []
+            },
+            {
+             "class": "legendsymbols",
+             "paths": [
+              {
+               "class": "scatterpts",
+               "d": "M3,0A3,3 0 1,1 0,-3A3,3 0 0,1 3,0Z",
+               "style": "opacity: 1; stroke-width: 0px; fill: rgb(255, 127, 14); fill-opacity: 1;",
+               "transform": "translate(20,0)"
+              }
+             ]
+            }
+           ]
+          },
+          "data": {
+           "posref": 195.75,
+           "x0": 204.8,
+           "x1": 210.8,
+           "y0": 92.75,
+           "y1": 98.75,
+           "xLabel": "3",
+           "yLabel": "5",
+           "text": "dupes : 3",
+           "name": "dupes",
+           "color": "#ff7f0e",
+           "fontFamily": "Arial, sans-serif",
+           "fontSize": 13,
+           "textAlign": "auto",
+           "nameLength": 15,
+           "hoverinfo": "all",
+           "hovertemplate": false,
+           "distance": 0.05555555555555556,
+           "spikeDistance": 0,
+           "index": 2,
+           "xLabelVal": 3,
+           "yLabelVal": 5,
+           "zLabelVal": {
+            "undefined": true
+           },
+           "xVal": 3,
+           "yVal": 5,
+           "mrc": 3,
+           "_distinct": true,
+           "trace": {
+            "index": 1,
+            "type": "scatter"
+           },
+           "xa": "x",
+           "ya": "y"
+          }
+         }
+        ]
+       }
+      ],
+      "gradients": []
+     },
+     "spikes": [
+      {
+       "tag": "line",
+       "class": "spikeline crisp",
+       "x1": "80",
+       "x2": "585",
+       "y1": "195.75",
+       "y2": "195.75",
+       "stroke-width": "3.5",
+       "stroke": "rgb(255, 255, 255)"
+      },
+      {
+       "tag": "line",
+       "class": "spikeline crisp",
+       "x1": "80",
+       "x2": "585",
+       "y1": "195.75",
+       "y2": "195.75",
+       "stroke-width": "1.5",
+       "stroke": "#444",
+       "stroke-dasharray": "3px,3px"
+      }
+     ]
+    },
+    {
+     "cursor": {
+      "x": 5.5,
+      "y": 2,
+      "dx": 0,
+      "dy": 0
+     },
+     "client": {
+      "x": 511,
+      "y": 314
+     },
+     "events": 1,
+     "event": {
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": 1,
+        "pointIndex": 1,
+        "x": 1,
+        "y": 2,
+        "xPixel": 109,
+        "yPixel": 313.5,
+        "bbox": {
+         "x0": 108,
+         "x1": 110,
+         "y0": 312.5,
+         "y1": 314.5
+        }
+       },
+       {
+        "curveNumber": 1,
+        "pointNumber": 1,
+        "pointIndex": 1,
+        "x": 1,
+        "y": 2,
+        "xPixel": 109,
+        "yPixel": 313.5,
+        "bbox": {
+         "x0": 106,
+         "x1": 112,
+         "y0": 310.5,
+         "y1": 316.5
+        }
+       }
+      ],
+      "xvals": [
+       5.496644295302014
+      ],
+      "yvals": [
+       1.9872611464968153
+      ],
+      "xPixel": 511,
+      "yPixel": 314,
+      "xaxes": [
+       "x"
+      ],
+      "yaxes": [
+       "y"
+      ]
+     },
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": 1,
+       "pointIndex": 1,
+       "x": 1,
+       "y": 2,
+       "xPixel": 109,
+       "yPixel": 313.5,
+       "bbox": {
+        "x0": 108,
+        "x1": 110,
+        "y0": 312.5,
+        "y1": 314.5
+       }
+      },
+      {
+       "curveNumber": 1,
+       "pointNumber": 1,
+       "pointIndex": 1,
+       "x": 1,
+       "y": 2,
+       "xPixel": 109,
+       "yPixel": 313.5,
+       "bbox": {
+        "x0": 106,
+        "x1": 112,
+        "y0": 310.5,
+        "y1": 316.5
+       }
+      }
+     ],
+     "allLabels": [],
+     "order": [
+      "spikeline crisp",
+      "spikeline crisp",
+      "legend"
+     ],
+     "labels": [],
+     "common": null,
+     "unified": {
+      "transform": "translate(50,318.5)",
+      "class": "legend",
+      "bbox": {
+       "width": 116,
+       "height": 65
+      },
+      "bg": {
+       "class": "bg",
+       "shape-rendering": "crispEdges",
+       "x": "0.5",
+       "y": "0.5",
+       "width": "116",
+       "height": "65",
+       "style": "stroke: rgb(68, 68, 68); stroke-opacity: 1; fill: rgb(255, 255, 255); fill-opacity: 1; stroke-width: 1px;"
+      },
+      "scrollbox": {
+       "class": "scrollbox",
+       "transform": "",
+       "clip-path": "url(#hover3b2311)"
+      },
+      "clipRect": {
+       "x": "1",
+       "y": "1",
+       "width": "115",
+       "height": "64"
+      },
+      "scrollbar": {
+       "class": "scrollbar",
+       "x": "0",
+       "y": "0",
+       "width": "0",
+       "height": "0",
+       "rx": "20",
+       "ry": "3",
+       "style": "fill: rgb(128, 139, 164); fill-opacity: 1;"
+      },
+      "title": {
+       "class": "legendtitletext",
+       "x": "3",
+       "y": "16.6",
+       "text-anchor": "start",
+       "style": "font-family: \"Open Sans\", verdana, arial, sans-serif; font-size: 12px; fill: rgb(68, 68, 68); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre; opacity: 1;",
+       "data-unformatted": "2",
+       "data-notex": "true",
+       "textContent": "2",
+       "lines": 0,
+       "tspans": []
+      },
+      "titleWidth": 7.640625,
+      "groups": [
+       {
+        "transform": null,
+        "traces": [
+         {
+          "transform": "translate(1,31.1)",
+          "style": "opacity: 1;",
+          "text": {
+           "class": "legendtext",
+           "x": "40",
+           "y": "4.680000000000001",
+           "text-anchor": "start",
+           "style": "font-family: \"Open Sans\", verdana, arial, sans-serif; font-size: 12px; fill: rgb(68, 68, 68); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;",
+           "data-unformatted": "shuffled : 1",
+           "data-notex": "true",
+           "textContent": "shuffled : 1",
+           "lines": 0,
+           "tspans": []
+          },
+          "width": 69.3125,
+          "layers": {
+           "class": "layers",
+           "style": "opacity: 1;",
+           "children": [
+            {
+             "class": "legendfill",
+             "paths": []
+            },
+            {
+             "class": "legendlines",
+             "paths": []
+            },
+            {
+             "class": "legendsymbols",
+             "paths": [
+              {
+               "class": "scatterpts",
+               "d": "M3,0A3,3 0 1,1 0,-3A3,3 0 0,1 3,0Z",
+               "style": "opacity: 1; stroke-width: 0px; fill: rgb(31, 119, 180); fill-opacity: 1;",
+               "transform": "translate(20,0)"
+              }
+             ]
+            }
+           ]
+          },
+          "data": {
+           "posref": 313.5,
+           "x0": 28,
+           "x1": 30,
+           "y0": 212.5,
+           "y1": 214.5,
+           "xLabel": "1",
+           "yLabel": "2",
+           "text": "shuffled : 1",
+           "name": "shuffled",
+           "color": "#1f77b4",
+           "fontFamily": "Arial, sans-serif",
+           "fontSize": 13,
+           "textAlign": "auto",
+           "nameLength": 15,
+           "hoverinfo": "all",
+           "hovertemplate": false,
+           "distance": 0,
+           "spikeDistance": 0,
+           "index": 1,
+           "xLabelVal": 1,
+           "yLabelVal": 2,
+           "xVal": 1,
+           "yVal": 2,
+           "mc": "#1f77b4",
+           "mlc": "#444",
+           "_distinct": true,
+           "trace": {
+            "index": 0,
+            "type": "scattergl"
+           },
+           "xa": "x",
+           "ya": "y"
+          }
+         },
+         {
+          "transform": "translate(1,50.1)",
+          "style": "opacity: 1;",
+          "text": {
+           "class": "legendtext",
+           "x": "40",
+           "y": "4.680000000000001",
+           "text-anchor": "start",
+           "style": "font-family: \"Open Sans\", verdana, arial, sans-serif; font-size: 12px; fill: rgb(68, 68, 68); fill-opacity: 1; font-weight: normal; font-style: normal; font-variant: normal; white-space: pre;",
+           "data-unformatted": "dupes : 1",
+           "data-notex": "true",
+           "textContent": "dupes : 1",
+           "lines": 0,
+           "tspans": []
+          },
+          "width": 57.46875,
+          "layers": {
+           "class": "layers",
+           "style": "opacity: 1;",
+           "children": [
+            {
+             "class": "legendfill",
+             "paths": []
+            },
+            {
+             "class": "legendlines",
+             "paths": []
+            },
+            {
+             "class": "legendsymbols",
+             "paths": [
+              {
+               "class": "scatterpts",
+               "d": "M3,0A3,3 0 1,1 0,-3A3,3 0 0,1 3,0Z",
+               "style": "opacity: 1; stroke-width: 0px; fill: rgb(255, 127, 14); fill-opacity: 1;",
+               "transform": "translate(20,0)"
+              }
+             ]
+            }
+           ]
+          },
+          "data": {
+           "posref": 313.5,
+           "x0": 26,
+           "x1": 32,
+           "y0": 210.5,
+           "y1": 216.5,
+           "xLabel": "1",
+           "yLabel": "2",
+           "text": "dupes : 1",
+           "name": "dupes",
+           "color": "#ff7f0e",
+           "fontFamily": "Arial, sans-serif",
+           "fontSize": 13,
+           "textAlign": "auto",
+           "nameLength": 15,
+           "hoverinfo": "all",
+           "hovertemplate": false,
+           "distance": 0.11111111111111112,
+           "spikeDistance": 399.0003109451534,
+           "index": 1,
+           "xLabelVal": 1,
+           "yLabelVal": 2,
+           "zLabelVal": {
+            "undefined": true
+           },
+           "xVal": 1,
+           "yVal": 2,
+           "mrc": 3,
+           "_distinct": true,
+           "trace": {
+            "index": 1,
+            "type": "scatter"
+           },
+           "xa": "x",
+           "ya": "y"
+          }
+         }
+        ]
+       }
+      ],
+      "gradients": []
+     },
+     "spikes": [
+      {
+       "tag": "line",
+       "class": "spikeline crisp",
+       "x1": "80",
+       "x2": "585",
+       "y1": "313.5",
+       "y2": "313.5",
+       "stroke-width": "3.5",
+       "stroke": "rgb(255, 255, 255)"
+      },
+      {
+       "tag": "line",
+       "class": "spikeline crisp",
+       "x1": "80",
+       "x2": "585",
+       "y1": "313.5",
+       "y2": "313.5",
+       "stroke-width": "1.5",
+       "stroke": "#444",
+       "stroke-dasharray": "3px,3px"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

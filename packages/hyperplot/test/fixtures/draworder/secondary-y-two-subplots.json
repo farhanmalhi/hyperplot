@@ -1,0 +1,187 @@
+{
+ "name": "secondary-y-two-subplots",
+ "description": "xy plus xy2 overlay: scatter on both, heatmap on y2 under scattergl on y",
+ "plotlyVersion": "4.3.1",
+ "measured": {
+  "width": 700,
+  "height": 450
+ },
+ "input": {
+  "data": [
+   {
+    "type": "scattergl",
+    "x": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "y": [
+     1,
+     4,
+     2,
+     5,
+     3
+    ],
+    "mode": "lines+markers"
+   },
+   {
+    "type": "heatmap",
+    "z": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      3,
+      1,
+      2
+     ],
+     [
+      2,
+      3,
+      1
+     ]
+    ],
+    "yaxis": "y2"
+   },
+   {
+    "type": "scatter",
+    "x": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "y": [
+     1,
+     3,
+     5,
+     2,
+     4
+    ],
+    "yaxis": "y2"
+   },
+   {
+    "type": "scatter",
+    "x": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "y": [
+     1,
+     3,
+     5,
+     2,
+     4
+    ]
+   }
+  ],
+  "layout": {
+   "showlegend": false,
+   "yaxis2": {
+    "overlaying": "y",
+    "side": "right"
+   }
+  }
+ },
+ "plotly": {
+  "_subplots": {
+   "cartesian": [
+    "xy",
+    "xy2"
+   ]
+  },
+  "_size": {
+   "l": 80,
+   "t": 100,
+   "w": 527,
+   "h": 270
+  },
+  "plots": {
+   "xy": {
+    "xaxis": "x",
+    "yaxis": "y",
+    "mainplot": null,
+    "overlays": [
+     "xy2"
+    ],
+    "rect": {
+     "x": 80,
+     "y": 100,
+     "w": 527,
+     "h": 270
+    }
+   },
+   "xy2": {
+    "xaxis": "x",
+    "yaxis": "y2",
+    "mainplot": "xy",
+    "overlays": [],
+    "rect": {
+     "x": 80,
+     "y": 100,
+     "w": 527,
+     "h": 270
+    }
+   }
+  },
+  "fd": [
+   {
+    "index": 0,
+    "type": "scattergl",
+    "visible": true,
+    "xaxis": "x",
+    "yaxis": "y",
+    "_length": 5
+   },
+   {
+    "index": 1,
+    "type": "heatmap",
+    "visible": true,
+    "xaxis": "x",
+    "yaxis": "y2",
+    "_length": null
+   },
+   {
+    "index": 2,
+    "type": "scatter",
+    "visible": true,
+    "xaxis": "x",
+    "yaxis": "y2",
+    "_length": 5
+   },
+   {
+    "index": 3,
+    "type": "scatter",
+    "visible": true,
+    "xaxis": "x",
+    "yaxis": "y",
+    "_length": 5
+   }
+  ],
+  "svgOrder": [
+   3,
+   1,
+   2
+  ],
+  "glCalls": [
+   "xy"
+  ],
+  "glOrder": [
+   0
+  ],
+  "order": [
+   3,
+   1,
+   2,
+   0
+  ]
+ }
+}

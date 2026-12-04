@@ -1,5 +1,8 @@
 import type { Column, HoverHit, ScaleStyle, TraceExtents, TraceStyle, ViewState } from '../engine/protocol';
 import { GAP, M4Job, lowerBound, upperBound } from '../engine/m4';
+import { glPlotRect, traceView } from './views';
+import { GL_RANK } from '../engine/order';
+import { axisCells, heatmapImageMode, plotlyL2p, svgCanvasShift } from '../engine/heatmapcells';
 import { RunsJob } from '../engine/runs';
 import { buildLod, pickLevel, type LodLevel } from '../engine/lod';
 import {
@@ -78,7 +81,21 @@ export interface GridData {
   z: Float32Array;
   xEdges: Float64Array;
   yEdges: Float64Array;
+  /** how Plotly draws it: 'fast' (n x m image the browser stretches) or 'default' (bricks image); see engine/heatmapcells.ts */
+  method?: 'fast' | 'default';
 }
+
+/** Lookup textures of a regular-grid heatmap for one view (see engine/heatmapcells.ts). */
+interface HeatmapCells {
+  key: string;
+  grid: GridData;
+  x: WebGLTexture;
+  y: WebGLTexture;
+  bytes: number;
+}
+
+/** How this browser shows Plotly's regular-grid heatmap image: decided once, from the user agent. */
+const HEATMAP_IMAGE_MODE = heatmapImageMode(typeof navigator === 'undefined' ? '' : navigator.userAgent);
 
 /** Exact (float64) statistics of a column, gathered while it streams in. */
 interface ColumnStats {
@@ -149,6 +166,8 @@ export interface TraceData {
   zTex: WebGLTexture | null;
   xeTex: WebGLTexture | null;
   yeTex: WebGLTexture | null;
+  /** regular-grid heatmaps: cell index per device column / row of the plot area, for one view */
+  cells: HeatmapCells | null;
   /** bytes of GPU memory held by this trace */
   gpuBytes: number;
 }
@@ -224,6 +243,7 @@ export function emptyTrace(gen: number, n: number, cols: Column[]): TraceData {
     zTex: null,
     xeTex: null,
     yeTex: null,
+    cells: null,
     gpuBytes: 0,
   };
 }
@@ -527,7 +547,7 @@ export class Renderer {
       scan: this.startProgram(FULLSCREEN_VS, SCAN_FS, [], ['u_src', 'u_offset', 'u_first', 'u_ksat']),
       coverage: this.startProgram(FULLSCREEN_VS, COVERAGE_FS, [], ['u_counts', 'u_prefix', 'u_vpOrigin', 'u_dpr', 'u_margin', 'u_radius', 'u_alpha', 'u_rgb']),
       heatmap: this.startProgram(FULLSCREEN_VS, HEATMAP_FS, [], [
-        'u_center', 'u_scale', 'u_vpOrigin', 'u_vpSize', 'u_z', 'u_xe', 'u_ye', 'u_lut', 'u_cols', 'u_rows', 'u_zrange', 'u_smooth', 'u_alpha',
+        'u_center', 'u_scale', 'u_vpOrigin', 'u_vpSize', 'u_z', 'u_xe', 'u_ye', 'u_lut', 'u_cols', 'u_rows', 'u_zrange', 'u_smooth', 'u_alpha', 'u_fast', 'u_xc', 'u_yc',
       ]),
     };
     this.vao = gl.createVertexArray();
@@ -643,7 +663,7 @@ export class Renderer {
     const gl = this.gl;
     if (gl) {
       for (const b of [t.hi, t.lo, t.cbuf]) if (b) gl.deleteBuffer(b);
-      for (const tex of [t.idTex, t.countTex, t.xTex, t.yTex, t.xLoTex, t.yLoTex, t.zTex, t.xeTex, t.yeTex]) if (tex) gl.deleteTexture(tex);
+      for (const tex of [t.idTex, t.countTex, t.xTex, t.yTex, t.xLoTex, t.yLoTex, t.zTex, t.xeTex, t.yeTex, t.cells?.x, t.cells?.y]) if (tex) gl.deleteTexture(tex);
       for (const f of [t.idFbo, t.countFbo]) if (f) gl.deleteFramebuffer(f);
       if (t.lineLod) {
         gl.deleteBuffer(t.lineLod.hi);
@@ -661,6 +681,7 @@ export class Renderer {
   forgetGpu(t: TraceData) {
     t.hi = t.lo = t.cbuf = null;
     t.idTex = t.countTex = t.xTex = t.yTex = t.xLoTex = t.yLoTex = t.zTex = t.xeTex = t.yeTex = null;
+    t.cells = null;
     t.idFbo = t.countFbo = null;
     t.idW = t.idH = 0;
     t.countW = t.countH = 0;
@@ -690,9 +711,10 @@ export class Renderer {
    * Render one chart into the shared canvas (sized to the chart). The caller
    * transfers the result out as an ImageBitmap.
    */
-  render(view: ViewState, traces: (TraceData | undefined)[], styles: TraceStyle[], serial: number): { lod: string[]; pending: boolean } {
+  render(view: ViewState, traces: (TraceData | undefined)[], styles: TraceStyle[], serial: number, order?: number[]): { lod: string[]; pending: boolean } {
     const gl = this.gl;
-    const lod: string[] = [];
+    // lod is indexed by trace; traces outside `order` (invisible) stay 'none'
+    const lod: string[] = styles.map(() => 'none');
     if (!gl || !this.progs) return { lod, pending: false };
     this.serial = serial;
     this.workQueued = false;
@@ -711,25 +733,30 @@ export class Renderer {
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
 
-    for (const style of styles) {
+    const views = new Map<string, ViewState>();
+    const n = order ? order.length : styles.length;
+    for (let k = 0; k < n; k++) {
+      const style = styles[order ? order[k] : k];
+      if (!style) continue;
       const t = traces[style.index];
-      if (!style.visible || !t || !t.ready || !t.ext || t.ext.finite === 0) {
-        lod.push('none');
-        continue;
-      }
+      if (!style.visible || !t || !t.ready || !t.ext || t.ext.finite === 0) continue;
+      let tv = traceView(view, style.xaxis, style.yaxis, views);
+      if (!tv) continue;
+      // several subplots: scattergl clips and maps to Plotly's truncated viewport (fractional subplot edges)
+      if (view.axes && style.rank === GL_RANK) tv = { ...tv, plot: glPlotRect(tv.plot, view.height, dpr) };
       if (style.kind === 'heatmap') {
-        lod.push(this.drawHeatmap(gl, t, style, view));
+        lod[style.index] = this.drawHeatmap(gl, t, style, tv);
         continue;
       }
-      this.updatePrecision(t, view);
+      this.updatePrecision(t, tv);
       const parts: string[] = [];
       if (style.lines && t.n > 1) {
-        const r = this.drawLines(gl, t, style, view);
+        const r = this.drawLines(gl, t, style, tv);
         parts.push(r.lod);
         pending = pending || r.pending;
       }
-      if (style.markers) parts.push(this.drawMarkers(gl, t, style, view));
-      lod.push(parts.join('+'));
+      if (style.markers) parts.push(this.drawMarkers(gl, t, style, tv));
+      lod[style.index] = parts.join('+');
     }
     return { lod, pending: pending || this.workQueued };
   }
@@ -1342,6 +1369,48 @@ export class Renderer {
     return this.floatTexture(data, w, h);
   }
 
+  /**
+   * Cell index per device column and row of the plot viewport, computed in
+   * float64 the way this browser shows Plotly's heatmap image
+   * (engine/heatmapcells.ts). O(width + height + cells), redone only when the
+   * view or the grid changes; creates textures, so call it before binding any.
+   */
+  private heatmapCells(t: TraceData, g: GridData, view: ViewState, vp: { x: number; y: number; w: number; h: number }): HeatmapCells {
+    const top = this.canvas.height - vp.y - vp.h; // device rows count from the canvas top
+    const p = view.plot;
+    const method = g.method!;
+    // Plotly's svg may snap to a different pixel than our canvas at a fractional page offset (WebKit)
+    const sx = view.page ? svgCanvasShift(HEATMAP_IMAGE_MODE, view.page[0], view.dpr) : 0;
+    const sy = view.page ? svgCanvasShift(HEATMAP_IMAGE_MODE, view.page[1], view.dpr) : 0;
+    const key = `${method},${view.dpr},${p.x + sx},${p.y + sy},${p.w},${p.h},${view.xr[0]},${view.xr[1]},${view.yr[0]},${view.yr[1]},${vp.x},${top},${vp.w},${vp.h}`;
+    if (t.cells && t.cells.key === key && t.cells.grid === g) return t.cells;
+    const gl = this.gl!;
+    if (t.cells) {
+      gl.deleteTexture(t.cells.x);
+      gl.deleteTexture(t.cells.y);
+      t.gpuBytes -= t.cells.bytes;
+    }
+    const lx = plotlyL2p(view.xr, p.w, false);
+    const ly = plotlyL2p(view.yr, p.h, true);
+    const ex = Float64Array.from(g.xEdges, lx);
+    const ey = Float64Array.from(g.yEdges, ly);
+    const cx = axisCells(ex, p.x + sx, p.w, view.dpr, vp.x, vp.w, HEATMAP_IMAGE_MODE, method);
+    const cy = axisCells(ey, p.y + sy, p.h, view.dpr, top, vp.h, HEATMAP_IMAGE_MODE, method);
+    t.cells = { key, grid: g, x: this.indexTexture(cx), y: this.indexTexture(cy), bytes: (cx.length + cy.length) * 4 };
+    t.gpuBytes += t.cells.bytes;
+    return t.cells;
+  }
+
+  /** A float index table wrapped into rows of 4096 texels (read with edgeAt). */
+  private indexTexture(values: Float32Array): WebGLTexture {
+    const n = Math.max(1, values.length);
+    const w = Math.min(n, 4096);
+    const h = Math.ceil(n / w);
+    const data = new Float32Array(w * h).fill(-1);
+    data.set(values);
+    return this.floatTexture(data, w, h);
+  }
+
   private drawHeatmap(gl: WebGL2RenderingContext, t: TraceData, s: TraceStyle, view: ViewState): string {
     const g = t.grid!;
     const hm = s.heatmap!;
@@ -1357,6 +1426,8 @@ export class Renderer {
     // create textures before binding any: creation binds to the active unit
     const lut = this.lutTexture(hm.scale);
     const vp = this.plotViewport(view);
+    // zsmooth keeps the data-space bilinear path
+    const cells = g.method && !hm.smooth ? this.heatmapCells(t, g, view, vp) : null;
     const prog = this.progs!.heatmap;
     gl.useProgram(prog.p);
     gl.bindVertexArray(this.emptyVao);
@@ -1367,15 +1438,20 @@ export class Renderer {
     gl.uniform1i(prog.u.u_rows, g.rows);
     gl.uniform2f(prog.u.u_zrange, hm.scale.min, hm.scale.max);
     gl.uniform1i(prog.u.u_smooth, hm.smooth ? 1 : 0);
+    gl.uniform1i(prog.u.u_fast, cells ? 1 : 0);
     gl.uniform1f(prog.u.u_alpha, s.opacity);
     this.bindTex(0, t.zTex, prog.u.u_z);
     this.bindTex(1, t.xeTex, prog.u.u_xe);
     this.bindTex(2, t.yeTex, prog.u.u_ye);
     this.bindTex(3, lut, prog.u.u_lut);
+    if (cells) {
+      this.bindTex(4, cells.x, prog.u.u_xc);
+      this.bindTex(5, cells.y, prog.u.u_yc);
+    }
     this.beginTimer('heatmap');
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     this.endTimer();
-    this.unbindTextures(4);
+    this.unbindTextures(cells ? 6 : 4);
     return `heatmap(${g.cols}x${g.rows}${hm.smooth ? ' smooth' : ''})`;
   }
 
@@ -1584,14 +1660,15 @@ export class Renderer {
    * the id buffer (GPU picking) refined with exact float64 distances; sorted
    * line traces use a binary search on x instead (no full-size GPU buffers).
    */
-  pick(view: ViewState, traces: (TraceData | undefined)[], styles: TraceStyle[], px: number, py: number, radius: number, serial: number): HoverHit | null {
+  pick(vw: ViewState, traces: (TraceData | undefined)[], styles: TraceStyle[], px: number, py: number, radius: number, serial: number): HoverHit | null {
     const gl = this.gl;
     if (!gl) return null;
     this.serial = serial;
     let best: HoverHit | null = null;
-    const xr = view.xr;
-    const yr = view.yr;
-    const consider = (s: TraceStyle, t: TraceData, i: number) => {
+    const views = new Map<string, ViewState>();
+    const consider = (s: TraceStyle, t: TraceData, i: number, view: ViewState) => {
+      const xr = view.xr;
+      const yr = view.yr;
       // float32 offset (+ residual on deep zoom) back to data units; the main
       // thread replaces x/y/c with the exact input values for event payloads
       const lo = t.loState === 'ready';
@@ -1610,6 +1687,9 @@ export class Renderer {
     for (const s of styles) {
       const t = traces[s.index];
       if (!s.visible || s.kind !== 'scatter' || !t || !t.ready || !t.ext || t.ext.finite === 0) continue;
+      const view = traceView(vw, s.xaxis, s.yaxis, views);
+      if (!view) continue;
+      const xr = view.xr;
       if (s.lines && !s.markers && t.ext.xSorted) {
         // data-space window of +-radius px around the cursor
         const xAt = (p: number) => xr[0] + (p / view.plot.w) * (xr[1] - xr[0]);
@@ -1618,7 +1698,7 @@ export class Renderer {
         const ulp = t.maxAbsX * 2 ** -23;
         const i0 = lowerBound(t.x!, a - t.ox - ulp, t.n);
         const i1 = upperBound(t.x!, b - t.ox + ulp, t.n);
-        for (let i = i0; i < i1; i++) if (t.y![i] - t.y![i] === 0) consider(s, t, i);
+        for (let i = i0; i < i1; i++) if (t.y![i] - t.y![i] === 0) consider(s, t, i, view);
         continue;
       }
       this.updatePrecision(t, view);
@@ -1644,7 +1724,7 @@ export class Renderer {
         const o = k * 4;
         const id = (pix[o] | (pix[o + 1] << 8) | (pix[o + 2] << 16) | (pix[o + 3] << 24)) >>> 0;
         if (id === 0 || id - 1 >= t.n) continue;
-        consider(s, t, id - 1);
+        consider(s, t, id - 1, view);
       }
     }
     return best;

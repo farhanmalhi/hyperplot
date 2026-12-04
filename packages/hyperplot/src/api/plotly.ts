@@ -19,7 +19,7 @@ interface Figure {
   frames?: Obj[];
 }
 
-export const version = '0.0.1';
+export const version = '0.2.0';
 
 export function getGraphDiv(gd: GD): GraphDiv {
   if (typeof gd === 'string') {
@@ -66,7 +66,7 @@ function chartOf(gd: GraphDiv): Chart | undefined {
 
 async function render(gd: GraphDiv, fig: Figure, isNew: boolean): Promise<GraphDiv> {
   const hp = fig.config?.hyperplot as Obj | undefined;
-  const reasons = [...checkFigure(fig.data, fig.layout, fig.frames).reasons, ...checkConfig(fig.config)];
+  const reasons = [...checkFigure(fig.data, fig.layout, fig.frames, { subplots: hp?.experimentalSubplots === true }).reasons, ...checkConfig(fig.config)];
   if (hp?.engine === 'plotly') reasons.push('config.hyperplot.engine');
   if (reasons.length) return renderWithPlotly(gd, fig, isNew, reasons);
 

@@ -1,6 +1,6 @@
 {
   "name": "hyperplot",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "GPU-accelerated, worker-rendered charts with the Plotly.js API. Drop-in for plotly.js-dist-min and react-plotly.js.",
   "license": "MIT",
   "author": "Farhan Malhi",

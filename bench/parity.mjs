@@ -100,6 +100,54 @@ cases['legend-heatmap'] = {
   ],
   layout: { width: 700, height: 450 },
 };
+
+// single-subplot paint-order fixes (S1): Plotly paints a later heatmap below an earlier scatter, and scattergl above every SVG trace
+cases['heatmap-order'] = {
+  data: [
+    { type: 'scatter', mode: 'markers', x: [0.5, 1, 1.5], y: [0.5, 1, 1.5], marker: { size: 16, color: '#d62728' } },
+    { type: 'heatmap', z: [[1, 2], [3, 4]], showscale: false },
+  ],
+  layout: { width: 700, height: 450 },
+};
+cases['gl-over-svg'] = {
+  data: [
+    { type: 'scattergl', mode: 'markers', x: [2, 3], y: [2, 3], marker: { size: 24, color: '#d62728' } },
+    { type: 'scatter', mode: 'markers', x: [2, 3], y: [2, 3], marker: { size: 24, color: '#1f77b4' } },
+  ],
+  layout: { width: 700, height: 450, showlegend: false },
+};
+
+// ---- multi-subplot (config flag until the capability flip, step S11)
+const SP = { hyperplot: { experimentalSubplots: true } };
+const lin = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+const lcg = (s) => () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296);
+const r7 = lcg(7);
+const blobX = lin(300000, () => r7() + r7() + r7()), blobY = lin(300000, () => r7() + r7() + r7());
+const off = { showgrid: false, zeroline: false, showticklabels: false, ticks: '' };
+const axesOff = (names) => Object.fromEntries(names.map((k) => [k, off]));
+
+// S2: traces only (axes off): four subplots of a 2x2 grid, every trace kind the engine accelerates
+cases['sp-traces-only'] = {
+  config: SP,
+  data: [
+    { type: 'scattergl', mode: 'lines', x: lin(200, (i) => i), y: lin(200, (i) => Math.sin(i / 15)) },
+    { type: 'scattergl', mode: 'markers', x: lin(400, (i) => Math.cos(i * 0.7) * (i / 40)), y: lin(400, (i) => Math.sin(i * 0.7) * (i / 40)), marker: { color: lin(400, (i) => i), colorscale: 'Viridis', size: 6 }, xaxis: 'x2', yaxis: 'y2' },
+    { type: 'scattergl', mode: 'markers', x: blobX, y: blobY, marker: { size: 3, color: 'rgba(31,119,180,0.25)' }, xaxis: 'x3', yaxis: 'y3' },
+    { type: 'heatmap', z: [[1, 2, 3], [3, 2, 1], [2, 3, 1]], showscale: false, xaxis: 'x4', yaxis: 'y4' },
+  ],
+  layout: {
+    width: 700, height: 450, showlegend: false, grid: { rows: 2, columns: 2, pattern: 'independent' },
+    ...axesOff(['xaxis', 'xaxis2', 'xaxis3', 'xaxis4', 'yaxis', 'yaxis2', 'yaxis3', 'yaxis4']),
+  },
+};
+
+// the same figure with an opaque blob: the 300k translucent markers of sp-traces-only differ from Plotly's regl markers by
+// anti-aliasing noise at the sparse edge of the cloud, as they do in a single subplot (that is not a subplot effect)
+cases['sp-traces-only-opaque'] = {
+  ...cases['sp-traces-only'],
+  data: cases['sp-traces-only'].data.map((t) => (t.xaxis === 'x3' ? { ...t, marker: { size: 3, color: '#1f77b4' } } : t)),
+};
+
 const HOVER = process.env.HOVER === '1';
 const browser = await launch();
 const page = await browser.newPage({ viewport: { width: 800, height: 520 }, deviceScaleFactor: 2 });
@@ -110,7 +158,7 @@ for (const [name, fig] of Object.entries(cases)) {
   if (only && !only.test(name)) continue;
   const files = {};
   for (const lib of ['hyperplot', 'plotly']) {
-    const engine = await page.evaluate(([lib, d, l]) => window.__bench.figure(lib, d, l), [lib, fig.data, fig.layout]);
+    const engine = await page.evaluate(([lib, d, l, c]) => window.__bench.figure(lib, d, l, c), [lib, fig.data, fig.layout, fig.config ?? {}]);
     await page.waitForTimeout(300);
     if (HOVER) {
       // hover the top-left plot corner (no data there) so the modebar shows
@@ -120,7 +168,8 @@ for (const [name, fig] of Object.entries(cases)) {
     } else await page.mouse.move(1, 1);
     files[lib] = `${out}/parity-${name}${HOVER ? '-hover' : ''}-${lib}.png`;
     await page.locator('#gd').screenshot({ path: files[lib] });
-    if (lib === 'hyperplot' && engine !== 'gpu') console.log(`${name}: hyperplot fell back (${engine})`);
+    if (lib === 'hyperplot' && fig.expect === 'fallback') console.log(`${name}: ${engine === 'plotly' ? 'ok (fell back)' : `FAIL (expected a fallback, got ${engine})`}`);
+    else if (lib === 'hyperplot' && engine !== 'gpu') console.log(`${name}: hyperplot fell back (${engine})`);
   }
   const r = execFileSync('node', ['diff.mjs', files.hyperplot, files.plotly, `${out}/parity-${name}${HOVER ? '-hover' : ''}-diff.png`]).toString().trim();
   console.log(name.padEnd(8), r);

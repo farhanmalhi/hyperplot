@@ -54,9 +54,10 @@ Image parity against Plotly's own render of the same figure (pixelmatch, thresho
 | Wafer-map heatmap with gaps and colour bar | 0% |
 | Smoothed heatmap with uneven cells | 0% |
 | Scatter with Viridis colour scale and colour bar | 0.007% |
-| Legend: vertical / horizontal / inside the plot / `legendonly` trace | 0.020% / 0.005% / 0.005% / 0.005% |
-| Legend with a colour bar / with a heatmap | 0.001% / 0% |
-| Hover labels, 17 figures (templates, hover formats, log, category, date, heatmap) | at most 0.014% |
+| Legend: vertical / horizontal / inside the plot / `legendonly` trace | 0% / 0% / 0% / 0% |
+| Legend with a colour bar / with a heatmap | 0% / 0% |
+| Paint order: heatmap drawn after a scatter / `scattergl` over an SVG trace | 0% / 0% |
+| Hover labels, 17 figures (templates, hover formats, log, category, date, heatmap) | at most 0.021%² |
 | Deep zoom: 40-unit window on epoch-ms x, markers / lines | 0% / 0% |
 | `toImage` export vs Plotly's `toImage` | 0% |
 | Modebar (shown on hover) | identical |
@@ -67,7 +68,27 @@ Image parity against Plotly's own render of the same figure (pixelmatch, thresho
 
 ### Browsers
 
-BROWSERS_PLACEHOLDER
+The parity suites run unchanged in Firefox and WebKit (Playwright 1.65 builds; `BROWSER=firefox` or `BROWSER=webkit`):
+
+| Suite | Chromium | Firefox | WebKit |
+|---|---|---|---|
+| Image parity, 21 figures (worst case) | 0.012% | 0.001% | 0.004% |
+| Hover labels, 17 figures (worst case) | 0.021%² | 0% | 0% |
+| Event payloads, 8 figures | 0 differences | 0 differences | 0 differences |
+| Legend clicks (events, visibility, pixels) | identical | identical | identical |
+| Deep zoom (markers, lines) | 0% | 0% | 0% |
+| Modebar, export, CSP / Trusted Types, overlap checks | pass | pass | pass |
+
+² Heatmap cell boundaries that fall exactly on a device-pixel centre. Chromium's own choice of cell for those pixels varies along the boundary, between launches and with what was painted before, so no fixed rule matches it every time; every other heatmap pixel matches. Firefox and WebKit heatmaps follow each engine's measured rule exactly.
+
+Hyperplot's own timings in those engines (single runs, same machine and harness; Firefox and WebKit have no Long Tasks API, so there is no long-task column):
+
+| Trace | Size | First paint, Firefox / WebKit | Worker frames per second while panning, Firefox / WebKit | Hover, Firefox / WebKit |
+|---|---|---|---|---|
+| markers | 1M | 55 / 97 ms | 53 / 52 | 2 / 4 ms |
+| markers | 10M | 193 / 246 ms | 51 / 52 | 3 / 4 ms |
+| lines | 1M | 74 / 64 ms | 53 / 52 | 5 / 4 ms |
+| lines | 10M | 97 / 147 ms | 51 / 52 | 16 / 21 ms |
 
 ## Migrating
 
@@ -136,7 +157,7 @@ CSS custom properties on the chart or an ancestor (`--hp-paper`, `--hp-plot`, `-
   - Pass 1 reads from a pyramid of per-cell "last point" sets, using the coarsest level whose cells are at most half a pixel. At 10M points that cut pass-1 GPU time from 24.4 ms to about 6 ms.
   - The id buffer doubles as the GPU picking buffer.
 - **Translucent markers.** Points are counted per pixel cell (using LOD counts when zoomed out). Each pixel then gathers the markers that cover it and composites them analytically: k layers of alpha a give 1 − (1 − a)^k, which is what drawing every marker produces. Every pixel is written once, however many markers overlap it. Cells fully inside a marker are summed per row from prefix sums (two reads), and only the anti-aliased rim is read cell by cell, so the cost grows with the marker's radius rather than its area. Large translucent markers no longer fall back to drawing every point.
-- **Heatmaps.** The z-matrix lives in a float texture, and cell edges sit in lookup textures searched per pixel, so uneven cells work. Colour scales are 256-entry lookup tables. Gaps are transparent, and `zsmooth` interpolates bilinearly.
+- **Heatmaps.** The z-matrix lives in a float texture. Which cell each device pixel shows is computed on the CPU in float64, following Plotly's two drawing paths (a stretched one-pixel-per-cell image for even grids, whole-pixel bricks for uneven ones and in Safari) and each browser's measured image-scaling rule, and the shader reads it from two small lookup textures. Colour scales are 256-entry lookup tables. Gaps are transparent, and `zsmooth` interpolates bilinearly.
 - **Precision and memory.** The worker keeps one float32 offset per coordinate (from the data centre), and the GPU holds one copy of the positions, which shaders read by index instead of through per-point attributes. When the view zooms past float32 precision, the worker asks the main thread for the data again and keeps a float32 residual per coordinate. Date axes work in milliseconds. Missing values use sentinels, not NaN, because GPU compilers may fold NaN tests away.
 - **Startup.** The shared worker starts while the page is idle after import, compiles the shaders and runs one warm-up draw per path, so the first chart doesn't pay for pipeline creation. `configure({ prewarm: false })` turns this off.
 - **Plotly parity.**
@@ -193,7 +214,7 @@ Any of these runs in Firefox or WebKit with `BROWSER=firefox` or `BROWSER=webkit
 - **1M first paint is about 5× faster than Plotly (4.3× for lines), not the 10× PRD §9 asks for.** In the benchmark every chart is the first on a fresh page, so starting the worker and compiling shaders are included. At 10M points the ratio is 14–18× (73× with a colour scale), and on a dashboard each further 100k-point chart shows a frame in about 2 ms.
 - **Cold first visit:** compiling the shaders took up to about 370 ms the first time they ran on this machine (the OS caches them afterwards). The idle-time pre-warm hides this when the page has a moment between importing Hyperplot and drawing its first chart.
 - **Memory at 50M markers is 763 MB:** one float32 per coordinate in the worker (381 MB, used for M4, line hover and building the level-of-detail pyramid) and one on the GPU for drawing (382 MB). Releasing the worker's copy, with that work reading the app's arrays through a `SharedArrayBuffer` (which needs cross-origin isolation), would roughly halve it again.
-- **Browsers:** performance numbers are from Chromium. Firefox and WebKit pass the parity suites, with one residual: a 0.033% hover-label case in Firefox where a heatmap brick edge falls exactly on a device-pixel centre and Firefox's image scaler rounds the tie the other way.
+- **Browsers:** performance numbers are from Chromium. Firefox and WebKit pass the parity suites. The one residual is in Chromium: 0.021% on a hover-label heatmap, at cell boundaries that land exactly on device-pixel centres, where Chromium itself is not deterministic.
 - **Not built yet:** server mode, the WebGPU backend, and a time-sliced main-thread renderer (browsers without WebGL2 in workers fall back to Plotly).
 
 ## License

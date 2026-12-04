@@ -1,0 +1,1965 @@
+{
+ "empty": {
+  "layout": {},
+  "hovermode": "closest",
+  "hoverdistance": 20,
+  "spikedistance": -1,
+  "hoverlabel": {
+   "namelength": 15,
+   "showarrow": true,
+   "font": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   },
+   "align": "auto",
+   "grouptitlefont": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "legend": null,
+  "xaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "yaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "hasLegend": false,
+  "showlegend": false,
+  "traceHoverlabel": [
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   }
+  ]
+ },
+ "x": {
+  "layout": {
+   "hovermode": "x"
+  },
+  "hovermode": "x",
+  "hoverdistance": 20,
+  "spikedistance": -1,
+  "hoverlabel": {
+   "namelength": 15,
+   "showarrow": true,
+   "font": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   },
+   "align": "auto",
+   "grouptitlefont": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "legend": null,
+  "xaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "yaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "hasLegend": false,
+  "showlegend": false,
+  "traceHoverlabel": [
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   }
+  ]
+ },
+ "y": {
+  "layout": {
+   "hovermode": "y"
+  },
+  "hovermode": "y",
+  "hoverdistance": 20,
+  "spikedistance": -1,
+  "hoverlabel": {
+   "namelength": 15,
+   "showarrow": true,
+   "font": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   },
+   "align": "auto",
+   "grouptitlefont": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "legend": null,
+  "xaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "yaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "hasLegend": false,
+  "showlegend": false,
+  "traceHoverlabel": [
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   }
+  ]
+ },
+ "closest": {
+  "layout": {
+   "hovermode": "closest"
+  },
+  "hovermode": "closest",
+  "hoverdistance": 20,
+  "spikedistance": -1,
+  "hoverlabel": {
+   "namelength": 15,
+   "showarrow": true,
+   "font": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   },
+   "align": "auto",
+   "grouptitlefont": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "legend": null,
+  "xaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "yaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "hasLegend": false,
+  "showlegend": false,
+  "traceHoverlabel": [
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   }
+  ]
+ },
+ "false": {
+  "layout": {
+   "hovermode": false
+  },
+  "hovermode": false,
+  "hoverlabel": {
+   "namelength": 15,
+   "showarrow": true,
+   "font": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   },
+   "align": "auto",
+   "grouptitlefont": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "legend": null,
+  "xaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "yaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "hasLegend": false,
+  "showlegend": false,
+  "traceHoverlabel": [
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   }
+  ]
+ },
+ "bogus": {
+  "layout": {
+   "hovermode": "bogus"
+  },
+  "hovermode": "closest",
+  "hoverdistance": 20,
+  "spikedistance": -1,
+  "hoverlabel": {
+   "namelength": 15,
+   "showarrow": true,
+   "font": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   },
+   "align": "auto",
+   "grouptitlefont": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "legend": null,
+  "xaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "yaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "hasLegend": false,
+  "showlegend": false,
+  "traceHoverlabel": [
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   }
+  ]
+ },
+ "compare-old": {
+  "layout": {
+   "hovermode": "compare"
+  },
+  "hovermode": "closest",
+  "hoverdistance": 20,
+  "spikedistance": -1,
+  "hoverlabel": {
+   "namelength": 15,
+   "showarrow": true,
+   "font": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   },
+   "align": "auto",
+   "grouptitlefont": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "legend": null,
+  "xaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "yaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "hasLegend": false,
+  "showlegend": false,
+  "traceHoverlabel": [
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   }
+  ]
+ },
+ "x unified one trace": {
+  "layout": {
+   "hovermode": "x unified"
+  },
+  "hovermode": "x unified",
+  "hoverdistance": 20,
+  "spikedistance": -1,
+  "hoversort": "trace",
+  "hoverlabel": {
+   "namelength": 15,
+   "showarrow": true,
+   "font": {
+    "family": "\"Open Sans\", verdana, arial, sans-serif",
+    "size": 12,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none",
+    "color": "#444"
+   },
+   "align": "auto",
+   "bgcolor": "#fff",
+   "grouptitlefont": {
+    "family": "\"Open Sans\", verdana, arial, sans-serif",
+    "size": 12,
+    "color": "#444",
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "legend": null,
+  "xaxis": {
+   "showspikes": true,
+   "spikemode": "across",
+   "spikesnap": "hovered data",
+   "spikecolor": "#444",
+   "spikethickness": 1.5,
+   "spikedash": "dot",
+   "color": "#444"
+  },
+  "yaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "hasLegend": false,
+  "showlegend": false,
+  "traceHoverlabel": [
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   }
+  ]
+ },
+ "x unified two traces": {
+  "layout": {
+   "hovermode": "x unified"
+  },
+  "hovermode": "x unified",
+  "hoverdistance": 20,
+  "spikedistance": -1,
+  "hoversort": "trace",
+  "hoverlabel": {
+   "namelength": 15,
+   "showarrow": true,
+   "font": {
+    "family": "\"Open Sans\", verdana, arial, sans-serif",
+    "size": 12,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none",
+    "color": "#444"
+   },
+   "align": "auto",
+   "bgcolor": "rgb(255, 255, 255)",
+   "bordercolor": "#444",
+   "grouptitlefont": {
+    "family": "\"Open Sans\", verdana, arial, sans-serif",
+    "size": 12,
+    "color": "#444",
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "legend": {
+   "bgcolor": "#fff",
+   "bordercolor": "#444",
+   "font": {
+    "family": "\"Open Sans\", verdana, arial, sans-serif",
+    "size": 12,
+    "color": "#444",
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "xaxis": {
+   "showspikes": true,
+   "spikemode": "across",
+   "spikesnap": "hovered data",
+   "spikecolor": "#444",
+   "spikethickness": 1.5,
+   "spikedash": "dot",
+   "color": "#444"
+  },
+  "yaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "hasLegend": true,
+  "showlegend": true,
+  "traceHoverlabel": [
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   },
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   }
+  ]
+ },
+ "y unified two traces": {
+  "layout": {
+   "hovermode": "y unified"
+  },
+  "hovermode": "y unified",
+  "hoverdistance": 20,
+  "spikedistance": -1,
+  "hoversort": "trace",
+  "hoverlabel": {
+   "namelength": 15,
+   "showarrow": true,
+   "font": {
+    "family": "\"Open Sans\", verdana, arial, sans-serif",
+    "size": 12,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none",
+    "color": "#444"
+   },
+   "align": "auto",
+   "bgcolor": "rgb(255, 255, 255)",
+   "bordercolor": "#444",
+   "grouptitlefont": {
+    "family": "\"Open Sans\", verdana, arial, sans-serif",
+    "size": 12,
+    "color": "#444",
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "legend": {
+   "bgcolor": "#fff",
+   "bordercolor": "#444",
+   "font": {
+    "family": "\"Open Sans\", verdana, arial, sans-serif",
+    "size": 12,
+    "color": "#444",
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "xaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "yaxis": {
+   "showspikes": true,
+   "spikemode": "across",
+   "spikesnap": "hovered data",
+   "spikecolor": "#444",
+   "spikethickness": 1.5,
+   "spikedash": "dot",
+   "color": "#444"
+  },
+  "hasLegend": true,
+  "showlegend": true,
+  "traceHoverlabel": [
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   },
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   }
+  ]
+ },
+ "x unified no legend": {
+  "layout": {
+   "hovermode": "x unified",
+   "showlegend": false
+  },
+  "hovermode": "x unified",
+  "hoverdistance": 20,
+  "spikedistance": -1,
+  "hoversort": "trace",
+  "hoverlabel": {
+   "namelength": 15,
+   "showarrow": true,
+   "font": {
+    "family": "\"Open Sans\", verdana, arial, sans-serif",
+    "size": 12,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none",
+    "color": "#444"
+   },
+   "align": "auto",
+   "bgcolor": "#fff",
+   "grouptitlefont": {
+    "family": "\"Open Sans\", verdana, arial, sans-serif",
+    "size": 12,
+    "color": "#444",
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "legend": null,
+  "xaxis": {
+   "showspikes": true,
+   "spikemode": "across",
+   "spikesnap": "hovered data",
+   "spikecolor": "#444",
+   "spikethickness": 1.5,
+   "spikedash": "dot",
+   "color": "#444"
+  },
+  "yaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "hasLegend": false,
+  "showlegend": false,
+  "traceHoverlabel": [
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   },
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   }
+  ]
+ },
+ "x unified legend colors": {
+  "layout": {
+   "hovermode": "x unified",
+   "legend": {
+    "bgcolor": "rgba(255,0,0,0.5)",
+    "bordercolor": "#00f",
+    "font": {
+     "size": 15,
+     "family": "Courier New",
+     "color": "#123456"
+    }
+   }
+  },
+  "hovermode": "x unified",
+  "hoverdistance": 20,
+  "spikedistance": -1,
+  "hoversort": "trace",
+  "hoverlabel": {
+   "namelength": 15,
+   "showarrow": true,
+   "font": {
+    "family": "Courier New",
+    "size": 15,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none",
+    "color": "#123456"
+   },
+   "align": "auto",
+   "bgcolor": "rgb(255, 128, 128)",
+   "bordercolor": "#00f",
+   "grouptitlefont": {
+    "family": "Courier New",
+    "size": 15,
+    "color": "#123456",
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "legend": {
+   "bgcolor": "rgba(255,0,0,0.5)",
+   "bordercolor": "#00f",
+   "font": {
+    "family": "Courier New",
+    "size": 15,
+    "color": "#123456",
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "xaxis": {
+   "showspikes": true,
+   "spikemode": "across",
+   "spikesnap": "hovered data",
+   "spikecolor": "#444",
+   "spikethickness": 1.5,
+   "spikedash": "dot",
+   "color": "#444"
+  },
+  "yaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "hasLegend": true,
+  "showlegend": true,
+  "traceHoverlabel": [
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   },
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   }
+  ]
+ },
+ "x unified dark paper": {
+  "layout": {
+   "hovermode": "x unified",
+   "paper_bgcolor": "#222",
+   "font": {
+    "color": "#ddd",
+    "size": 14
+   }
+  },
+  "hovermode": "x unified",
+  "hoverdistance": 20,
+  "spikedistance": -1,
+  "hoversort": "trace",
+  "hoverlabel": {
+   "namelength": 15,
+   "showarrow": true,
+   "font": {
+    "family": "\"Open Sans\", verdana, arial, sans-serif",
+    "size": 14,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none",
+    "color": "#ddd"
+   },
+   "align": "auto",
+   "bgcolor": "#222",
+   "grouptitlefont": {
+    "family": "\"Open Sans\", verdana, arial, sans-serif",
+    "size": 14,
+    "color": "#ddd",
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "legend": null,
+  "xaxis": {
+   "showspikes": true,
+   "spikemode": "across",
+   "spikesnap": "hovered data",
+   "spikecolor": "#444",
+   "spikethickness": 1.5,
+   "spikedash": "dot",
+   "color": "#444"
+  },
+  "yaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "hasLegend": false,
+  "showlegend": false,
+  "traceHoverlabel": [
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   }
+  ]
+ },
+ "x unified hoverlabel": {
+  "layout": {
+   "hovermode": "x unified",
+   "hoverlabel": {
+    "bgcolor": "#eee",
+    "bordercolor": "#f00",
+    "font": {
+     "size": 10
+    }
+   }
+  },
+  "hovermode": "x unified",
+  "hoverdistance": 20,
+  "spikedistance": -1,
+  "hoversort": "trace",
+  "hoverlabel": {
+   "bgcolor": "#eee",
+   "bordercolor": "#f00",
+   "namelength": 15,
+   "showarrow": true,
+   "font": {
+    "family": "\"Open Sans\", verdana, arial, sans-serif",
+    "size": 10,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none",
+    "color": "#444"
+   },
+   "align": "auto",
+   "grouptitlefont": {
+    "family": "\"Open Sans\", verdana, arial, sans-serif",
+    "size": 10,
+    "color": "#444",
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "legend": {
+   "bgcolor": "#fff",
+   "bordercolor": "#444",
+   "font": {
+    "family": "\"Open Sans\", verdana, arial, sans-serif",
+    "size": 12,
+    "color": "#444",
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "xaxis": {
+   "showspikes": true,
+   "spikemode": "across",
+   "spikesnap": "hovered data",
+   "spikecolor": "#444",
+   "spikethickness": 1.5,
+   "spikedash": "dot",
+   "color": "#444"
+  },
+  "yaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "hasLegend": true,
+  "showlegend": true,
+  "traceHoverlabel": [
+   {
+    "bgcolor": "#eee",
+    "bordercolor": "#f00",
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 10,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   },
+   {
+    "bgcolor": "#eee",
+    "bordercolor": "#f00",
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 10,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   }
+  ]
+ },
+ "x unified spikes off": {
+  "layout": {
+   "hovermode": "x unified",
+   "xaxis": {
+    "showspikes": false,
+    "type": "linear",
+    "range": [
+     0.9357366771159874,
+     2.0642633228840124
+    ],
+    "autorange": true
+   }
+  },
+  "hovermode": "x unified",
+  "hoverdistance": 20,
+  "spikedistance": -1,
+  "hoversort": "trace",
+  "hoverlabel": {
+   "namelength": 15,
+   "showarrow": true,
+   "font": {
+    "family": "\"Open Sans\", verdana, arial, sans-serif",
+    "size": 12,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none",
+    "color": "#444"
+   },
+   "align": "auto",
+   "bgcolor": "#fff",
+   "grouptitlefont": {
+    "family": "\"Open Sans\", verdana, arial, sans-serif",
+    "size": 12,
+    "color": "#444",
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "legend": null,
+  "xaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "yaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "hasLegend": false,
+  "showlegend": false,
+  "traceHoverlabel": [
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   }
+  ]
+ },
+ "x unified spikecolor": {
+  "layout": {
+   "hovermode": "x unified",
+   "xaxis": {
+    "spikecolor": "red",
+    "type": "linear",
+    "range": [
+     0.9357366771159874,
+     2.0642633228840124
+    ],
+    "autorange": true
+   },
+   "yaxis": {
+    "spikethickness": 4,
+    "type": "linear",
+    "range": [
+     0.9267515923566879,
+     2.073248407643312
+    ],
+    "autorange": true
+   }
+  },
+  "hovermode": "x unified",
+  "hoverdistance": 20,
+  "spikedistance": -1,
+  "hoversort": "trace",
+  "hoverlabel": {
+   "namelength": 15,
+   "showarrow": true,
+   "font": {
+    "family": "\"Open Sans\", verdana, arial, sans-serif",
+    "size": 12,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none",
+    "color": "#444"
+   },
+   "align": "auto",
+   "bgcolor": "#fff",
+   "grouptitlefont": {
+    "family": "\"Open Sans\", verdana, arial, sans-serif",
+    "size": 12,
+    "color": "#444",
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "legend": null,
+  "xaxis": {
+   "showspikes": true,
+   "spikemode": "across",
+   "spikesnap": "hovered data",
+   "spikecolor": "red",
+   "spikethickness": 1.5,
+   "spikedash": "dot",
+   "color": "#444"
+  },
+  "yaxis": {
+   "showspikes": true,
+   "spikemode": "across",
+   "spikesnap": "hovered data",
+   "spikecolor": "#444",
+   "spikethickness": 4,
+   "spikedash": "dot",
+   "color": "#444"
+  },
+  "hasLegend": false,
+  "showlegend": false,
+  "traceHoverlabel": [
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   }
+  ]
+ },
+ "x spikesnap only": {
+  "layout": {
+   "hovermode": "x",
+   "xaxis": {
+    "spikesnap": "cursor",
+    "type": "linear",
+    "range": [
+     0.9357366771159874,
+     2.0642633228840124
+    ],
+    "autorange": true
+   }
+  },
+  "hovermode": "x",
+  "hoverdistance": 20,
+  "spikedistance": -1,
+  "hoverlabel": {
+   "namelength": 15,
+   "showarrow": true,
+   "font": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   },
+   "align": "auto",
+   "grouptitlefont": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "legend": null,
+  "xaxis": {
+   "showspikes": true,
+   "spikemode": "toaxis",
+   "spikesnap": "cursor",
+   "spikethickness": 3,
+   "spikedash": "dash",
+   "color": "#444"
+  },
+  "yaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "hasLegend": false,
+  "showlegend": false,
+  "traceHoverlabel": [
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   }
+  ]
+ },
+ "hoverdistance -1": {
+  "layout": {
+   "hoverdistance": -1
+  },
+  "hovermode": "closest",
+  "hoverdistance": -1,
+  "spikedistance": -1,
+  "hoverlabel": {
+   "namelength": 15,
+   "showarrow": true,
+   "font": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   },
+   "align": "auto",
+   "grouptitlefont": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "legend": null,
+  "xaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "yaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "hasLegend": false,
+  "showlegend": false,
+  "traceHoverlabel": [
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   }
+  ]
+ },
+ "hoverdistance 0": {
+  "layout": {
+   "hoverdistance": 0
+  },
+  "hovermode": "closest",
+  "hoverdistance": 0,
+  "spikedistance": -1,
+  "hoverlabel": {
+   "namelength": 15,
+   "showarrow": true,
+   "font": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   },
+   "align": "auto",
+   "grouptitlefont": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "legend": null,
+  "xaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "yaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "hasLegend": false,
+  "showlegend": false,
+  "traceHoverlabel": [
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   }
+  ]
+ },
+ "hoverdistance 3.5": {
+  "layout": {
+   "hoverdistance": 3.5
+  },
+  "hovermode": "closest",
+  "hoverdistance": 20,
+  "spikedistance": -1,
+  "hoverlabel": {
+   "namelength": 15,
+   "showarrow": true,
+   "font": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   },
+   "align": "auto",
+   "grouptitlefont": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "legend": null,
+  "xaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "yaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "hasLegend": false,
+  "showlegend": false,
+  "traceHoverlabel": [
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   }
+  ]
+ },
+ "hoverdistance -5": {
+  "layout": {
+   "hoverdistance": -5
+  },
+  "hovermode": "closest",
+  "hoverdistance": 20,
+  "spikedistance": -1,
+  "hoverlabel": {
+   "namelength": 15,
+   "showarrow": true,
+   "font": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   },
+   "align": "auto",
+   "grouptitlefont": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "legend": null,
+  "xaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "yaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "hasLegend": false,
+  "showlegend": false,
+  "traceHoverlabel": [
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   }
+  ]
+ },
+ "hoverdistance with false": {
+  "layout": {
+   "hovermode": false,
+   "hoverdistance": 5
+  },
+  "hovermode": false,
+  "hoverlabel": {
+   "namelength": 15,
+   "showarrow": true,
+   "font": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   },
+   "align": "auto",
+   "grouptitlefont": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "legend": null,
+  "xaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "yaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "hasLegend": false,
+  "showlegend": false,
+  "traceHoverlabel": [
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   }
+  ]
+ },
+ "spikedistance 7": {
+  "layout": {
+   "spikedistance": 7
+  },
+  "hovermode": "closest",
+  "hoverdistance": 20,
+  "spikedistance": 7,
+  "hoverlabel": {
+   "namelength": 15,
+   "showarrow": true,
+   "font": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   },
+   "align": "auto",
+   "grouptitlefont": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "legend": null,
+  "xaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "yaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "hasLegend": false,
+  "showlegend": false,
+  "traceHoverlabel": [
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   }
+  ]
+ },
+ "hoversort not unified": {
+  "layout": {
+   "hovermode": "x",
+   "hoversort": "value ascending"
+  },
+  "hovermode": "x",
+  "hoverdistance": 20,
+  "spikedistance": -1,
+  "hoverlabel": {
+   "namelength": 15,
+   "showarrow": true,
+   "font": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   },
+   "align": "auto",
+   "grouptitlefont": {
+    "family": "Arial, sans-serif",
+    "size": 13,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "legend": null,
+  "xaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "yaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "hasLegend": false,
+  "showlegend": false,
+  "traceHoverlabel": [
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   }
+  ]
+ },
+ "hoversort unified": {
+  "layout": {
+   "hovermode": "y unified",
+   "hoversort": "value ascending"
+  },
+  "hovermode": "y unified",
+  "hoverdistance": 20,
+  "spikedistance": -1,
+  "hoversort": "value ascending",
+  "hoverlabel": {
+   "namelength": 15,
+   "showarrow": true,
+   "font": {
+    "family": "\"Open Sans\", verdana, arial, sans-serif",
+    "size": 12,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none",
+    "color": "#444"
+   },
+   "align": "auto",
+   "bgcolor": "#fff",
+   "grouptitlefont": {
+    "family": "\"Open Sans\", verdana, arial, sans-serif",
+    "size": 12,
+    "color": "#444",
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "legend": null,
+  "xaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "yaxis": {
+   "showspikes": true,
+   "spikemode": "across",
+   "spikesnap": "hovered data",
+   "spikecolor": "#444",
+   "spikethickness": 1.5,
+   "spikedash": "dot",
+   "color": "#444"
+  },
+  "hasLegend": false,
+  "showlegend": false,
+  "traceHoverlabel": [
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   }
+  ]
+ },
+ "hoversort bad": {
+  "layout": {
+   "hovermode": "x unified",
+   "hoversort": "nope"
+  },
+  "hovermode": "x unified",
+  "hoverdistance": 20,
+  "spikedistance": -1,
+  "hoversort": "trace",
+  "hoverlabel": {
+   "namelength": 15,
+   "showarrow": true,
+   "font": {
+    "family": "\"Open Sans\", verdana, arial, sans-serif",
+    "size": 12,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none",
+    "color": "#444"
+   },
+   "align": "auto",
+   "bgcolor": "#fff",
+   "grouptitlefont": {
+    "family": "\"Open Sans\", verdana, arial, sans-serif",
+    "size": 12,
+    "color": "#444",
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "legend": null,
+  "xaxis": {
+   "showspikes": true,
+   "spikemode": "across",
+   "spikesnap": "hovered data",
+   "spikecolor": "#444",
+   "spikethickness": 1.5,
+   "spikedash": "dot",
+   "color": "#444"
+  },
+  "yaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "hasLegend": false,
+  "showlegend": false,
+  "traceHoverlabel": [
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   }
+  ]
+ },
+ "axis color": {
+  "layout": {
+   "hovermode": "x unified",
+   "xaxis": {
+    "color": "#0a0",
+    "type": "linear",
+    "range": [
+     0.9357366771159874,
+     2.0642633228840124
+    ],
+    "autorange": true
+   }
+  },
+  "hovermode": "x unified",
+  "hoverdistance": 20,
+  "spikedistance": -1,
+  "hoversort": "trace",
+  "hoverlabel": {
+   "namelength": 15,
+   "showarrow": true,
+   "font": {
+    "family": "\"Open Sans\", verdana, arial, sans-serif",
+    "size": 12,
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none",
+    "color": "#444"
+   },
+   "align": "auto",
+   "bgcolor": "#fff",
+   "grouptitlefont": {
+    "family": "\"Open Sans\", verdana, arial, sans-serif",
+    "size": 12,
+    "color": "#444",
+    "weight": "normal",
+    "style": "normal",
+    "variant": "normal",
+    "lineposition": "none",
+    "textcase": "normal",
+    "shadow": "none"
+   }
+  },
+  "legend": null,
+  "xaxis": {
+   "showspikes": true,
+   "spikemode": "across",
+   "spikesnap": "hovered data",
+   "spikecolor": "#0a0",
+   "spikethickness": 1.5,
+   "spikedash": "dot",
+   "color": "#0a0"
+  },
+  "yaxis": {
+   "showspikes": false,
+   "color": "#444"
+  },
+  "hasLegend": false,
+  "showlegend": false,
+  "traceHoverlabel": [
+   {
+    "namelength": 15,
+    "showarrow": true,
+    "font": {
+     "family": "Arial, sans-serif",
+     "size": 13,
+     "weight": "normal",
+     "style": "normal",
+     "variant": "normal",
+     "lineposition": "none",
+     "textcase": "normal",
+     "shadow": "none"
+    },
+    "align": "auto"
+   }
+  ]
+ }
+}

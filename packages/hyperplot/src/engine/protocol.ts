@@ -4,6 +4,8 @@
  * message names its chart. Frames come back as ImageBitmaps.
  */
 
+import type { AxisView } from '../worker/views';
+
 export type RGBA = [number, number, number, number];
 
 /** A colour scale resolved on the main thread: 256 RGBA entries plus the value range. */
@@ -26,6 +28,11 @@ export interface TraceStyle {
   /** trace-level opacity */
   opacity: number;
   heatmap: { scale: ScaleStyle; smooth: boolean } | null;
+  /** axis ids the trace is drawn on ('x', 'y2'); only read once the view carries `axes` */
+  xaxis: string;
+  yaxis: string;
+  /** layer class rank (engine/order.ts LAYER_RANK; GL_RANK for scattergl) */
+  rank: number;
 }
 
 export interface PlotRect {
@@ -45,6 +52,10 @@ export interface ViewState {
   /** data-space ranges (dates in ms); may be reversed (r0 > r1) */
   xr: [number, number];
   yr: [number, number];
+  /** document CSS px of the chart's top-left (where the svg and canvas start before the browser snaps them) */
+  page?: [number, number];
+  /** per-axis geometry; only present with more than one subplot (then plot/xr/yr are the first subplot's) */
+  axes?: Record<string, AxisView>;
 }
 
 export type Column = 'x' | 'y' | 'c';
@@ -69,8 +80,14 @@ export type MainToWorker =
       z: Float32Array;
       xEdges: Float64Array;
       yEdges: Float64Array;
+      /**
+       * how Plotly draws it (traces/heatmap/plot.js): 'fast' (regular cells: an n x m image the browser
+       * stretches) or 'default' (a W x H image of bricks rounded to CSS px); absent: find cells in data space
+       */
+      method?: 'fast' | 'default';
     }
-  | { t: 'traces'; chart: number; styles: TraceStyle[] }
+  /** `order`: trace indices in paint order, bottom first (absent = index order) */
+  | { t: 'traces'; chart: number; styles: TraceStyle[]; order?: number[] }
   | { t: 'view'; chart: number; view: ViewState; frameId: number }
   | { t: 'hover'; chart: number; id: number; px: number; py: number; radius: number }
   | { t: 'pause'; chart: number; paused: boolean };

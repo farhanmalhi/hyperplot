@@ -1,0 +1,7850 @@
+{
+ "name": "heatmap-below-scatter",
+ "description": "heatmap (trace 0) on xy, scatter (trace 1) on the overlay xy2: heatmap/scatter precedence follows trace order",
+ "plotlyVersion": "4.3.1",
+ "input": {
+  "data": [
+   {
+    "type": "heatmap",
+    "z": [
+     [
+      1,
+      2,
+      3,
+      4
+     ],
+     [
+      4,
+      3,
+      2,
+      1
+     ],
+     [
+      2,
+      4,
+      1,
+      3
+     ],
+     [
+      3,
+      1,
+      4,
+      2
+     ]
+    ]
+   },
+   {
+    "x": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "y": [
+     0.5,
+     1.5,
+     2.5,
+     1.5
+    ],
+    "yaxis": "y2",
+    "mode": "markers",
+    "marker": {
+     "size": 14
+    }
+   }
+  ],
+  "layout": {
+   "showlegend": false,
+   "hoverdistance": 40,
+   "yaxis2": {
+    "overlaying": "y",
+    "side": "right"
+   }
+  }
+ },
+ "cases": [
+  {
+   "hovermode": "closest",
+   "hoversubplots": "single",
+   "state": {
+    "hovermode": "closest",
+    "hoversubplots": "single",
+    "hoverdistance": 40,
+    "subplots": [
+     "xy",
+     "xy2"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": [
+       "xy2"
+      ]
+     },
+     "xy2": {
+      "id": "xy2",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "mainplot": "xy",
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 527,
+      "_offset": 80,
+      "_m": 131.75,
+      "_b": 65.875,
+      "_subplotsWith": [
+       "xy",
+       "xy2"
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -67.5,
+      "_b": 236.25,
+      "_subplotsWith": [
+       "xy"
+      ]
+     },
+     "y2": {
+      "_id": "y2",
+      "_name": "yaxis2",
+      "type": "linear",
+      "range": [
+       0.3026607538802661,
+       2.697339246119734
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -112.75,
+      "_b": 304.125,
+      "_subplotsWith": [
+       "xy2"
+      ]
+     }
+    },
+    "traces": [
+     {
+      "index": 0,
+      "type": "heatmap",
+      "xaxis": "x",
+      "yaxis": "y",
+      "visible": true
+     },
+     {
+      "index": 1,
+      "type": "scatter",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "visible": true
+     }
+    ]
+   },
+   "probes": [
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 344,
+      "y": 235
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x"
+      ],
+      "yaxes": [
+       "y"
+      ],
+      "xvals": [
+       1.5037950664136623
+      ],
+      "yvals": [
+       1.5
+      ],
+      "xPixel": 344,
+      "yPixel": 235,
+      "clientX": 344,
+      "clientY": 235,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         2
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 409.375,
+        "yPixel": 201.25
+       }
+      ]
+     },
+     "pointerX": 344,
+     "pointerY": 235,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        2
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 502,
+      "y": 316
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x"
+      ],
+      "yaxes": [
+       "y"
+      ],
+      "xvals": [
+       2.70303605313093
+      ],
+      "yvals": [
+       0.3
+      ],
+      "xPixel": 502,
+      "yPixel": 316,
+      "clientX": 502,
+      "clientY": 316,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         0,
+         3
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 541.125,
+        "yPixel": 336.25
+       }
+      ]
+     },
+     "pointerX": 502,
+     "pointerY": 316,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        0,
+        3
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 170,
+      "y": 208
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x"
+      ],
+      "yaxes": [
+       "y"
+      ],
+      "xvals": [
+       0.18311195445920303
+      ],
+      "yvals": [
+       1.9
+      ],
+      "xPixel": 170,
+      "yPixel": 208,
+      "clientX": 170,
+      "clientY": 208,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         0
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 145.875,
+        "yPixel": 201.25
+       }
+      ]
+     },
+     "pointerX": 170,
+     "pointerY": 208,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        0
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hovermode": "closest",
+   "hoversubplots": "overlaying",
+   "state": {
+    "hovermode": "closest",
+    "hoversubplots": "overlaying",
+    "hoverdistance": 40,
+    "subplots": [
+     "xy",
+     "xy2"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": [
+       "xy2"
+      ]
+     },
+     "xy2": {
+      "id": "xy2",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "mainplot": "xy",
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 527,
+      "_offset": 80,
+      "_m": 131.75,
+      "_b": 65.875,
+      "_subplotsWith": [
+       "xy",
+       "xy2"
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -67.5,
+      "_b": 236.25,
+      "_subplotsWith": [
+       "xy"
+      ]
+     },
+     "y2": {
+      "_id": "y2",
+      "_name": "yaxis2",
+      "type": "linear",
+      "range": [
+       0.3026607538802661,
+       2.697339246119734
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -112.75,
+      "_b": 304.125,
+      "_subplotsWith": [
+       "xy2"
+      ]
+     }
+    },
+    "traces": [
+     {
+      "index": 0,
+      "type": "heatmap",
+      "xaxis": "x",
+      "yaxis": "y",
+      "visible": true
+     },
+     {
+      "index": 1,
+      "type": "scatter",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "visible": true
+     }
+    ]
+   },
+   "probes": [
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 344,
+      "y": 235
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2"
+      ],
+      "xvals": [
+       1.5037950664136623,
+       1.5037950664136623
+      ],
+      "yvals": [
+       1.5,
+       1.5
+      ],
+      "xPixel": 344,
+      "yPixel": 235,
+      "clientX": 344,
+      "clientY": 235,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         2
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 409.375,
+        "yPixel": 201.25
+       }
+      ]
+     },
+     "pointerX": 344,
+     "pointerY": 235,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        2
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 502,
+      "y": 316
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2"
+      ],
+      "xvals": [
+       2.70303605313093,
+       2.70303605313093
+      ],
+      "yvals": [
+       0.3,
+       0.7815964523281597
+      ],
+      "xPixel": 502,
+      "yPixel": 316,
+      "clientX": 502,
+      "clientY": 316,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         0,
+         3
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 541.125,
+        "yPixel": 336.25
+       }
+      ]
+     },
+     "pointerX": 502,
+     "pointerY": 316,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        0,
+        3
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 170,
+      "y": 208
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2"
+      ],
+      "xvals": [
+       0.18311195445920303,
+       0.18311195445920303
+      ],
+      "yvals": [
+       1.9,
+       1.7394678492239468
+      ],
+      "xPixel": 170,
+      "yPixel": 208,
+      "clientX": 170,
+      "clientY": 208,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         0
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 145.875,
+        "yPixel": 201.25
+       }
+      ]
+     },
+     "pointerX": 170,
+     "pointerY": 208,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        0
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hovermode": "closest",
+   "hoversubplots": "axis",
+   "state": {
+    "hovermode": "closest",
+    "hoversubplots": "axis",
+    "hoverdistance": 40,
+    "subplots": [
+     "xy",
+     "xy2"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": [
+       "xy2"
+      ]
+     },
+     "xy2": {
+      "id": "xy2",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "mainplot": "xy",
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 527,
+      "_offset": 80,
+      "_m": 131.75,
+      "_b": 65.875,
+      "_subplotsWith": [
+       "xy",
+       "xy2"
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -67.5,
+      "_b": 236.25,
+      "_subplotsWith": [
+       "xy"
+      ]
+     },
+     "y2": {
+      "_id": "y2",
+      "_name": "yaxis2",
+      "type": "linear",
+      "range": [
+       0.3026607538802661,
+       2.697339246119734
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -112.75,
+      "_b": 304.125,
+      "_subplotsWith": [
+       "xy2"
+      ]
+     }
+    },
+    "traces": [
+     {
+      "index": 0,
+      "type": "heatmap",
+      "xaxis": "x",
+      "yaxis": "y",
+      "visible": true
+     },
+     {
+      "index": 1,
+      "type": "scatter",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "visible": true
+     }
+    ]
+   },
+   "probes": [
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 344,
+      "y": 235
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2"
+      ],
+      "xvals": [
+       1.5037950664136623,
+       1.5037950664136623
+      ],
+      "yvals": [
+       1.5,
+       1.5
+      ],
+      "xPixel": 344,
+      "yPixel": 235,
+      "clientX": 344,
+      "clientY": 235,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         2
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 409.375,
+        "yPixel": 201.25
+       }
+      ]
+     },
+     "pointerX": 344,
+     "pointerY": 235,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        2
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 502,
+      "y": 316
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2"
+      ],
+      "xvals": [
+       2.70303605313093,
+       2.70303605313093
+      ],
+      "yvals": [
+       0.3,
+       0.7815964523281597
+      ],
+      "xPixel": 502,
+      "yPixel": 316,
+      "clientX": 502,
+      "clientY": 316,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         0,
+         3
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 541.125,
+        "yPixel": 336.25
+       }
+      ]
+     },
+     "pointerX": 502,
+     "pointerY": 316,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        0,
+        3
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 170,
+      "y": 208
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2"
+      ],
+      "xvals": [
+       0.18311195445920303,
+       0.18311195445920303
+      ],
+      "yvals": [
+       1.9,
+       1.7394678492239468
+      ],
+      "xPixel": 170,
+      "yPixel": 208,
+      "clientX": 170,
+      "clientY": 208,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         0
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 145.875,
+        "yPixel": 201.25
+       }
+      ]
+     },
+     "pointerX": 170,
+     "pointerY": 208,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        0
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hovermode": "x",
+   "hoversubplots": "single",
+   "state": {
+    "hovermode": "x",
+    "hoversubplots": "single",
+    "hoverdistance": 40,
+    "subplots": [
+     "xy",
+     "xy2"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": [
+       "xy2"
+      ]
+     },
+     "xy2": {
+      "id": "xy2",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "mainplot": "xy",
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 527,
+      "_offset": 80,
+      "_m": 131.75,
+      "_b": 65.875,
+      "_subplotsWith": [
+       "xy",
+       "xy2"
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -67.5,
+      "_b": 236.25,
+      "_subplotsWith": [
+       "xy"
+      ]
+     },
+     "y2": {
+      "_id": "y2",
+      "_name": "yaxis2",
+      "type": "linear",
+      "range": [
+       0.3026607538802661,
+       2.697339246119734
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -112.75,
+      "_b": 304.125,
+      "_subplotsWith": [
+       "xy2"
+      ]
+     }
+    },
+    "traces": [
+     {
+      "index": 0,
+      "type": "heatmap",
+      "xaxis": "x",
+      "yaxis": "y",
+      "visible": true
+     },
+     {
+      "index": 1,
+      "type": "scatter",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "visible": true
+     }
+    ]
+   },
+   "probes": [
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 344,
+      "y": 235
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x"
+      ],
+      "yaxes": [
+       "y"
+      ],
+      "xvals": [
+       1.5037950664136623
+      ],
+      "yvals": [
+       1.5
+      ],
+      "xPixel": 344,
+      "yPixel": 235,
+      "clientX": 344,
+      "clientY": 235,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         2
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 409.375,
+        "yPixel": 201.25
+       }
+      ]
+     },
+     "pointerX": 344,
+     "pointerY": 235,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        2
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 502,
+      "y": 316
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x"
+      ],
+      "yaxes": [
+       "y"
+      ],
+      "xvals": [
+       2.70303605313093
+      ],
+      "yvals": [
+       0.3
+      ],
+      "xPixel": 502,
+      "yPixel": 316,
+      "clientX": 502,
+      "clientY": 316,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         0,
+         3
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 541.125,
+        "yPixel": 336.25
+       }
+      ]
+     },
+     "pointerX": 502,
+     "pointerY": 316,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        0,
+        3
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 170,
+      "y": 208
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x"
+      ],
+      "yaxes": [
+       "y"
+      ],
+      "xvals": [
+       0.18311195445920303
+      ],
+      "yvals": [
+       1.9
+      ],
+      "xPixel": 170,
+      "yPixel": 208,
+      "clientX": 170,
+      "clientY": 208,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         0
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 145.875,
+        "yPixel": 201.25
+       }
+      ]
+     },
+     "pointerX": 170,
+     "pointerY": 208,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        0
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hovermode": "x",
+   "hoversubplots": "overlaying",
+   "state": {
+    "hovermode": "x",
+    "hoversubplots": "overlaying",
+    "hoverdistance": 40,
+    "subplots": [
+     "xy",
+     "xy2"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": [
+       "xy2"
+      ]
+     },
+     "xy2": {
+      "id": "xy2",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "mainplot": "xy",
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 527,
+      "_offset": 80,
+      "_m": 131.75,
+      "_b": 65.875,
+      "_subplotsWith": [
+       "xy",
+       "xy2"
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -67.5,
+      "_b": 236.25,
+      "_subplotsWith": [
+       "xy"
+      ]
+     },
+     "y2": {
+      "_id": "y2",
+      "_name": "yaxis2",
+      "type": "linear",
+      "range": [
+       0.3026607538802661,
+       2.697339246119734
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -112.75,
+      "_b": 304.125,
+      "_subplotsWith": [
+       "xy2"
+      ]
+     }
+    },
+    "traces": [
+     {
+      "index": 0,
+      "type": "heatmap",
+      "xaxis": "x",
+      "yaxis": "y",
+      "visible": true
+     },
+     {
+      "index": 1,
+      "type": "scatter",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "visible": true
+     }
+    ]
+   },
+   "probes": [
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 344,
+      "y": 235
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2"
+      ],
+      "xvals": [
+       1.5037950664136623,
+       1.5037950664136623
+      ],
+      "yvals": [
+       1.5,
+       1.5
+      ],
+      "xPixel": 344,
+      "yPixel": 235,
+      "clientX": 344,
+      "clientY": 235,
+      "points": [
+       {
+        "curveNumber": 1,
+        "pointNumber": 2,
+        "xaxis": "x",
+        "yaxis": "y2",
+        "xPixel": 409.38,
+        "yPixel": 122.25
+       },
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         2
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 409.375,
+        "yPixel": 201.25
+       }
+      ]
+     },
+     "pointerX": 344,
+     "pointerY": 235,
+     "hoverdata": [
+      {
+       "curveNumber": 1,
+       "pointNumber": 2,
+       "xaxis": "x",
+       "yaxis": "y2"
+      },
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        2
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        },
+        {
+         "curve": 1,
+         "index": 2,
+         "distance": 0,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 2,
+         "distance": 0,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 502,
+      "y": 316
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2"
+      ],
+      "xvals": [
+       2.70303605313093,
+       2.70303605313093
+      ],
+      "yvals": [
+       0.3,
+       0.7815964523281597
+      ],
+      "xPixel": 502,
+      "yPixel": 316,
+      "clientX": 502,
+      "clientY": 316,
+      "points": [
+       {
+        "curveNumber": 1,
+        "pointNumber": 3,
+        "xaxis": "x",
+        "yaxis": "y2",
+        "xPixel": 541.13,
+        "yPixel": 235
+       },
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         3
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 541.125,
+        "yPixel": 201.25
+       }
+      ]
+     },
+     "pointerX": 502,
+     "pointerY": 316,
+     "hoverdata": [
+      {
+       "curveNumber": 1,
+       "pointNumber": 3,
+       "xaxis": "x",
+       "yaxis": "y2"
+      },
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        3
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        },
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 32.98714285714285,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 32.98714285714285,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 32.98714285714285,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          2,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 32.98714285714285,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          2,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 170,
+      "y": 208
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2"
+      ],
+      "xvals": [
+       0.18311195445920303,
+       0.18311195445920303
+      ],
+      "yvals": [
+       1.9,
+       1.7394678492239468
+      ],
+      "xPixel": 170,
+      "yPixel": 208,
+      "clientX": 170,
+      "clientY": 208,
+      "points": [
+       {
+        "curveNumber": 1,
+        "pointNumber": 0,
+        "xaxis": "x",
+        "yaxis": "y2",
+        "xPixel": 145.88,
+        "yPixel": 347.75
+       },
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         1,
+         0
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 145.875,
+        "yPixel": 268.75
+       }
+      ]
+     },
+     "pointerX": 170,
+     "pointerY": 208,
+     "hoverdata": [
+      {
+       "curveNumber": 1,
+       "pointNumber": 0,
+       "xaxis": "x",
+       "yaxis": "y2"
+      },
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        1,
+        0
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        },
+        {
+         "curve": 1,
+         "index": 0,
+         "distance": 17.977142857142862,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 0,
+         "distance": 17.977142857142862,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 1,
+         "index": 0,
+         "distance": 17.977142857142862,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          1,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 0,
+         "distance": 17.977142857142862,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          1,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hovermode": "x",
+   "hoversubplots": "axis",
+   "state": {
+    "hovermode": "x",
+    "hoversubplots": "axis",
+    "hoverdistance": 40,
+    "subplots": [
+     "xy",
+     "xy2"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": [
+       "xy2"
+      ]
+     },
+     "xy2": {
+      "id": "xy2",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "mainplot": "xy",
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 527,
+      "_offset": 80,
+      "_m": 131.75,
+      "_b": 65.875,
+      "_subplotsWith": [
+       "xy",
+       "xy2"
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -67.5,
+      "_b": 236.25,
+      "_subplotsWith": [
+       "xy"
+      ]
+     },
+     "y2": {
+      "_id": "y2",
+      "_name": "yaxis2",
+      "type": "linear",
+      "range": [
+       0.3026607538802661,
+       2.697339246119734
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -112.75,
+      "_b": 304.125,
+      "_subplotsWith": [
+       "xy2"
+      ]
+     }
+    },
+    "traces": [
+     {
+      "index": 0,
+      "type": "heatmap",
+      "xaxis": "x",
+      "yaxis": "y",
+      "visible": true
+     },
+     {
+      "index": 1,
+      "type": "scatter",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "visible": true
+     }
+    ]
+   },
+   "probes": [
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 344,
+      "y": 235
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2",
+       "y2"
+      ],
+      "xvals": [
+       1.5037950664136623,
+       1.5037950664136623,
+       1.5037950664136623
+      ],
+      "yvals": [
+       1.5,
+       1.5,
+       1.5
+      ],
+      "xPixel": 344,
+      "yPixel": 235,
+      "clientX": 344,
+      "clientY": 235,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         2
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 409.375,
+        "yPixel": 201.25
+       },
+       {
+        "curveNumber": 1,
+        "pointNumber": 2,
+        "xaxis": "x",
+        "yaxis": "y2",
+        "xPixel": 409.38,
+        "yPixel": 122.25
+       }
+      ]
+     },
+     "pointerX": 344,
+     "pointerY": 235,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        2
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      },
+      {
+       "curveNumber": 1,
+       "pointNumber": 2,
+       "xaxis": "x",
+       "yaxis": "y2"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [
+        {
+         "curve": 1,
+         "index": 2,
+         "distance": 0,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 2,
+         "distance": 0,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 502,
+      "y": 316
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2",
+       "y2"
+      ],
+      "xvals": [
+       2.70303605313093,
+       2.70303605313093,
+       2.70303605313093
+      ],
+      "yvals": [
+       0.3,
+       0.7815964523281597,
+       0.7815964523281597
+      ],
+      "xPixel": 502,
+      "yPixel": 316,
+      "clientX": 502,
+      "clientY": 316,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         0,
+         3
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 541.125,
+        "yPixel": 336.25
+       },
+       {
+        "curveNumber": 1,
+        "pointNumber": 3,
+        "xaxis": "x",
+        "yaxis": "y2",
+        "xPixel": 541.13,
+        "yPixel": 235
+       }
+      ]
+     },
+     "pointerX": 502,
+     "pointerY": 316,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        0,
+        3
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      },
+      {
+       "curveNumber": 1,
+       "pointNumber": 3,
+       "xaxis": "x",
+       "yaxis": "y2"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 32.98714285714285,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 32.98714285714285,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ]
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 0,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 0,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 170,
+      "y": 208
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2",
+       "y2"
+      ],
+      "xvals": [
+       0.18311195445920303,
+       0.18311195445920303,
+       0.18311195445920303
+      ],
+      "yvals": [
+       1.9,
+       1.7394678492239468,
+       1.7394678492239468
+      ],
+      "xPixel": 170,
+      "yPixel": 208,
+      "clientX": 170,
+      "clientY": 208,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         0
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 145.875,
+        "yPixel": 201.25
+       },
+       {
+        "curveNumber": 1,
+        "pointNumber": 0,
+        "xaxis": "x",
+        "yaxis": "y2",
+        "xPixel": 145.88,
+        "yPixel": 347.75
+       }
+      ]
+     },
+     "pointerX": 170,
+     "pointerY": 208,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        0
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      },
+      {
+       "curveNumber": 1,
+       "pointNumber": 0,
+       "xaxis": "x",
+       "yaxis": "y2"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [
+        {
+         "curve": 1,
+         "index": 0,
+         "distance": 17.977142857142862,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 0,
+         "distance": 17.977142857142862,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ]
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [
+        {
+         "curve": 1,
+         "index": 0,
+         "distance": 0,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 0,
+         "distance": 0,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hovermode": "y",
+   "hoversubplots": "single",
+   "state": {
+    "hovermode": "y",
+    "hoversubplots": "single",
+    "hoverdistance": 40,
+    "subplots": [
+     "xy",
+     "xy2"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": [
+       "xy2"
+      ]
+     },
+     "xy2": {
+      "id": "xy2",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "mainplot": "xy",
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 527,
+      "_offset": 80,
+      "_m": 131.75,
+      "_b": 65.875,
+      "_subplotsWith": [
+       "xy",
+       "xy2"
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -67.5,
+      "_b": 236.25,
+      "_subplotsWith": [
+       "xy"
+      ]
+     },
+     "y2": {
+      "_id": "y2",
+      "_name": "yaxis2",
+      "type": "linear",
+      "range": [
+       0.3026607538802661,
+       2.697339246119734
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -112.75,
+      "_b": 304.125,
+      "_subplotsWith": [
+       "xy2"
+      ]
+     }
+    },
+    "traces": [
+     {
+      "index": 0,
+      "type": "heatmap",
+      "xaxis": "x",
+      "yaxis": "y",
+      "visible": true
+     },
+     {
+      "index": 1,
+      "type": "scatter",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "visible": true
+     }
+    ]
+   },
+   "probes": [
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 344,
+      "y": 235
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x"
+      ],
+      "yaxes": [
+       "y"
+      ],
+      "xvals": [
+       1.5037950664136623
+      ],
+      "yvals": [
+       1.5
+      ],
+      "xPixel": 344,
+      "yPixel": 235,
+      "clientX": 344,
+      "clientY": 235,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         2
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 409.375,
+        "yPixel": 201.25
+       }
+      ]
+     },
+     "pointerX": 344,
+     "pointerY": 235,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        2
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 502,
+      "y": 316
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x"
+      ],
+      "yaxes": [
+       "y"
+      ],
+      "xvals": [
+       2.70303605313093
+      ],
+      "yvals": [
+       0.3
+      ],
+      "xPixel": 502,
+      "yPixel": 316,
+      "clientX": 502,
+      "clientY": 316,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         0,
+         3
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 541.125,
+        "yPixel": 336.25
+       }
+      ]
+     },
+     "pointerX": 502,
+     "pointerY": 316,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        0,
+        3
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 170,
+      "y": 208
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x"
+      ],
+      "yaxes": [
+       "y"
+      ],
+      "xvals": [
+       0.18311195445920303
+      ],
+      "yvals": [
+       1.9
+      ],
+      "xPixel": 170,
+      "yPixel": 208,
+      "clientX": 170,
+      "clientY": 208,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         0
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 145.875,
+        "yPixel": 201.25
+       }
+      ]
+     },
+     "pointerX": 170,
+     "pointerY": 208,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        0
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hovermode": "y",
+   "hoversubplots": "overlaying",
+   "state": {
+    "hovermode": "y",
+    "hoversubplots": "overlaying",
+    "hoverdistance": 40,
+    "subplots": [
+     "xy",
+     "xy2"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": [
+       "xy2"
+      ]
+     },
+     "xy2": {
+      "id": "xy2",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "mainplot": "xy",
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 527,
+      "_offset": 80,
+      "_m": 131.75,
+      "_b": 65.875,
+      "_subplotsWith": [
+       "xy",
+       "xy2"
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -67.5,
+      "_b": 236.25,
+      "_subplotsWith": [
+       "xy"
+      ]
+     },
+     "y2": {
+      "_id": "y2",
+      "_name": "yaxis2",
+      "type": "linear",
+      "range": [
+       0.3026607538802661,
+       2.697339246119734
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -112.75,
+      "_b": 304.125,
+      "_subplotsWith": [
+       "xy2"
+      ]
+     }
+    },
+    "traces": [
+     {
+      "index": 0,
+      "type": "heatmap",
+      "xaxis": "x",
+      "yaxis": "y",
+      "visible": true
+     },
+     {
+      "index": 1,
+      "type": "scatter",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "visible": true
+     }
+    ]
+   },
+   "probes": [
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 344,
+      "y": 235
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2"
+      ],
+      "xvals": [
+       1.5037950664136623,
+       1.5037950664136623
+      ],
+      "yvals": [
+       1.5,
+       1.5
+      ],
+      "xPixel": 344,
+      "yPixel": 235,
+      "clientX": 344,
+      "clientY": 235,
+      "points": [
+       {
+        "curveNumber": 1,
+        "pointNumber": 3,
+        "xaxis": "x",
+        "yaxis": "y2",
+        "xPixel": 541.13,
+        "yPixel": 235
+       },
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         3
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 541.125,
+        "yPixel": 201.25
+       }
+      ]
+     },
+     "pointerX": 344,
+     "pointerY": 235,
+     "hoverdata": [
+      {
+       "curveNumber": 1,
+       "pointNumber": 3,
+       "xaxis": "x",
+       "yaxis": "y2"
+      },
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        3
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        },
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 0,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 0,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 0,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          2,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 0,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          2,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 502,
+      "y": 316
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2"
+      ],
+      "xvals": [
+       2.70303605313093,
+       2.70303605313093
+      ],
+      "yvals": [
+       0.3,
+       0.7815964523281597
+      ],
+      "xPixel": 502,
+      "yPixel": 316,
+      "clientX": 502,
+      "clientY": 316,
+      "points": [
+       {
+        "curveNumber": 1,
+        "pointNumber": 0,
+        "xaxis": "x",
+        "yaxis": "y2",
+        "xPixel": 145.88,
+        "yPixel": 347.75
+       },
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         1,
+         0
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 145.875,
+        "yPixel": 268.75
+       }
+      ]
+     },
+     "pointerX": 502,
+     "pointerY": 316,
+     "hoverdata": [
+      {
+       "curveNumber": 1,
+       "pointNumber": 0,
+       "xaxis": "x",
+       "yaxis": "y2"
+      },
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        1,
+        0
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        },
+        {
+         "curve": 1,
+         "index": 0,
+         "distance": 25.607142857142858,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 0,
+         "distance": 25.607142857142858,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 1,
+         "index": 0,
+         "distance": 25.607142857142858,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          1,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 0,
+         "distance": 25.607142857142858,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          1,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 170,
+      "y": 208
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2"
+      ],
+      "xvals": [
+       0.18311195445920303,
+       0.18311195445920303
+      ],
+      "yvals": [
+       1.9,
+       1.7394678492239468
+      ],
+      "xPixel": 170,
+      "yPixel": 208,
+      "clientX": 170,
+      "clientY": 208,
+      "points": [
+       {
+        "curveNumber": 1,
+        "pointNumber": 3,
+        "xaxis": "x",
+        "yaxis": "y2",
+        "xPixel": 541.13,
+        "yPixel": 235
+       },
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         3
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 541.125,
+        "yPixel": 201.25
+       }
+      ]
+     },
+     "pointerX": 170,
+     "pointerY": 208,
+     "hoverdata": [
+      {
+       "curveNumber": 1,
+       "pointNumber": 3,
+       "xaxis": "x",
+       "yaxis": "y2"
+      },
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        3
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        },
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 20.857142857142858,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 20.857142857142858,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 20.857142857142858,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          2,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 20.857142857142858,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          2,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hovermode": "y",
+   "hoversubplots": "axis",
+   "state": {
+    "hovermode": "y",
+    "hoversubplots": "axis",
+    "hoverdistance": 40,
+    "subplots": [
+     "xy",
+     "xy2"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": [
+       "xy2"
+      ]
+     },
+     "xy2": {
+      "id": "xy2",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "mainplot": "xy",
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 527,
+      "_offset": 80,
+      "_m": 131.75,
+      "_b": 65.875,
+      "_subplotsWith": [
+       "xy",
+       "xy2"
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -67.5,
+      "_b": 236.25,
+      "_subplotsWith": [
+       "xy"
+      ]
+     },
+     "y2": {
+      "_id": "y2",
+      "_name": "yaxis2",
+      "type": "linear",
+      "range": [
+       0.3026607538802661,
+       2.697339246119734
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -112.75,
+      "_b": 304.125,
+      "_subplotsWith": [
+       "xy2"
+      ]
+     }
+    },
+    "traces": [
+     {
+      "index": 0,
+      "type": "heatmap",
+      "xaxis": "x",
+      "yaxis": "y",
+      "visible": true
+     },
+     {
+      "index": 1,
+      "type": "scatter",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "visible": true
+     }
+    ]
+   },
+   "probes": [
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 344,
+      "y": 235
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2"
+      ],
+      "xvals": [
+       1.5037950664136623,
+       1.5037950664136623
+      ],
+      "yvals": [
+       1.5,
+       1.5
+      ],
+      "xPixel": 344,
+      "yPixel": 235,
+      "clientX": 344,
+      "clientY": 235,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         2
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 409.375,
+        "yPixel": 201.25
+       }
+      ]
+     },
+     "pointerX": 344,
+     "pointerY": 235,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        2
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 0,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 0,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ]
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 502,
+      "y": 316
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2"
+      ],
+      "xvals": [
+       2.70303605313093,
+       2.70303605313093
+      ],
+      "yvals": [
+       0.3,
+       0.7815964523281597
+      ],
+      "xPixel": 502,
+      "yPixel": 316,
+      "clientX": 502,
+      "clientY": 316,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         0,
+         3
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 541.125,
+        "yPixel": 336.25
+       }
+      ]
+     },
+     "pointerX": 502,
+     "pointerY": 316,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        0,
+        3
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [
+        {
+         "curve": 1,
+         "index": 0,
+         "distance": 25.607142857142858,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 0,
+         "distance": 25.607142857142858,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ]
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 170,
+      "y": 208
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2"
+      ],
+      "xvals": [
+       0.18311195445920303,
+       0.18311195445920303
+      ],
+      "yvals": [
+       1.9,
+       1.7394678492239468
+      ],
+      "xPixel": 170,
+      "yPixel": 208,
+      "clientX": 170,
+      "clientY": 208,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         0
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 145.875,
+        "yPixel": 201.25
+       }
+      ]
+     },
+     "pointerX": 170,
+     "pointerY": 208,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        0
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 20.857142857142858,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 20.857142857142858,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ]
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hovermode": "x unified",
+   "hoversubplots": "single",
+   "state": {
+    "hovermode": "x unified",
+    "hoversubplots": "single",
+    "hoverdistance": 40,
+    "subplots": [
+     "xy",
+     "xy2"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": [
+       "xy2"
+      ]
+     },
+     "xy2": {
+      "id": "xy2",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "mainplot": "xy",
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 527,
+      "_offset": 80,
+      "_m": 131.75,
+      "_b": 65.875,
+      "_subplotsWith": [
+       "xy",
+       "xy2"
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -67.5,
+      "_b": 236.25,
+      "_subplotsWith": [
+       "xy"
+      ]
+     },
+     "y2": {
+      "_id": "y2",
+      "_name": "yaxis2",
+      "type": "linear",
+      "range": [
+       0.3026607538802661,
+       2.697339246119734
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -112.75,
+      "_b": 304.125,
+      "_subplotsWith": [
+       "xy2"
+      ]
+     }
+    },
+    "traces": [
+     {
+      "index": 0,
+      "type": "heatmap",
+      "xaxis": "x",
+      "yaxis": "y",
+      "visible": true
+     },
+     {
+      "index": 1,
+      "type": "scatter",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "visible": true
+     }
+    ]
+   },
+   "probes": [
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 344,
+      "y": 235
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x"
+      ],
+      "yaxes": [
+       "y"
+      ],
+      "xvals": [
+       1.5037950664136623
+      ],
+      "yvals": [
+       1.5
+      ],
+      "xPixel": 344,
+      "yPixel": 235,
+      "clientX": 344,
+      "clientY": 235,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         2
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 409.375,
+        "yPixel": 201.25
+       }
+      ]
+     },
+     "pointerX": 344,
+     "pointerY": 235,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        2
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 502,
+      "y": 316
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x"
+      ],
+      "yaxes": [
+       "y"
+      ],
+      "xvals": [
+       2.70303605313093
+      ],
+      "yvals": [
+       0.3
+      ],
+      "xPixel": 502,
+      "yPixel": 316,
+      "clientX": 502,
+      "clientY": 316,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         0,
+         3
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 541.125,
+        "yPixel": 336.25
+       }
+      ]
+     },
+     "pointerX": 502,
+     "pointerY": 316,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        0,
+        3
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 170,
+      "y": 208
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x"
+      ],
+      "yaxes": [
+       "y"
+      ],
+      "xvals": [
+       0.18311195445920303
+      ],
+      "yvals": [
+       1.9
+      ],
+      "xPixel": 170,
+      "yPixel": 208,
+      "clientX": 170,
+      "clientY": 208,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         0
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 145.875,
+        "yPixel": 201.25
+       }
+      ]
+     },
+     "pointerX": 170,
+     "pointerY": 208,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        0
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hovermode": "x unified",
+   "hoversubplots": "overlaying",
+   "state": {
+    "hovermode": "x unified",
+    "hoversubplots": "overlaying",
+    "hoverdistance": 40,
+    "subplots": [
+     "xy",
+     "xy2"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": [
+       "xy2"
+      ]
+     },
+     "xy2": {
+      "id": "xy2",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "mainplot": "xy",
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 527,
+      "_offset": 80,
+      "_m": 131.75,
+      "_b": 65.875,
+      "_subplotsWith": [
+       "xy",
+       "xy2"
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -67.5,
+      "_b": 236.25,
+      "_subplotsWith": [
+       "xy"
+      ]
+     },
+     "y2": {
+      "_id": "y2",
+      "_name": "yaxis2",
+      "type": "linear",
+      "range": [
+       0.3026607538802661,
+       2.697339246119734
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -112.75,
+      "_b": 304.125,
+      "_subplotsWith": [
+       "xy2"
+      ]
+     }
+    },
+    "traces": [
+     {
+      "index": 0,
+      "type": "heatmap",
+      "xaxis": "x",
+      "yaxis": "y",
+      "visible": true
+     },
+     {
+      "index": 1,
+      "type": "scatter",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "visible": true
+     }
+    ]
+   },
+   "probes": [
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 344,
+      "y": 235
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2"
+      ],
+      "xvals": [
+       1.5037950664136623,
+       1.5037950664136623
+      ],
+      "yvals": [
+       1.5,
+       1.5
+      ],
+      "xPixel": 344,
+      "yPixel": 235,
+      "clientX": 344,
+      "clientY": 235,
+      "points": [
+       {
+        "curveNumber": 1,
+        "pointNumber": 2,
+        "xaxis": "x",
+        "yaxis": "y2",
+        "xPixel": 409.38,
+        "yPixel": 122.25
+       },
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         2
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 409.375,
+        "yPixel": 201.25
+       }
+      ]
+     },
+     "pointerX": 344,
+     "pointerY": 235,
+     "hoverdata": [
+      {
+       "curveNumber": 1,
+       "pointNumber": 2,
+       "xaxis": "x",
+       "yaxis": "y2"
+      },
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        2
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        },
+        {
+         "curve": 1,
+         "index": 2,
+         "distance": 0,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 2,
+         "distance": 0,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 502,
+      "y": 316
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2"
+      ],
+      "xvals": [
+       2.70303605313093,
+       2.70303605313093
+      ],
+      "yvals": [
+       0.3,
+       0.7815964523281597
+      ],
+      "xPixel": 502,
+      "yPixel": 316,
+      "clientX": 502,
+      "clientY": 316,
+      "points": [
+       {
+        "curveNumber": 1,
+        "pointNumber": 3,
+        "xaxis": "x",
+        "yaxis": "y2",
+        "xPixel": 541.13,
+        "yPixel": 235
+       },
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         3
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 541.125,
+        "yPixel": 201.25
+       }
+      ]
+     },
+     "pointerX": 502,
+     "pointerY": 316,
+     "hoverdata": [
+      {
+       "curveNumber": 1,
+       "pointNumber": 3,
+       "xaxis": "x",
+       "yaxis": "y2"
+      },
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        3
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        },
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 32.98714285714285,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 32.98714285714285,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 32.98714285714285,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          2,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 32.98714285714285,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          2,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 170,
+      "y": 208
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2"
+      ],
+      "xvals": [
+       0.18311195445920303,
+       0.18311195445920303
+      ],
+      "yvals": [
+       1.9,
+       1.7394678492239468
+      ],
+      "xPixel": 170,
+      "yPixel": 208,
+      "clientX": 170,
+      "clientY": 208,
+      "points": [
+       {
+        "curveNumber": 1,
+        "pointNumber": 0,
+        "xaxis": "x",
+        "yaxis": "y2",
+        "xPixel": 145.88,
+        "yPixel": 347.75
+       },
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         1,
+         0
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 145.875,
+        "yPixel": 268.75
+       }
+      ]
+     },
+     "pointerX": 170,
+     "pointerY": 208,
+     "hoverdata": [
+      {
+       "curveNumber": 1,
+       "pointNumber": 0,
+       "xaxis": "x",
+       "yaxis": "y2"
+      },
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        1,
+        0
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        },
+        {
+         "curve": 1,
+         "index": 0,
+         "distance": 17.977142857142862,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 0,
+         "distance": 17.977142857142862,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 1,
+         "index": 0,
+         "distance": 17.977142857142862,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          1,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 0,
+         "distance": 17.977142857142862,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          1,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hovermode": "x unified",
+   "hoversubplots": "axis",
+   "state": {
+    "hovermode": "x unified",
+    "hoversubplots": "axis",
+    "hoverdistance": 40,
+    "subplots": [
+     "xy",
+     "xy2"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": [
+       "xy2"
+      ]
+     },
+     "xy2": {
+      "id": "xy2",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "mainplot": "xy",
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 527,
+      "_offset": 80,
+      "_m": 131.75,
+      "_b": 65.875,
+      "_subplotsWith": [
+       "xy",
+       "xy2"
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -67.5,
+      "_b": 236.25,
+      "_subplotsWith": [
+       "xy"
+      ]
+     },
+     "y2": {
+      "_id": "y2",
+      "_name": "yaxis2",
+      "type": "linear",
+      "range": [
+       0.3026607538802661,
+       2.697339246119734
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -112.75,
+      "_b": 304.125,
+      "_subplotsWith": [
+       "xy2"
+      ]
+     }
+    },
+    "traces": [
+     {
+      "index": 0,
+      "type": "heatmap",
+      "xaxis": "x",
+      "yaxis": "y",
+      "visible": true
+     },
+     {
+      "index": 1,
+      "type": "scatter",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "visible": true
+     }
+    ]
+   },
+   "probes": [
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 344,
+      "y": 235
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2",
+       "y2"
+      ],
+      "xvals": [
+       1.5037950664136623,
+       1.5037950664136623,
+       1.5037950664136623
+      ],
+      "yvals": [
+       1.5,
+       1.5,
+       1.5
+      ],
+      "xPixel": 344,
+      "yPixel": 235,
+      "clientX": 344,
+      "clientY": 235,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         2
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 409.375,
+        "yPixel": 201.25
+       },
+       {
+        "curveNumber": 1,
+        "pointNumber": 2,
+        "xaxis": "x",
+        "yaxis": "y2",
+        "xPixel": 409.38,
+        "yPixel": 122.25
+       }
+      ]
+     },
+     "pointerX": 344,
+     "pointerY": 235,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        2
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      },
+      {
+       "curveNumber": 1,
+       "pointNumber": 2,
+       "xaxis": "x",
+       "yaxis": "y2"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [
+        {
+         "curve": 1,
+         "index": 2,
+         "distance": 0,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 2,
+         "distance": 0,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 502,
+      "y": 316
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2",
+       "y2"
+      ],
+      "xvals": [
+       2.70303605313093,
+       2.70303605313093,
+       2.70303605313093
+      ],
+      "yvals": [
+       0.3,
+       0.7815964523281597,
+       0.7815964523281597
+      ],
+      "xPixel": 502,
+      "yPixel": 316,
+      "clientX": 502,
+      "clientY": 316,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         0,
+         3
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 541.125,
+        "yPixel": 336.25
+       },
+       {
+        "curveNumber": 1,
+        "pointNumber": 3,
+        "xaxis": "x",
+        "yaxis": "y2",
+        "xPixel": 541.13,
+        "yPixel": 235
+       }
+      ]
+     },
+     "pointerX": 502,
+     "pointerY": 316,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        0,
+        3
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      },
+      {
+       "curveNumber": 1,
+       "pointNumber": 3,
+       "xaxis": "x",
+       "yaxis": "y2"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 32.98714285714285,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 32.98714285714285,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ]
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 0,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 0,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 170,
+      "y": 208
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2",
+       "y2"
+      ],
+      "xvals": [
+       0.18311195445920303,
+       0.18311195445920303,
+       0.18311195445920303
+      ],
+      "yvals": [
+       1.9,
+       1.7394678492239468,
+       1.7394678492239468
+      ],
+      "xPixel": 170,
+      "yPixel": 208,
+      "clientX": 170,
+      "clientY": 208,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         0
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 145.875,
+        "yPixel": 201.25
+       },
+       {
+        "curveNumber": 1,
+        "pointNumber": 0,
+        "xaxis": "x",
+        "yaxis": "y2",
+        "xPixel": 145.88,
+        "yPixel": 347.75
+       }
+      ]
+     },
+     "pointerX": 170,
+     "pointerY": 208,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        0
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      },
+      {
+       "curveNumber": 1,
+       "pointNumber": 0,
+       "xaxis": "x",
+       "yaxis": "y2"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [
+        {
+         "curve": 1,
+         "index": 0,
+         "distance": 17.977142857142862,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 0,
+         "distance": 17.977142857142862,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ]
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [
+        {
+         "curve": 1,
+         "index": 0,
+         "distance": 0,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 0,
+         "distance": 0,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hovermode": "y unified",
+   "hoversubplots": "single",
+   "state": {
+    "hovermode": "y unified",
+    "hoversubplots": "single",
+    "hoverdistance": 40,
+    "subplots": [
+     "xy",
+     "xy2"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": [
+       "xy2"
+      ]
+     },
+     "xy2": {
+      "id": "xy2",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "mainplot": "xy",
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 527,
+      "_offset": 80,
+      "_m": 131.75,
+      "_b": 65.875,
+      "_subplotsWith": [
+       "xy",
+       "xy2"
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -67.5,
+      "_b": 236.25,
+      "_subplotsWith": [
+       "xy"
+      ]
+     },
+     "y2": {
+      "_id": "y2",
+      "_name": "yaxis2",
+      "type": "linear",
+      "range": [
+       0.3026607538802661,
+       2.697339246119734
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -112.75,
+      "_b": 304.125,
+      "_subplotsWith": [
+       "xy2"
+      ]
+     }
+    },
+    "traces": [
+     {
+      "index": 0,
+      "type": "heatmap",
+      "xaxis": "x",
+      "yaxis": "y",
+      "visible": true
+     },
+     {
+      "index": 1,
+      "type": "scatter",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "visible": true
+     }
+    ]
+   },
+   "probes": [
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 344,
+      "y": 235
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x"
+      ],
+      "yaxes": [
+       "y"
+      ],
+      "xvals": [
+       1.5037950664136623
+      ],
+      "yvals": [
+       1.5
+      ],
+      "xPixel": 344,
+      "yPixel": 235,
+      "clientX": 344,
+      "clientY": 235,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         2
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 409.375,
+        "yPixel": 201.25
+       }
+      ]
+     },
+     "pointerX": 344,
+     "pointerY": 235,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        2
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 502,
+      "y": 316
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x"
+      ],
+      "yaxes": [
+       "y"
+      ],
+      "xvals": [
+       2.70303605313093
+      ],
+      "yvals": [
+       0.3
+      ],
+      "xPixel": 502,
+      "yPixel": 316,
+      "clientX": 502,
+      "clientY": 316,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         0,
+         3
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 541.125,
+        "yPixel": 336.25
+       }
+      ]
+     },
+     "pointerX": 502,
+     "pointerY": 316,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        0,
+        3
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 170,
+      "y": 208
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x"
+      ],
+      "yaxes": [
+       "y"
+      ],
+      "xvals": [
+       0.18311195445920303
+      ],
+      "yvals": [
+       1.9
+      ],
+      "xPixel": 170,
+      "yPixel": 208,
+      "clientX": 170,
+      "clientY": 208,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         0
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 145.875,
+        "yPixel": 201.25
+       }
+      ]
+     },
+     "pointerX": 170,
+     "pointerY": 208,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        0
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hovermode": "y unified",
+   "hoversubplots": "overlaying",
+   "state": {
+    "hovermode": "y unified",
+    "hoversubplots": "overlaying",
+    "hoverdistance": 40,
+    "subplots": [
+     "xy",
+     "xy2"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": [
+       "xy2"
+      ]
+     },
+     "xy2": {
+      "id": "xy2",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "mainplot": "xy",
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 527,
+      "_offset": 80,
+      "_m": 131.75,
+      "_b": 65.875,
+      "_subplotsWith": [
+       "xy",
+       "xy2"
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -67.5,
+      "_b": 236.25,
+      "_subplotsWith": [
+       "xy"
+      ]
+     },
+     "y2": {
+      "_id": "y2",
+      "_name": "yaxis2",
+      "type": "linear",
+      "range": [
+       0.3026607538802661,
+       2.697339246119734
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -112.75,
+      "_b": 304.125,
+      "_subplotsWith": [
+       "xy2"
+      ]
+     }
+    },
+    "traces": [
+     {
+      "index": 0,
+      "type": "heatmap",
+      "xaxis": "x",
+      "yaxis": "y",
+      "visible": true
+     },
+     {
+      "index": 1,
+      "type": "scatter",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "visible": true
+     }
+    ]
+   },
+   "probes": [
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 344,
+      "y": 235
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2"
+      ],
+      "xvals": [
+       1.5037950664136623,
+       1.5037950664136623
+      ],
+      "yvals": [
+       1.5,
+       1.5
+      ],
+      "xPixel": 344,
+      "yPixel": 235,
+      "clientX": 344,
+      "clientY": 235,
+      "points": [
+       {
+        "curveNumber": 1,
+        "pointNumber": 3,
+        "xaxis": "x",
+        "yaxis": "y2",
+        "xPixel": 541.13,
+        "yPixel": 235
+       },
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         3
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 541.125,
+        "yPixel": 201.25
+       }
+      ]
+     },
+     "pointerX": 344,
+     "pointerY": 235,
+     "hoverdata": [
+      {
+       "curveNumber": 1,
+       "pointNumber": 3,
+       "xaxis": "x",
+       "yaxis": "y2"
+      },
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        3
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        },
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 0,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 0,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 0,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          2,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 0,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          2,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 502,
+      "y": 316
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2"
+      ],
+      "xvals": [
+       2.70303605313093,
+       2.70303605313093
+      ],
+      "yvals": [
+       0.3,
+       0.7815964523281597
+      ],
+      "xPixel": 502,
+      "yPixel": 316,
+      "clientX": 502,
+      "clientY": 316,
+      "points": [
+       {
+        "curveNumber": 1,
+        "pointNumber": 0,
+        "xaxis": "x",
+        "yaxis": "y2",
+        "xPixel": 145.88,
+        "yPixel": 347.75
+       },
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         1,
+         0
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 145.875,
+        "yPixel": 268.75
+       }
+      ]
+     },
+     "pointerX": 502,
+     "pointerY": 316,
+     "hoverdata": [
+      {
+       "curveNumber": 1,
+       "pointNumber": 0,
+       "xaxis": "x",
+       "yaxis": "y2"
+      },
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        1,
+        0
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        },
+        {
+         "curve": 1,
+         "index": 0,
+         "distance": 25.607142857142858,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 0,
+         "distance": 25.607142857142858,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 1,
+         "index": 0,
+         "distance": 25.607142857142858,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          1,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 0,
+         "distance": 25.607142857142858,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          1,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 170,
+      "y": 208
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2"
+      ],
+      "xvals": [
+       0.18311195445920303,
+       0.18311195445920303
+      ],
+      "yvals": [
+       1.9,
+       1.7394678492239468
+      ],
+      "xPixel": 170,
+      "yPixel": 208,
+      "clientX": 170,
+      "clientY": 208,
+      "points": [
+       {
+        "curveNumber": 1,
+        "pointNumber": 3,
+        "xaxis": "x",
+        "yaxis": "y2",
+        "xPixel": 541.13,
+        "yPixel": 235
+       },
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         3
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 541.125,
+        "yPixel": 201.25
+       }
+      ]
+     },
+     "pointerX": 170,
+     "pointerY": 208,
+     "hoverdata": [
+      {
+       "curveNumber": 1,
+       "pointNumber": 3,
+       "xaxis": "x",
+       "yaxis": "y2"
+      },
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        3
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        },
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 20.857142857142858,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 20.857142857142858,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      },
+      {
+       "pre": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 20.857142857142858,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          2,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 20.857142857142858,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        },
+        {
+         "curve": 0,
+         "index": [
+          2,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "hovermode": "y unified",
+   "hoversubplots": "axis",
+   "state": {
+    "hovermode": "y unified",
+    "hoversubplots": "axis",
+    "hoverdistance": 40,
+    "subplots": [
+     "xy",
+     "xy2"
+    ],
+    "plots": {
+     "xy": {
+      "id": "xy",
+      "xaxis": "x",
+      "yaxis": "y",
+      "mainplot": null,
+      "overlays": [
+       "xy2"
+      ]
+     },
+     "xy2": {
+      "id": "xy2",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "mainplot": "xy",
+      "overlays": []
+     }
+    },
+    "axes": {
+     "x": {
+      "_id": "x",
+      "_name": "xaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 527,
+      "_offset": 80,
+      "_m": 131.75,
+      "_b": 65.875,
+      "_subplotsWith": [
+       "xy",
+       "xy2"
+      ]
+     },
+     "y": {
+      "_id": "y",
+      "_name": "yaxis",
+      "type": "linear",
+      "range": [
+       -0.5,
+       3.5
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -67.5,
+      "_b": 236.25,
+      "_subplotsWith": [
+       "xy"
+      ]
+     },
+     "y2": {
+      "_id": "y2",
+      "_name": "yaxis2",
+      "type": "linear",
+      "range": [
+       0.3026607538802661,
+       2.697339246119734
+      ],
+      "_length": 270,
+      "_offset": 100,
+      "_m": -112.75,
+      "_b": 304.125,
+      "_subplotsWith": [
+       "xy2"
+      ]
+     }
+    },
+    "traces": [
+     {
+      "index": 0,
+      "type": "heatmap",
+      "xaxis": "x",
+      "yaxis": "y",
+      "visible": true
+     },
+     {
+      "index": 1,
+      "type": "scatter",
+      "xaxis": "x",
+      "yaxis": "y2",
+      "visible": true
+     }
+    ]
+   },
+   "probes": [
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 344,
+      "y": 235
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2"
+      ],
+      "xvals": [
+       1.5037950664136623,
+       1.5037950664136623
+      ],
+      "yvals": [
+       1.5,
+       1.5
+      ],
+      "xPixel": 344,
+      "yPixel": 235,
+      "clientX": 344,
+      "clientY": 235,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         2
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 409.375,
+        "yPixel": 201.25
+       }
+      ]
+     },
+     "pointerX": 344,
+     "pointerY": 235,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        2
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 0,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 0,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ]
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          2
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 502,
+      "y": 316
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2"
+      ],
+      "xvals": [
+       2.70303605313093,
+       2.70303605313093
+      ],
+      "yvals": [
+       0.3,
+       0.7815964523281597
+      ],
+      "xPixel": 502,
+      "yPixel": 316,
+      "clientX": 502,
+      "clientY": 316,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         0,
+         3
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 541.125,
+        "yPixel": 336.25
+       }
+      ]
+     },
+     "pointerX": 502,
+     "pointerY": 316,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        0,
+        3
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [
+        {
+         "curve": 1,
+         "index": 0,
+         "distance": 25.607142857142858,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 0,
+         "distance": 25.607142857142858,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ]
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          0,
+          3
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      }
+     ]
+    },
+    {
+     "subplot": "xy",
+     "mouse": {
+      "x": 170,
+      "y": 208
+     },
+     "box": {
+      "left": 80,
+      "top": 100,
+      "width": 527,
+      "height": 270
+     },
+     "hover": {
+      "xaxes": [
+       "x",
+       "x"
+      ],
+      "yaxes": [
+       "y",
+       "y2"
+      ],
+      "xvals": [
+       0.18311195445920303,
+       0.18311195445920303
+      ],
+      "yvals": [
+       1.9,
+       1.7394678492239468
+      ],
+      "xPixel": 170,
+      "yPixel": 208,
+      "clientX": 170,
+      "clientY": 208,
+      "points": [
+       {
+        "curveNumber": 0,
+        "pointNumber": [
+         2,
+         0
+        ],
+        "xaxis": "x",
+        "yaxis": "y",
+        "xPixel": 145.875,
+        "yPixel": 201.25
+       }
+      ]
+     },
+     "pointerX": 170,
+     "pointerY": 208,
+     "hoverdata": [
+      {
+       "curveNumber": 0,
+       "pointNumber": [
+        2,
+        0
+       ],
+       "xaxis": "x",
+       "yaxis": "y"
+      }
+     ],
+     "sorts": [
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 20.857142857142858,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ],
+       "post": [
+        {
+         "curve": 1,
+         "index": 3,
+         "distance": 20.857142857142858,
+         "xaxis": "x",
+         "yaxis": "y2",
+         "type": "scatter"
+        }
+       ]
+      },
+      {
+       "pre": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ],
+       "post": [
+        {
+         "curve": 0,
+         "index": [
+          2,
+          0
+         ],
+         "distance": 40,
+         "xaxis": "x",
+         "yaxis": "y",
+         "type": "heatmap"
+        }
+       ]
+      },
+      {
+       "pre": [],
+       "post": []
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

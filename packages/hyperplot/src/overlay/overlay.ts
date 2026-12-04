@@ -231,10 +231,12 @@ export class Overlay {
     }
     this.drawAxis(xa, ya, s);
     this.drawAxis(ya, xa, s);
+    // the drag rect covers the subplot these axes belong to (the whole plot area for one subplot)
+    setAttrs(this.drag, { x: xa._offset, y: ya._offset, width: xa._length, height: ya._length });
   }
 
   private drawAxis(ax: FullAxis, counter: FullAxis, s: FullLayout['_size']) {
-    const isX = ax._id === 'x';
+    const isX = ax._id.charAt(0) === 'x';
     const fs = ax.tickfont.size;
     const plain = (text: string): TickLabel => ({ text, fontSize: fs, dx: 0, dy: 0 });
     let vals: number[];

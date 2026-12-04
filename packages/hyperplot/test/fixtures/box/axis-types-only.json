@@ -1,0 +1,271 @@
+[
+ {
+  "input": {
+   "data": [
+    {
+     "type": "box",
+     "y": [
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       4,
+       5,
+       6
+      ]
+     ]
+    }
+   ],
+   "layout": {}
+  },
+  "types": {
+   "x": "category",
+   "y": "multicategory",
+   "numBoxes": 1,
+   "boxes": 1
+  }
+ },
+ {
+  "input": {
+   "data": [
+    {
+     "type": "box",
+     "orientation": "h",
+     "x": [
+      [
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "d"
+      ]
+     ]
+    }
+   ],
+   "layout": {}
+  },
+  "types": {
+   "x": "multicategory",
+   "y": "category",
+   "numBoxes": 1,
+   "boxes": 1
+  }
+ },
+ {
+  "input": {
+   "data": [
+    {
+     "type": "box",
+     "y": [
+      1,
+      [
+       2,
+       3
+      ],
+      4,
+      5
+     ]
+    }
+   ],
+   "layout": {}
+  },
+  "types": {
+   "x": "category",
+   "y": "linear",
+   "numBoxes": 1,
+   "boxes": 1
+  }
+ },
+ {
+  "input": {
+   "data": [
+    {
+     "type": "box",
+     "x": [
+      [
+       "a",
+       "a"
+      ],
+      [
+       "b",
+       "c"
+      ]
+     ],
+     "y": [
+      1,
+      2
+     ]
+    }
+   ],
+   "layout": {
+    "xaxis": {
+     "type": "multicategory"
+    }
+   }
+  },
+  "types": {
+   "x": "multicategory",
+   "y": "linear",
+   "numBoxes": 1,
+   "boxes": 2
+  }
+ },
+ {
+  "input": {
+   "data": [
+    {
+     "type": "box",
+     "x": [
+      1,
+      2
+     ],
+     "y": [
+      {
+       "__typed": "Float64Array",
+       "data": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "__typed": "Float64Array",
+       "data": [
+        2,
+        3
+       ]
+      }
+     ],
+     "q1": [
+      1,
+      2
+     ],
+     "median": [
+      2,
+      3
+     ],
+     "q3": [
+      3,
+      4
+     ]
+    }
+   ],
+   "layout": {}
+  },
+  "types": {
+   "x": "linear",
+   "y": "linear",
+   "numBoxes": 1,
+   "boxes": 2
+  }
+ },
+ {
+  "input": {
+   "data": [
+    {
+     "type": "box",
+     "x": [
+      {
+       "__typed": "Float64Array",
+       "data": [
+        1,
+        2
+       ]
+      },
+      {
+       "__typed": "Float64Array",
+       "data": [
+        3,
+        4
+       ]
+      }
+     ],
+     "y": [
+      1,
+      2
+     ]
+    }
+   ],
+   "layout": {}
+  },
+  "types": {
+   "x": "multicategory",
+   "y": "linear",
+   "numBoxes": 1,
+   "boxes": 2
+  }
+ },
+ {
+  "input": {
+   "data": [
+    {
+     "type": "box",
+     "x": [
+      "p",
+      "q"
+     ],
+     "y": [
+      [
+       "2020-01-01",
+       "2020-01-05"
+      ],
+      [
+       "2020-02-01"
+      ]
+     ],
+     "q1": [
+      "2020-01-01",
+      "2020-02-01"
+     ],
+     "median": [
+      "2020-01-02",
+      "2020-02-02"
+     ],
+     "q3": [
+      "2020-01-03",
+      "2020-02-03"
+     ]
+    }
+   ],
+   "layout": {}
+  },
+  "types": {
+   "x": "category",
+   "y": "date",
+   "numBoxes": 1,
+   "boxes": 2
+  }
+ },
+ {
+  "input": {
+   "data": [
+    {
+     "type": "box",
+     "y": [
+      1,
+      2,
+      3
+     ],
+     "name": "2020-01-01"
+    }
+   ],
+   "layout": {
+    "xaxis": {
+     "type": "Date"
+    },
+    "yaxis": {
+     "type": 7
+    }
+   }
+  },
+  "types": {
+   "x": "date",
+   "y": "linear",
+   "numBoxes": 1,
+   "boxes": 1
+  }
+ }
+]
